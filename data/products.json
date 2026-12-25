@@ -18,8 +18,8 @@
       "Black",
       "White"
     ],
-    "short_description": "Only 4.2g Featherlight hanging earbuds with Bluetooth 6.0, 360° Spatial Stereo Sound, directional sound transmission, and up to ~16h battery life.",
-    "description": "Monster Airstar C01 Wireless Hanging Earbuds — Small Size. Big Performance.\n\nKey Highlights:\n• Only 4.2g Featherlight Design (single ear)\n• 360° Spatial Stereo Sound\n• Long-lasting Comfortable Wear\n• Upgraded Bluetooth 6.0 connectivity\n• All-new Hanging Design\n• Ultra-long Battery Life (16h+/-)\n• Directional Sound Transmission\n• ACD Full-Range Sound & Hi-Fi High Fidelity\n\nWholesale Orders: Minimum MOQ 10 pieces — contact BuyNex BD on WhatsApp for bulk pricing.",
+    "short_description": "মাত্র 4.2g Featherlight hanging earbuds with Bluetooth 6.0, 360° Spatial Stereo Sound, directional sound transmission, and up to ~16h battery life.",
+    "description": "Monster Airstar C01 Wireless Hanging Earbuds — Small Size. Big Performance.\n\nKey Highlights:\n• মাত্র 4.2g Featherlight Design (single ear)\n• 360° Spatial Stereo Sound\n• Long-lasting Comfortable Wear\n• Upgraded Bluetooth 6.0 connectivity\n• All-new Hanging Design\n• Ultra-long Battery Life (16h+/-)\n• Directional Sound Transmission\n• ACD Full-Range Sound & Hi-Fi High Fidelity\n\nWholesale Orders: Minimum MOQ 10 pieces — contact BuyNex BD on WhatsApp for bulk pricing.",
     "specs": [
       {
         "label": "Brand & Model",
@@ -60,6 +60,258 @@
     ],
     "wholesale_available": true,
     "moq": 10,
+    "wholesale_tiers": []
+  },
+  {
+    "id": "bnx-hk-001",
+    "sku": "BNX-AM-2L",
+    "slug": "airmate-2l-multi-function-electric-cooker",
+    "name": "AIRMATE 2L Multi-Function Electric Cooker",
+    "category": "home-kitchen",
+    "visible": true,
+    "retail_price": 2999,
+    "sale_price": 2399,
+    "stock_status": "in_stock",
+    "is_flash_sale": true,
+    "is_best_seller": true,
+    "images": [
+      "assets/images/products/airmate-2l-electric-cooker.webp"
+    ],
+    "variants": [
+      "White (2L)"
+    ],
+    "short_description": "Compact 2-litre multi-function electric cooker for cooking, boiling, steaming, and warming with one-knob control (Low & High) and a non-stick inner pot. Special Student Offer: ৳2,249 (25% OFF) upon verification on WhatsApp.",
+    "description": "AIRMATE 2L Multi-Function Electric Cooker — Smart Cooking, Simplified.\n\nMake everyday cooking faster and more convenient with the AIRMATE 2L Multi-Function Electric Cooker. Whether you are preparing a quick meal, boiling ingredients, steaming food, or warming your favourite dishes, this compact cooker simplifies your daily kitchen routine.\n\nIts practical 2-litre capacity is well suited for students, hostel residents, and small households. The simple one-knob control lets you switch smoothly between Low and High heat settings, while the food-grade non-stick inner pot helps prevent food from sticking and makes cleaning quick and easy.\n\nKey Features:\n• 2L Practical Capacity: Ideal size for daily meals and quick reheating\n• Multi-Function Cooking: Cook, boil, steam, and warm in one compact appliance\n• One-Knob Operation: Simple manual dial with 2 heat levels (Low & High)\n• Non-Stick Inner Pot: Helps reduce sticking for effortless cleaning\n• Food-Grade Material: Built for safe everyday meal preparation\n• Built-in Safety Protection: Added reliability and peace of mind while cooking\n• Minimal Compact Design: Fits neatly in hostels, dorms, and small kitchens\n\nIdeal For:\n• Students and hostel residents\n• Small households and bachelors\n• Quick daily cooking, steaming, boiling, and reheating\n\nSpecial Student Offer:\nRegular Offer Price: ৳2,399 (20% OFF from ৳2,999).\nVerified Students: ৳2,249 (25% OFF) — mention your Student Offer when confirming your order on WhatsApp (subject to BuyNex BD student eligibility and verification policy).",
+    "specs": [
+      {
+        "label": "Brand",
+        "value": "AIRMATE"
+      },
+      {
+        "label": "SKU",
+        "value": "BNX-AM-2L"
+      },
+      {
+        "label": "Product Type",
+        "value": "Multi-Function Electric Cooker"
+      },
+      {
+        "label": "Capacity",
+        "value": "2 Litres"
+      },
+      {
+        "label": "Cooking Functions",
+        "value": "Cook, Boil, Steam, Warm"
+      },
+      {
+        "label": "Heat Settings",
+        "value": "2 Heat Levels (Low & High)"
+      },
+      {
+        "label": "Control Type",
+        "value": "Manual One-Knob Control"
+      },
+      {
+        "label": "Inner Pot",
+        "value": "Non-Stick"
+      },
+      {
+        "label": "Material",
+        "value": "Food-Grade Material"
+      },
+      {
+        "label": "Safety Feature",
+        "value": "Built-in Protection"
+      },
+      {
+        "label": "Special Student Offer",
+        "value": "৳2,249 (25% OFF — subject to BuyNex BD student verification on WhatsApp)"
+      }
+    ],
+    "wholesale_available": false,
+    "moq": 1,
+    "wholesale_tiers": []
+  },
+  {
+    "id": "bnx-hk-002",
+    "sku": "BNX-KK-4L",
+    "slug": "konka-4l-multi-cooker-steamer",
+    "name": "KONKA 4L Multi-Cooker & Steamer",
+    "category": "home-kitchen",
+    "visible": true,
+    "retail_price": 5999,
+    "sale_price": 4199,
+    "stock_status": "in_stock",
+    "is_flash_sale": true,
+    "is_best_seller": true,
+    "images": [
+      "assets/images/products/konka-4l-multi-cooker-steamer.webp"
+    ],
+    "variants": [
+      "Cream White (4L)"
+    ],
+    "short_description": "Spacious 4-litre 2-in-1 electric multi-cooker with a removable stainless-steel upper steaming tray, adjustable manual knob, and 6 Months Seller Warranty.",
+    "description": "KONKA 4L Multi-Cooker & Steamer — 2-in-1 Cook & Steam Versatility.\n\nBring more convenience to your kitchen with the KONKA 4L Multi-Cooker & Steamer. Combining a spacious 4-litre electric cooking pot with a removable stainless-steel upper steaming tray, it lets you cook in the main pot while steaming momos, vegetables, or side dishes above at the same time.\n\nFrom comforting soups and family dishes to hot pot with friends, the easy manual temperature control knob lets you adjust heat effortlessly, while the easy-to-clean design simplifies post-meal maintenance. Backed by a 6 Months Seller Warranty under BuyNex BD warranty terms.\n\nKey Features:\n• Large 4L Capacity: Spacious pot for family meals, mess, or hostel use\n• 2-in-1 Cooking & Steaming: Removable stainless-steel upper steaming tray for simultaneous prep\n• Multi-Purpose Performance: Great for hot pot, soup, steaming, and everyday cooking\n• Adjustable Temperature Control: Simple manual rotary control knob\n• Easy to Clean: Practical surface and removable steamer tray for convenient upkeep\n• 6 Months Seller Warranty: After-sales support as per BuyNex BD warranty terms\n\nWhat Can You Prepare?\n• Hot Pot & Family Curries\n• Homemade Soups & Noodles\n• Steamed Momos, Vegetables & Dim Sum\n• Everyday Boiling & One-Pot Meals\n\nPackage Contents:\n• KONKA 4L Electric Cooker\n• Upper Stainless-Steel Steaming Tray\n• Lid\n• Standard accessories included in the box",
+    "specs": [
+      {
+        "label": "Brand",
+        "value": "KONKA"
+      },
+      {
+        "label": "SKU",
+        "value": "BNX-KK-4L"
+      },
+      {
+        "label": "Product Type",
+        "value": "2-in-1 Multi-Cooker & Steamer"
+      },
+      {
+        "label": "Capacity",
+        "value": "4 Litres"
+      },
+      {
+        "label": "Main Cooking Pot",
+        "value": "Electric Multi-Cooker"
+      },
+      {
+        "label": "Upper Tray",
+        "value": "Removable Stainless-Steel Steamer"
+      },
+      {
+        "label": "Cooking Functions",
+        "value": "Hot Pot, Soup, Steaming, Everyday Cooking"
+      },
+      {
+        "label": "Control Type",
+        "value": "Manual Temperature Control Knob"
+      },
+      {
+        "label": "Ideal For",
+        "value": "Home, Family Kitchens, Mess & Hostel"
+      },
+      {
+        "label": "Warranty",
+        "value": "6 Months Seller Warranty (as per BuyNex BD terms)"
+      }
+    ],
+    "wholesale_available": false,
+    "moq": 1,
+    "wholesale_tiers": []
+  },
+  {
+    "id": "bnx-hk-003",
+    "sku": "BNX-AM-4L",
+    "slug": "airmate-4l-multi-purpose-electric-cooker",
+    "name": "AIRMATE 4L Multi-Purpose Electric Cooker",
+    "category": "home-kitchen",
+    "visible": true,
+    "retail_price": 4999,
+    "sale_price": 3499,
+    "stock_status": "in_stock",
+    "is_flash_sale": true,
+    "is_best_seller": true,
+    "images": [
+      "assets/images/products/airmate-4l-electric-cooker.webp"
+    ],
+    "variants": [
+      "White (4L)"
+    ],
+    "short_description": "Spacious 4-litre multi-purpose electric cooker for cooking, boiling, steaming, hot pot, and soup with one-knob temperature control, non-stick surface, and overheat protection.",
+    "description": "AIRMATE 4L Multi-Purpose Electric Cooker — Cook More, Worry Less.\n\nPrepare larger family portions with ease using the AIRMATE 4L Multi-Purpose Electric Cooker. Designed for quick, healthy, and versatile everyday cooking, its spacious 4-litre capacity handles everything from daily boiling and family meals to steaming, soups, and hot pot.\n\nAdjust cooking heat effortlessly with the single manual temperature knob. Built with an easy-to-clean non-stick inner surface and integrated overheat protection, it delivers practical convenience and safety in a clean, modern white finish.\n\nKey Features:\n• Large 4L Capacity: Spacious enough for family meals and larger portions\n• Multi-Purpose Cooking: Suitable for cooking, boiling, steaming, hot pot, and soup\n• Easy One-Knob Control: Smooth adjustable temperature dial\n• Overheat Protection: Built-in safety feature for added peace of mind\n• Easy-to-Clean Non-Stick Surface: Helps prevent sticking for effortless post-meal cleanup\n• Modern Premium Design: Sleek white finish with see-through glass lid\n\nIdeal For:\n• Family meal preparation and larger portions\n• Steaming vegetables and everyday boiling\n• Hot pot, soup, and daily home kitchen use",
+    "specs": [
+      {
+        "label": "Brand",
+        "value": "AIRMATE"
+      },
+      {
+        "label": "SKU",
+        "value": "BNX-AM-4L"
+      },
+      {
+        "label": "Product Type",
+        "value": "Multi-Purpose Electric Cooker"
+      },
+      {
+        "label": "Capacity",
+        "value": "4 Litres"
+      },
+      {
+        "label": "Cooking Functions",
+        "value": "Cooking, Boiling, Steaming, Hot Pot & Soup"
+      },
+      {
+        "label": "Control Type",
+        "value": "Manual One-Knob Adjustable Heat"
+      },
+      {
+        "label": "Inner Surface",
+        "value": "Non-Stick (Easy to Clean)"
+      },
+      {
+        "label": "Safety Feature",
+        "value": "Overheat Protection"
+      }
+    ],
+    "wholesale_available": false,
+    "moq": 1,
+    "wholesale_tiers": []
+  },
+  {
+    "id": "bnx-hk-004",
+    "sku": "BNX-KK-3L",
+    "slug": "konka-3l-multi-purpose-electric-cooker",
+    "name": "KONKA 3L Multi-Purpose Electric Cooker",
+    "category": "home-kitchen",
+    "visible": true,
+    "retail_price": 4030,
+    "sale_price": 3100,
+    "stock_status": "in_stock",
+    "is_flash_sale": true,
+    "is_best_seller": true,
+    "images": [
+      "assets/images/products/konka-3l-electric-cooker.webp"
+    ],
+    "variants": [
+      "Cream White (3L)"
+    ],
+    "short_description": "Versatile 3-litre electric cooker for cooking, boiling, steaming, hot pot, and soup with one-knob temperature control, non-stick surface, and overheat protection.",
+    "description": "KONKA 3L Multi-Purpose Electric Cooker — Cook More, Worry Less.\n\nMake everyday cooking easier and more enjoyable with the KONKA 3L Multi-Purpose Electric Cooker. Combining a practical 3-litre capacity with multi-purpose cooking versatility, this compact appliance handles warm soups, boiling, steaming, hot pot, and daily meals with ease.\n\nIts intuitive one-knob temperature control lets you dial in the exact heat you need, while the non-stick cooking surface and built-in overheat protection make both cooking and cleanup simple and safe.\n\nKey Features:\n• Practical 3L Capacity: Well-balanced size for daily meals and small-to-medium households\n• Multi-Purpose Cooking: Ideal for cooking, boiling, steaming, hot pot, and soup\n• Easy One-Knob Control: Simple manual rotary temperature adjustment\n• Non-Stick Surface: Reduces food sticking for quick, hassle-free cleaning\n• Overheat Protection: Built-in safety protection for safer everyday use\n• Compact Stylish Design: Ribbed cream-white finish that complements any modern kitchen\n\nOrder now from BuyNex BD — Save ৳930 (23% OFF) on our Special Offer!",
+    "specs": [
+      {
+        "label": "Brand",
+        "value": "KONKA"
+      },
+      {
+        "label": "SKU",
+        "value": "BNX-KK-3L"
+      },
+      {
+        "label": "Product Type",
+        "value": "Multi-Purpose Electric Cooker"
+      },
+      {
+        "label": "Capacity",
+        "value": "3 Litres"
+      },
+      {
+        "label": "Cooking Functions",
+        "value": "Cooking, Boiling, Steaming, Hot Pot & Soup"
+      },
+      {
+        "label": "Control Type",
+        "value": "Manual One-Knob Control"
+      },
+      {
+        "label": "Inner Surface",
+        "value": "Non-Stick (Easy to Clean)"
+      },
+      {
+        "label": "Safety Feature",
+        "value": "Overheat Protection"
+      }
+    ],
+    "wholesale_available": false,
+    "moq": 1,
     "wholesale_tiers": []
   }
 ]
