@@ -6,12 +6,12 @@
  * - Never invents shipping rates or delivery dates, and never stores customer PII in localStorage
  */
 
-import { showToast } from '../components/cart-drawer.js?v=7';
-import { initSiteLayout } from '../components/layout-init.js?v=7';
-import { getDeliveryAreas, resolveDeliveryZone } from '../core/data-loader.js?v=7';
-import { attachLiveErrorClear, setFieldError, validateForm } from '../core/form-validator.js?v=7';
-import { escapeHtml, formatCurrency } from '../core/formatters.js?v=7';
-import { dispatchViaWhatsApp, formatInquiryMessage } from '../core/whatsapp.js?v=7';
+import { showToast } from '../components/cart-drawer.js?v=9';
+import { initSiteLayout } from '../components/layout-init.js?v=9';
+import { getDeliveryAreas, resolveDeliveryZone } from '../core/data-loader.js?v=9';
+import { attachLiveErrorClear, setFieldError, validateForm } from '../core/form-validator.js?v=9';
+import { escapeHtml, formatCurrency } from '../core/formatters.js?v=9';
+import { dispatchViaWhatsApp, formatInquiryMessage } from '../core/whatsapp.js?v=9';
 
 const MANUAL_DISTRICT_VALUE = '__manual__';
 

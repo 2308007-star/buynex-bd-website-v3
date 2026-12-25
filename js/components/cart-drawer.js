@@ -2,15 +2,15 @@
  * BuyNex BD — Slide-Out Mini-Cart Drawer
  */
 
-import { getSiteConfig } from '../core/data-loader.js?v=7';
+import { getSiteConfig } from '../core/data-loader.js?v=9';
 import {
   getHydratedCart,
   getTotalItemCount,
   removeFromCart,
   subscribeCart,
   updateCartQuantity
-} from '../core/cart.js?v=7';
-import { escapeHtml, formatCurrency, getSafeImagePath } from '../core/formatters.js?v=7';
+} from '../core/cart.js?v=9';
+import { escapeHtml, formatCurrency, getSafeImagePath } from '../core/formatters.js?v=9';
 
 let isDrawerOpen = false;
 let lastTriggerEl = null;

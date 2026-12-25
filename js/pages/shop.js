@@ -4,10 +4,10 @@
  * keyword search, category filter, ৳ price range, stock/wholesale filters, and sorting.
  */
 
-import { initSiteLayout } from '../components/layout-init.js?v=7';
-import { bindProductCardActions, renderProductCard } from '../components/product-card.js?v=7';
-import { getCategories, getProducts } from '../core/data-loader.js?v=7';
-import { escapeHtml, getDiscountPercent, getEffectiveRetailPrice } from '../core/formatters.js?v=7';
+import { initSiteLayout } from '../components/layout-init.js?v=9';
+import { bindProductCardActions, renderProductCard } from '../components/product-card.js?v=9';
+import { getCategories, getProducts } from '../core/data-loader.js?v=9';
+import { escapeHtml, getDiscountPercent, getEffectiveRetailPrice } from '../core/formatters.js?v=9';
 
 const state = {
   query: '',

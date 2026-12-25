@@ -6,11 +6,11 @@
  * WhatsApp Deal-Updates Bar (honest — zero fake newsletter backend), and Deep Navy Footer.
  */
 
-import { getCategories, getSiteConfig } from '../core/data-loader.js?v=7';
-import { escapeHtml } from '../core/formatters.js?v=7';
-import { dispatchViaWhatsApp, formatInquiryMessage } from '../core/whatsapp.js?v=7';
-import { closeCartDrawer, initCartDrawer } from './cart-drawer.js?v=7';
-import { initHeaderSearch } from './search.js?v=7';
+import { getCategories, getSiteConfig } from '../core/data-loader.js?v=9';
+import { escapeHtml } from '../core/formatters.js?v=9';
+import { dispatchViaWhatsApp, formatInquiryMessage } from '../core/whatsapp.js?v=9';
+import { closeCartDrawer, initCartDrawer } from './cart-drawer.js?v=9';
+import { initHeaderSearch } from './search.js?v=9';
 
 const MOBILE_NAV_ITEMS = [
   { href: 'index.html', label: 'Home' },
