@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Product image not uploaded">
+  <rect width="400" height="400" fill="#F1F5F9"/>
+  <rect x="24" y="24" width="352" height="352" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="8 8"/>
+  <g fill="none" stroke="#0D9488" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="128" y="128" width="144" height="108" rx="12"/>
+    <circle cx="168" cy="164" r="12"/>
+    <path d="M132 220l44-42 32 30 24-22 36 34"/>
+  </g>
+  <text x="200" y="276" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#0B2545">Image Coming Soon</text>
+  <text x="200" y="302" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#475569">BuyNex BD Product Media</text>
+</svg>

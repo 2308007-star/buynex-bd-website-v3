@@ -1,0 +1,361 @@
+{
+  "notes": "All 64 districts of Bangladesh are included below. Base delivery charges apply up to 1kg, with +30 BDT added for each additional kg (confirmed on WhatsApp for parcels over 1kg).",
+  "allowManualDistrictInput": true,
+  "defaultZoneId": "outside-dhaka",
+  "dhakaSubAreaZoneId": "dhaka-sub",
+  "dhakaSubAreas": [
+    "Savar",
+    "Keraniganj",
+    "Dhamrai",
+    "Dohar",
+    "Nawabganj"
+  ],
+  "zones": [
+    {
+      "id": "inside-dhaka",
+      "label": "Inside Dhaka",
+      "charge": 80,
+      "estimatedNote": "Up to 1kg (+৳30 per additional kg)",
+      "baseWeightKg": 1,
+      "extraPerKg": 30
+    },
+    {
+      "id": "dhaka-sub",
+      "label": "Dhaka Sub-Areas",
+      "charge": 90,
+      "estimatedNote": "Up to 1kg (+৳30 per additional kg)",
+      "baseWeightKg": 1,
+      "extraPerKg": 30
+    },
+    {
+      "id": "outside-dhaka",
+      "label": "Outside Dhaka (All Bangladesh)",
+      "charge": 120,
+      "estimatedNote": "Up to 1kg (+৳30 per additional kg)",
+      "baseWeightKg": 1,
+      "extraPerKg": 30
+    }
+  ],
+  "districts": [
+    {
+      "name": "Dhaka",
+      "division": "Dhaka",
+      "zoneId": "inside-dhaka"
+    },
+    {
+      "name": "Faridpur",
+      "division": "Dhaka",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Gazipur",
+      "division": "Dhaka",
+      "zoneId": "dhaka-sub"
+    },
+    {
+      "name": "Gopalganj",
+      "division": "Dhaka",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Kishoreganj",
+      "division": "Dhaka",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Madaripur",
+      "division": "Dhaka",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Manikganj",
+      "division": "Dhaka",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Munshiganj",
+      "division": "Dhaka",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Narayanganj",
+      "division": "Dhaka",
+      "zoneId": "dhaka-sub"
+    },
+    {
+      "name": "Narsingdi",
+      "division": "Dhaka",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Rajbari",
+      "division": "Dhaka",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Shariatpur",
+      "division": "Dhaka",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Tangail",
+      "division": "Dhaka",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Bandarban",
+      "division": "Chattogram",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Brahmanbaria",
+      "division": "Chattogram",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Chandpur",
+      "division": "Chattogram",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Chattogram",
+      "division": "Chattogram",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Cox's Bazar",
+      "division": "Chattogram",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Cumilla",
+      "division": "Chattogram",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Feni",
+      "division": "Chattogram",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Khagrachhari",
+      "division": "Chattogram",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Lakshmipur",
+      "division": "Chattogram",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Noakhali",
+      "division": "Chattogram",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Rangamati",
+      "division": "Chattogram",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Bogura",
+      "division": "Rajshahi",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Chapainawabganj",
+      "division": "Rajshahi",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Joypurhat",
+      "division": "Rajshahi",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Naogaon",
+      "division": "Rajshahi",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Natore",
+      "division": "Rajshahi",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Pabna",
+      "division": "Rajshahi",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Rajshahi",
+      "division": "Rajshahi",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Sirajganj",
+      "division": "Rajshahi",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Bagerhat",
+      "division": "Khulna",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Chuadanga",
+      "division": "Khulna",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Jashore",
+      "division": "Khulna",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Jhenaidah",
+      "division": "Khulna",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Khulna",
+      "division": "Khulna",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Kushtia",
+      "division": "Khulna",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Magura",
+      "division": "Khulna",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Meherpur",
+      "division": "Khulna",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Narail",
+      "division": "Khulna",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Satkhira",
+      "division": "Khulna",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Barguna",
+      "division": "Barishal",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Barishal",
+      "division": "Barishal",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Bhola",
+      "division": "Barishal",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Jhalokati",
+      "division": "Barishal",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Patuakhali",
+      "division": "Barishal",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Pirojpur",
+      "division": "Barishal",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Habiganj",
+      "division": "Sylhet",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Moulvibazar",
+      "division": "Sylhet",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Sunamganj",
+      "division": "Sylhet",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Sylhet",
+      "division": "Sylhet",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Dinajpur",
+      "division": "Rangpur",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Gaibandha",
+      "division": "Rangpur",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Kurigram",
+      "division": "Rangpur",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Lalmonirhat",
+      "division": "Rangpur",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Nilphamari",
+      "division": "Rangpur",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Panchagarh",
+      "division": "Rangpur",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Rangpur",
+      "division": "Rangpur",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Thakurgaon",
+      "division": "Rangpur",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Jamalpur",
+      "division": "Mymensingh",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Mymensingh",
+      "division": "Mymensingh",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Netrokona",
+      "division": "Mymensingh",
+      "zoneId": "outside-dhaka"
+    },
+    {
+      "name": "Sherpur",
+      "division": "Mymensingh",
+      "zoneId": "outside-dhaka"
+    }
+  ]
+}

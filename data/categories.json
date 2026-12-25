@@ -1,0 +1,34 @@
+[
+  {
+    "slug": "electronics-gadgets",
+    "name": "Electronics & Gadgets",
+    "description": "Consumer tech, accessories, and smart devices.",
+    "image": "assets/images/categories/electronics.jpg",
+    "visible": true,
+    "fallback_image": "assets/images/categories/electronics.svg"
+  },
+  {
+    "slug": "home-kitchen",
+    "name": "Home & Kitchen",
+    "description": "Everyday home appliances and practical kitchen tools.",
+    "image": "assets/images/categories/home-kitchen.jpg",
+    "visible": true,
+    "fallback_image": "assets/images/categories/home-kitchen.svg"
+  },
+  {
+    "slug": "fashion-bags",
+    "name": "Fashion, Bags & Shoes",
+    "description": "Apparel, footwear, and travel or daily bags.",
+    "image": "assets/images/categories/fashion-bags.jpg",
+    "visible": true,
+    "fallback_image": "assets/images/categories/fashion-bags.svg"
+  },
+  {
+    "slug": "wholesale-bulk",
+    "name": "Wholesale & Bulk",
+    "description": "Products available with MOQ and tiered bulk pricing.",
+    "image": "assets/images/categories/wholesale.jpg",
+    "visible": true,
+    "fallback_image": "assets/images/categories/wholesale.svg"
+  }
+]

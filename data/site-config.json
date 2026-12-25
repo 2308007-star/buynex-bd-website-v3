@@ -1,0 +1,36 @@
+{
+  "brand": {
+    "name": "BuyNex BD",
+    "tagline": "Retail, Wholesale & China-to-Bangladesh Custom Import",
+    "logoPath": "assets/images/brand/logo.png",
+    "logoAlt": "BuyNex BD Logo",
+    "currencySymbol": "৳",
+    "deliveryCoverage": "Delivery available across all of Bangladesh"
+  },
+  "contact": {
+    "whatsappNumber": "8801603896597",
+    "displayPhone": "+8801603896597, +880 1872-127128",
+    "email": "buynexbd.official@gmail.com",
+    "address": "",
+    "businessHours": "Open 24/7 (7 Days a Week)"
+  },
+  "announcementBar": {
+    "enabled": true,
+    "text": "Bangladesh-wide delivery | Retail Shopping, Wholesale Bulk Orders & China Custom Import"
+  },
+  "flashSale": {
+    "enabled": true,
+    "title": "Flash Sale",
+    "endDateISO": null
+  },
+  "features": {
+    "showReviews": false,
+    "wholesaleAccountStatus": "planned_future_feature"
+  },
+  "socialLinks": {
+    "facebook": "https://www.facebook.com/buynexbd.official",
+    "instagram": "",
+    "youtube": "",
+    "tiktok": ""
+  }
+}

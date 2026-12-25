@@ -1,0 +1,87 @@
+[
+  {
+    "id": "bnx-sample-001",
+    "sku": "BNX-EL-001",
+    "slug": "sample-wireless-earbuds",
+    "name": "SAMPLE TEMPLATE — Wireless Earbuds (Copy to products.json and Edit)",
+    "category": "electronics-gadgets",
+    "visible": true,
+    "retail_price": 1850,
+    "sale_price": 1590,
+    "stock_status": "in_stock",
+    "is_flash_sale": true,
+    "is_best_seller": true,
+    "images": [
+      "assets/images/products/no-image.svg"
+    ],
+    "variants": [
+      "Black",
+      "Cream"
+    ],
+    "short_description": "Replace this text with a concise 1-2 sentence overview of your real product.",
+    "description": "Replace this text with the full product description, key highlights, and what is included in the box.",
+    "specs": [
+      {
+        "label": "SKU",
+        "value": "BNX-EL-001"
+      },
+      {
+        "label": "Warranty",
+        "value": "[EDIT: Warranty details]"
+      }
+    ],
+    "wholesale_available": true,
+    "moq": 10,
+    "wholesale_tiers": [
+      {
+        "min_qty": 10,
+        "max_qty": 24,
+        "unit_price": 1350
+      },
+      {
+        "min_qty": 25,
+        "max_qty": 49,
+        "unit_price": 1250
+      },
+      {
+        "min_qty": 50,
+        "max_qty": null,
+        "unit_price": 1150
+      }
+    ]
+  },
+  {
+    "id": "bnx-sample-002",
+    "sku": "BNX-HK-001",
+    "slug": "sample-electric-multicooker",
+    "name": "SAMPLE TEMPLATE — Electric Multicooker (Copy to products.json and Edit)",
+    "category": "home-kitchen",
+    "visible": true,
+    "retail_price": 2400,
+    "sale_price": null,
+    "stock_status": "in_stock",
+    "is_flash_sale": false,
+    "is_best_seller": true,
+    "images": [
+      "assets/images/products/no-image.svg"
+    ],
+    "variants": [
+      "Default"
+    ],
+    "short_description": "Replace this text with a short summary of your real kitchen product.",
+    "description": "Replace this text with capacity, power rating, material, and usage details.",
+    "specs": [
+      {
+        "label": "SKU",
+        "value": "BNX-HK-001"
+      },
+      {
+        "label": "Capacity",
+        "value": "[EDIT: Capacity]"
+      }
+    ],
+    "wholesale_available": false,
+    "moq": 1,
+    "wholesale_tiers": []
+  }
+]

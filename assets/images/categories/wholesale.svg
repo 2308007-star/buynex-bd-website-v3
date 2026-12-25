@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="wsBg" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E6FAF7"/><stop offset="100%" stop-color="#C8F2EC"/>
+    </linearGradient>
+    <linearGradient id="boxFront" x1="24" y1="48" x2="88" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FA983A"/><stop offset="100%" stop-color="#E06D0B"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="18" fill="url(#wsBg)"/>
+  <rect x="44" y="24" width="52" height="40" rx="6" fill="#0B566F"/>
+  <rect x="64" y="24" width="12" height="14" fill="#38BDF8"/>
+  <rect x="20" y="54" width="44" height="40" rx="6" fill="url(#boxFront)"/>
+  <rect x="37" y="54" width="10" height="14" fill="#FEF3C7"/>
+  <rect x="58" y="50" width="42" height="44" rx="6" fill="#0D7FA0"/>
+  <rect x="74" y="50" width="10" height="14" fill="#CCFBF1"/>
+  <circle cx="88" cy="36" r="14" fill="#F07C19" stroke="#FFFFFF" stroke-width="2.5"/>
+  <text x="88" y="40" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="10" font-weight="800">B2B</text>
+</svg>

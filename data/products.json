@@ -1,0 +1,65 @@
+[
+  {
+    "id": "bnx-el-001",
+    "sku": "BNX-MN-C01",
+    "slug": "monster-airstar-c01-wireless-hanging-earbuds",
+    "name": "Monster Airstar C01 Wireless Hanging Earbuds",
+    "category": "electronics-gadgets",
+    "visible": true,
+    "retail_price": 3399,
+    "sale_price": 1999,
+    "stock_status": "in_stock",
+    "is_flash_sale": true,
+    "is_best_seller": true,
+    "images": [
+      "assets/images/products/monster-airstar-c01.webp"
+    ],
+    "variants": [
+      "Black",
+      "White"
+    ],
+    "short_description": "মাত্র 4.2g Featherlight hanging earbuds with Bluetooth 6.0, 360° Spatial Stereo Sound, directional sound transmission, and up to ~16h battery life.",
+    "description": "Monster Airstar C01 Wireless Hanging Earbuds — Small Size. Big Performance.\n\nKey Highlights:\n• মাত্র 4.2g Featherlight Design (single ear)\n• 360° Spatial Stereo Sound\n• Long-lasting Comfortable Wear\n• Upgraded Bluetooth 6.0 connectivity\n• All-new Hanging Design\n• Ultra-long Battery Life (16h+/-)\n• Directional Sound Transmission\n• ACD Full-Range Sound & Hi-Fi High Fidelity\n\nWholesale Orders: Minimum MOQ 10 pieces — contact BuyNex BD on WhatsApp for bulk pricing.",
+    "specs": [
+      {
+        "label": "Brand & Model",
+        "value": "Monster Airstar C01"
+      },
+      {
+        "label": "SKU",
+        "value": "BNX-MN-C01"
+      },
+      {
+        "label": "Weight",
+        "value": "4.2g Featherlight Design (Single Ear)"
+      },
+      {
+        "label": "Bluetooth Version",
+        "value": "Bluetooth 6.0"
+      },
+      {
+        "label": "Design",
+        "value": "All-new Wireless Hanging Design"
+      },
+      {
+        "label": "Audio Features",
+        "value": "360° Spatial Stereo Sound, Directional Sound Transmission, ACD Full-Range, Hi-Fi"
+      },
+      {
+        "label": "Battery Life",
+        "value": "16h +/- Ultra-long Battery Life"
+      },
+      {
+        "label": "Available Colors",
+        "value": "Black, White"
+      },
+      {
+        "label": "Wholesale MOQ",
+        "value": "10 pieces (Contact on WhatsApp for bulk pricing)"
+      }
+    ],
+    "wholesale_available": true,
+    "moq": 10,
+    "wholesale_tiers": []
+  }
+]

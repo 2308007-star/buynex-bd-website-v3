@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="hkBg" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF6ED"/><stop offset="100%" stop-color="#FFE6CE"/>
+    </linearGradient>
+    <linearGradient id="potBody" x1="26" y1="42" x2="94" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#E2EDF4"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="18" fill="url(#hkBg)"/>
+  <path d="M46 28c0-5 5-5 5-10M60 26c0-5 5-5 5-10M74 28c0-5 5-5 5-10" stroke="#F07C19" stroke-width="2.5" stroke-linecap="round" opacity="0.75"/>
+  <path d="M32 48c0-10 12-16 28-16s28 6 28 16H32z" fill="#0B566F"/>
+  <rect x="52" y="28" width="16" height="6" rx="3" fill="#F07C19"/>
+  <rect x="18" y="54" width="12" height="8" rx="4" fill="#06344B"/>
+  <rect x="90" y="54" width="12" height="8" rx="4" fill="#06344B"/>
+  <rect x="26" y="48" width="68" height="46" rx="14" fill="url(#potBody)" stroke="#CBDCE8" stroke-width="2"/>
+  <rect x="26" y="48" width="68" height="7" fill="#0D7FA0" opacity="0.18"/>
+  <rect x="42" y="64" width="36" height="18" rx="5" fill="#06344B"/>
+  <circle cx="52" cy="73" r="3" fill="#F07C19"/>
+  <rect x="59" y="70" width="13" height="6" rx="2" fill="#38BDF8"/>
+  <rect x="36" y="94" width="12" height="6" rx="3" fill="#06344B"/>
+  <rect x="72" y="94" width="12" height="6" rx="3" fill="#06344B"/>
+</svg>

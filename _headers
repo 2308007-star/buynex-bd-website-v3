@@ -1,0 +1,19 @@
+# BuyNex BD — Cloudflare Pages Security & Caching Headers
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+
+# Always revalidate JSON data files so product, price, and config edits go live immediately
+/data/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Cache static stylesheets, scripts, and brand/category/product media
+/css/*
+  Cache-Control: public, max-age=86400
+/js/*
+  Cache-Control: public, max-age=86400
+/assets/*
+  Cache-Control: public, max-age=604800

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details | BuyNex BD</title>
+  <meta
+    name="description"
+    content="View product specifications, gallery, retail price in ৳, wholesale MOQ price tiers, and WhatsApp order options on BuyNex BD."
+  />
+  <meta name="theme-color" content="#04465C" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/brand/favicon.svg" />
+  <link rel="canonical" href="https://buynex-bd.pages.dev/product.html" />
+  <meta property="og:site_name" content="BuyNex BD" />
+  <meta property="og:type" content="product" />
+  <meta property="og:locale" content="en_BD" />
+  <meta property="og:title" content="Product Details | BuyNex BD" />
+  <meta property="og:description" content="View product specifications, gallery, retail price in ৳, wholesale MOQ price tiers, and WhatsApp order options on BuyNex BD." />
+  <meta property="og:url" content="https://buynex-bd.pages.dev/product.html" />
+  <meta property="og:image" content="https://buynex-bd.pages.dev/assets/images/brand/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Product Details | BuyNex BD" />
+  <meta name="twitter:description" content="View product specifications, gallery, retail price in ৳, wholesale MOQ price tiers, and WhatsApp order options on BuyNex BD." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&display=swap" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages/product.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main id="main-content">
+    <div class="breadcrumb-bar">
+      <div class="container">
+        <nav id="product-breadcrumb" class="breadcrumb-light" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="shop.html">Shop</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Product Details</span>
+        </nav>
+      </div>
+    </div>
+
+    <section class="product-detail-section">
+      <div class="container">
+        <div id="product-detail-root" aria-live="polite">
+          <div class="empty-state">
+            <p class="empty-state-text" style="margin-bottom: 0;">Loading product details...</p>
+          </div>
+        </div>
+
+        <section id="related-products-section" class="related-section is-hidden" aria-labelledby="related-heading">
+          <div class="section-header">
+            <div>
+              <h2 id="related-heading" class="section-title">Related Products</h2>
+              <p class="section-subtitle">More items you can order from BuyNex BD.</p>
+            </div>
+            <a href="shop.html" class="btn btn-outline btn-sm">View Full Shop</a>
+          </div>
+          <div id="related-products-grid" class="product-grid"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script type="module" src="js/pages/product-detail.js"></script>
+</body>
+</html>

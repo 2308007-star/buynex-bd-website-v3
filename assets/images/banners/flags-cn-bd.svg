@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 84" fill="none">
+  <g filter="drop-shadow(0 4px 8px rgba(4,59,98,0.16))">
+    <circle cx="44" cy="42" r="30" fill="#DE2910" stroke="#FFFFFF" stroke-width="4"/>
+    <polygon points="34,27 36.2,33.5 43,33.5 37.5,37.5 39.6,44 34,40 28.4,44 30.5,37.5 25,33.5 31.8,33.5" fill="#FFDE00"/>
+    <circle cx="46" cy="25" r="2.1" fill="#FFDE00"/>
+    <circle cx="51" cy="30" r="2.1" fill="#FFDE00"/>
+    <circle cx="51" cy="38" r="2.1" fill="#FFDE00"/>
+    <circle cx="46" cy="43" r="2.1" fill="#FFDE00"/>
+  </g>
+  <path d="M86 42h44m0 0l-9-8m9 8l-9 8" stroke="#0B566F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g filter="drop-shadow(0 4px 8px rgba(4,59,98,0.16))">
+    <circle cx="174" cy="42" r="30" fill="#006A4E" stroke="#FFFFFF" stroke-width="4"/>
+    <circle cx="171" cy="42" r="13.5" fill="#F42A41"/>
+  </g>
+</svg>

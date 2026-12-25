@@ -1,0 +1,414 @@
+/* ==========================================================================
+   BuyNex BD — China-to-Bangladesh Custom Import Portal Styles (Mobile-First)
+   ========================================================================== */
+
+/* Hero */
+.import-hero {
+  background: linear-gradient(108deg, #043B57 0%, #0B566F 56%, #166B85 100%);
+  position: relative;
+  overflow: hidden;
+  border-bottom: 3px solid var(--color-orange);
+  color: var(--color-text-inverse);
+  padding-block: var(--space-10);
+  
+}
+
+.import-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  margin-bottom: var(--space-3);
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.import-breadcrumb a {
+  color: #A5F3FC;
+}
+
+.import-breadcrumb a:hover {
+  color: var(--color-text-inverse);
+}
+
+.import-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.import-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  background-color: rgba(6, 182, 212, 0.18);
+  border: 1px solid rgba(6, 182, 212, 0.45);
+  color: #CFFAFE;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: var(--space-3);
+}
+
+.import-hero h1 {
+  color: var(--color-text-inverse);
+  margin-bottom: var(--space-3);
+}
+
+.import-hero-lead {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: var(--text-base);
+  max-width: 58ch;
+  margin-bottom: var(--space-5);
+}
+
+.import-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.import-hero-ghost {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: var(--color-text-inverse);
+}
+
+.import-hero-ghost:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+  border-color: var(--color-aqua);
+  color: var(--color-text-inverse);
+}
+
+.import-hero-summary {
+  background-color: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+}
+
+.import-hero-summary h2 {
+  color: #67E8F9;
+  font-size: var(--text-base);
+  margin-bottom: var(--space-3);
+}
+
+.import-hero-checklist {
+  display: grid;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: var(--space-3);
+}
+
+.import-hero-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.import-hero-checklist li::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-top: 8px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-orange);
+  flex-shrink: 0;
+}
+
+.import-surface-band {
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Platforms Grid (1688, Taobao, Alibaba, Other) */
+.platforms-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.platform-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.platform-tag {
+  align-self: flex-start;
+}
+
+.platform-card h3 {
+  font-size: var(--text-lg);
+  margin: var(--space-1) 0 0;
+}
+
+.platform-card p {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* Air vs Sea Comparison */
+.shipping-note-bar {
+  margin-top: var(--space-4);
+}
+
+/* Step-by-Step Process Timeline */
+.process-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.process-step-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
+}
+
+.process-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-teal);
+  color: var(--color-text-inverse);
+  font-weight: 800;
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-3);
+}
+
+.process-step-card h3 {
+  font-size: var(--text-base);
+  margin-bottom: var(--space-2);
+}
+
+.process-step-card p {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* Request Form Layout */
+.import-form-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.import-form-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
+}
+
+.import-form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.import-side-stack {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.import-info-panel {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
+}
+
+.import-info-panel h3 {
+  font-size: var(--text-base);
+  margin-bottom: var(--space-3);
+}
+
+.import-bullet-list {
+  display: grid;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.import-bullet-list li {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+}
+
+.import-bullet-list li::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-top: 8px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-teal);
+  flex-shrink: 0;
+}
+
+.import-submit-stack {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+/* FAQ Accordion */
+.faq-list {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.faq-item {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.faq-item summary {
+  padding: var(--space-4) var(--space-5);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  color: var(--color-dark-blue);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  font-size: var(--text-lg);
+  color: var(--color-teal);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+.faq-item[open] summary {
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-surface-alt);
+}
+
+.faq-answer {
+  padding: var(--space-4) var(--space-5);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* Direct WhatsApp CTA Band */
+.import-cta-band {
+  background-color: var(--color-aqua-soft);
+  border: 1px solid var(--color-aqua);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.import-cta-band h2 {
+  margin: 0 0 var(--space-1);
+}
+
+.import-cta-band p {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-dark-blue);
+}
+
+@media (min-width: 640px) {
+  .platforms-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .process-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .import-form-row-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 768px) {
+  .import-cta-band {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+@media (min-width: 1024px) {
+  .import-hero-grid {
+    grid-template-columns: 1.3fr 1fr;
+    gap: var(--space-10);
+  }
+
+  .platforms-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .process-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .import-form-layout {
+    grid-template-columns: 1.4fr 1fr;
+    gap: var(--space-8);
+  }
+
+  .import-form-card {
+    padding: var(--space-6);
+  }
+
+  .import-side-stack {
+    position: sticky;
+    top: 132px;
+  }
+}
+
+.import-hero::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 7%;
+  width: 28px;
+  background: linear-gradient(180deg, #FA9232, #F07C19);
+  transform: skewX(-24deg);
+  pointer-events: none;
+  opacity: 0.25;
+}

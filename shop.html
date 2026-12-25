@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop | BuyNex BD</title>
+  <meta
+    name="description"
+    content="Browse BuyNex BD retail and wholesale-eligible products in Bangladeshi Taka (৳) with search, category, and price filters."
+  />
+  <meta name="theme-color" content="#04465C" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/brand/favicon.svg" />
+  <link rel="canonical" href="https://buynex-bd.pages.dev/shop.html" />
+  <meta property="og:site_name" content="BuyNex BD" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_BD" />
+  <meta property="og:title" content="Shop | BuyNex BD" />
+  <meta property="og:description" content="Browse BuyNex BD retail and wholesale-eligible products in Bangladeshi Taka (৳) with search, category, and price filters." />
+  <meta property="og:url" content="https://buynex-bd.pages.dev/shop.html" />
+  <meta property="og:image" content="https://buynex-bd.pages.dev/assets/images/brand/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Shop | BuyNex BD" />
+  <meta name="twitter:description" content="Browse BuyNex BD retail and wholesale-eligible products in Bangladeshi Taka (৳) with search, category, and price filters." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&display=swap" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages/shop.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Shop</span>
+        </nav>
+        <h1>Shop Products</h1>
+        <p>Filter by category, price in Bangladeshi Taka (৳), stock availability, and wholesale MOQ eligibility.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="shop-layout">
+        <!-- Mobile Filter Trigger -->
+        <div class="mobile-filter-bar">
+          <button
+            type="button"
+            id="toggle-filters-btn"
+            class="btn btn-outline btn-sm"
+            aria-expanded="false"
+            aria-controls="shop-filters-panel"
+          >
+            Show Filters
+          </button>
+          <span id="mobile-result-count" class="shop-result-meta"></span>
+        </div>
+
+        <!-- Sidebar Filters -->
+        <aside id="shop-filters-panel" class="shop-filters is-collapsed-mobile" aria-label="Product filters">
+          <div class="filter-header">
+            <h2>Filter Catalog</h2>
+            <button type="button" id="reset-filters-btn" class="btn btn-outline btn-sm">Reset</button>
+          </div>
+
+          <div class="filter-group">
+            <label for="shop-search-input" class="filter-group-title" style="display:block;">Search Products</label>
+            <input
+              id="shop-search-input"
+              type="search"
+              class="form-control"
+              placeholder="Name, SKU, or keyword..."
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="filter-group">
+            <h3 class="filter-group-title">Category</h3>
+            <div id="filter-categories-list" class="filter-check-list" role="radiogroup" aria-label="Filter by category"></div>
+          </div>
+
+          <div class="filter-group">
+            <h3 class="filter-group-title">Price Range (৳)</h3>
+            <div class="price-inputs-row">
+              <div>
+                <label for="price-min-input" class="sr-only">Minimum price in Taka</label>
+                <input id="price-min-input" type="number" min="0" step="1" class="form-control" placeholder="Min ৳" />
+              </div>
+              <div>
+                <label for="price-max-input" class="sr-only">Maximum price in Taka</label>
+                <input id="price-max-input" type="number" min="0" step="1" class="form-control" placeholder="Max ৳" />
+              </div>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h3 class="filter-group-title">Availability &amp; Options</h3>
+            <div class="filter-check-list">
+              <label class="filter-check-label">
+                <input type="checkbox" id="filter-in-stock" />
+                <span>In Stock Only</span>
+              </label>
+              <label class="filter-check-label">
+                <input type="checkbox" id="filter-on-sale" />
+                <span>On Sale / Flash Sale</span>
+              </label>
+              <label class="filter-check-label">
+                <input type="checkbox" id="filter-wholesale" />
+                <span>Wholesale / MOQ Available</span>
+              </label>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Catalog Content -->
+        <section aria-label="Product catalog results">
+          <div class="shop-toolbar">
+            <div id="shop-result-count" class="shop-result-meta" aria-live="polite">Loading catalog...</div>
+            <div class="shop-sort-wrap">
+              <label for="shop-sort-select">Sort by:</label>
+              <select id="shop-sort-select" class="form-control" style="width:auto; min-width: 170px;">
+                <option value="featured">Default</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="name-asc">Name: A to Z</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="active-filters-bar" class="active-filters-bar is-hidden" aria-label="Active filters"></div>
+
+          <div id="shop-products-container" aria-live="polite"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script type="module" src="js/pages/shop.js"></script>
+</body>
+</html>

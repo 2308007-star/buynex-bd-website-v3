@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | BuyNex BD</title>
+  <meta
+    name="description"
+    content="Contact BuyNex BD via WhatsApp, phone, email, or official social channels for retail orders, wholesale inquiries, and China-to-Bangladesh custom imports."
+  />
+  <meta name="theme-color" content="#04465C" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/brand/favicon.svg" />
+  <link rel="canonical" href="https://buynex-bd.pages.dev/contact.html" />
+  <meta property="og:site_name" content="BuyNex BD" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_BD" />
+  <meta property="og:title" content="Contact Us | BuyNex BD" />
+  <meta property="og:description" content="Contact BuyNex BD via WhatsApp, phone, email, or official social channels for retail orders, wholesale inquiries, and China-to-Bangladesh custom imports." />
+  <meta property="og:url" content="https://buynex-bd.pages.dev/contact.html" />
+  <meta property="og:image" content="https://buynex-bd.pages.dev/assets/images/brand/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Contact Us | BuyNex BD" />
+  <meta name="twitter:description" content="Contact BuyNex BD via WhatsApp, phone, email, or official social channels for retail orders, wholesale inquiries, and China-to-Bangladesh custom imports." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&display=swap" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages/info.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="info-hero" aria-labelledby="contact-hero-heading">
+      <div class="container">
+        <nav class="info-breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Contact Us</span>
+        </nav>
+        <div class="info-hero-eyebrow">Customer &amp; B2B Support</div>
+        <h1 id="contact-hero-heading">Contact BuyNex BD</h1>
+        <p class="info-hero-lead">
+          Reach our team across Bangladesh for retail order verification, wholesale bulk pricing, reseller applications, or China-to-Bangladesh custom sourcing quotes.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Dynamic Contact Cards from data/site-config.json -->
+        <div class="contact-cards-grid" aria-label="BuyNex BD contact details">
+          <article class="contact-info-card">
+            <span class="badge badge-success" style="align-self:flex-start;">WhatsApp &amp; Phone</span>
+            <h2>Phone / WhatsApp</h2>
+            <p id="contact-phone-value" class="contact-info-value">+8801603896597, +880 1872-127128</p>
+            <p class="contact-info-note">Primary channel for order confirmation and quotes.</p>
+          </article>
+
+          <article class="contact-info-card">
+            <span class="badge badge-teal" style="align-self:flex-start;">Email</span>
+            <h2>Business Email</h2>
+            <p id="contact-email-value" class="contact-info-value">buynexbd.official@gmail.com</p>
+            <p class="contact-info-note">For formal correspondence and supplier documents.</p>
+          </article>
+
+          <article class="contact-info-card">
+            <span id="contact-location-badge" class="badge badge-aqua" style="align-self:flex-start;">Service Area</span>
+            <h2 id="contact-location-heading">Delivery Coverage</h2>
+            <p id="contact-address-value" class="contact-info-value">All 64 Districts of Bangladesh</p>
+            <p id="contact-coverage-value" class="contact-info-note">Delivery available across all of Bangladesh.</p>
+          </article>
+
+          <article class="contact-info-card">
+            <span class="badge badge-orange" style="align-self:flex-start;">Schedule</span>
+            <h2>Business Hours</h2>
+            <p id="contact-hours-value" class="contact-info-value">Open 24/7 (7 Days a Week)</p>
+            <p class="contact-info-note">Message us anytime on WhatsApp for orders and quotes.</p>
+          </article>
+        </div>
+
+        <!-- Main Contact Form + Direct Channels -->
+        <div class="contact-main-grid">
+          <article class="contact-form-card" aria-labelledby="contact-form-heading">
+            <h2 id="contact-form-heading" style="margin-bottom: var(--space-1);">Send a Message via WhatsApp</h2>
+            <p class="section-subtitle" style="margin-bottom: var(--space-5);">
+              Fill in your details below to generate a structured WhatsApp message (with a Copy Message fallback).
+            </p>
+
+            <form id="contact-inquiry-form" novalidate>
+              <div class="contact-form-row-2">
+                <div class="form-group">
+                  <label for="contact-name" class="form-label">
+                    Your Name<span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input id="contact-name" name="name" type="text" class="form-control" placeholder="Enter your full name" autocomplete="name" required aria-describedby="err-contact-name" />
+                  <span id="err-contact-name" class="form-error" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="contact-phone" class="form-label">
+                    Mobile / WhatsApp Number<span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input id="contact-phone" name="phone" type="tel" class="form-control" placeholder="e.g., 017XXXXXXXX" inputmode="tel" required aria-describedby="err-contact-phone" />
+                  <span id="err-contact-phone" class="form-error" role="alert"></span>
+                </div>
+              </div>
+
+              <div class="contact-form-row-2">
+                <div class="form-group">
+                  <label for="contact-topic" class="form-label">
+                    Inquiry Type<span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <select id="contact-topic" name="topic" class="form-control" required aria-describedby="err-contact-topic">
+                    <option value="">Select inquiry type...</option>
+                    <option value="Retail Order Support">Retail Order Support</option>
+                    <option value="Wholesale / Bulk Pricing">Wholesale / Bulk Pricing</option>
+                    <option value="Reseller Partnership">Reseller Partnership</option>
+                    <option value="China Custom Import">China Custom Import</option>
+                    <option value="General Business Inquiry">General Business Inquiry</option>
+                  </select>
+                  <span id="err-contact-topic" class="form-error" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="contact-district-select" class="form-label">
+                    District (Optional)
+                  </label>
+                  <select id="contact-district-select" name="districtSelect" class="form-control">
+                    <option value="">Select district (optional)...</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="contact-manual-district-wrap" class="form-group is-hidden">
+                <label for="contact-district-manual" class="form-label">
+                  Enter District / Area Name<span class="required-mark" aria-hidden="true">*</span>
+                </label>
+                <input id="contact-district-manual" name="districtManual" type="text" class="form-control" placeholder="Type your district or upazila" aria-describedby="err-contact-district-manual" />
+                <span id="err-contact-district-manual" class="form-error" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-message" class="form-label">
+                  Message<span class="required-mark" aria-hidden="true">*</span>
+                </label>
+                <textarea id="contact-message" name="message" rows="4" class="form-control" placeholder="How can BuyNex BD help you?" required aria-describedby="err-contact-message"></textarea>
+                <span id="err-contact-message" class="form-error" role="alert"></span>
+              </div>
+
+              <div class="notice-box notice-info">
+                <strong>Direct WhatsApp Routing:</strong> This website does not submit forms to a backend server or store your details in browser storage. Clicking below prepares your WhatsApp message for BuyNex BD.
+              </div>
+
+              <div class="contact-submit-stack">
+                <button type="submit" id="contact-submit-btn" class="btn btn-whatsapp btn-lg btn-block">
+                  Send Message via WhatsApp
+                </button>
+                <button type="button" id="contact-copy-btn" class="btn btn-outline btn-block">
+                  Copy Message (Fallback)
+                </button>
+              </div>
+              <p id="contact-copy-status" class="form-hint" aria-live="polite" style="margin-top: var(--space-2); margin-bottom: 0;"></p>
+            </form>
+          </article>
+
+          <aside class="contact-side-stack" aria-label="Direct WhatsApp, social links, and inquiry guidance">
+            <div class="contact-panel">
+              <h3>Quick WhatsApp Contact</h3>
+              <p class="section-subtitle" style="margin-bottom: var(--space-4);">
+                Prefer to message BuyNex BD directly without filling out a form? Start a quick WhatsApp message right away.
+              </p>
+              <button type="button" id="contact-direct-whatsapp-btn" class="btn btn-whatsapp btn-block">
+                Open WhatsApp Chat
+              </button>
+            </div>
+
+            <div class="contact-panel">
+              <h3>Facebook &amp; Official Social Channels</h3>
+              <p class="section-subtitle">Follow BuyNex BD updates, stock arrivals, and offers on our official channels.</p>
+              <div id="contact-social-links" class="social-links-wrap" aria-live="polite"></div>
+            </div>
+
+            <div class="contact-panel">
+              <h3>Business Inquiry Guide</h3>
+              <ul class="inquiry-channel-list">
+                <li>
+                  <strong>Retail Orders</strong>
+                  Add products via <a href="shop.html">Shop</a> and submit your delivery details through <a href="cart.html">Shopping Cart</a>.
+                </li>
+                <li>
+                  <strong>Wholesale &amp; Resellers</strong>
+                  Check MOQ price tiers and apply directly on the <a href="wholesale.html">Wholesale</a> page.
+                </li>
+                <li>
+                  <strong>China Custom Import</strong>
+                  Share 1688, Taobao, or Alibaba links on the <a href="custom-import.html">Custom Import</a> page.
+                </li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact FAQs -->
+    <section class="section info-surface-band" aria-labelledby="contact-faq-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="contact-faq-heading" class="section-title">Quick Contact FAQs</h2>
+            <p class="section-subtitle">Common questions about ordering and reaching BuyNex BD.</p>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>How do I confirm an order placed through this website?</summary>
+            <p class="faq-answer">
+              Sending your cart or inquiry message on WhatsApp starts the confirmation process. BuyNex BD will verify item availability, confirm the delivery charge to your Bangladesh district, and confirm your order directly inside WhatsApp.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Do you deliver to my district outside Dhaka?</summary>
+            <p class="faq-answer">
+              Yes. BuyNex BD supports delivery across Dhaka and all 64 districts of Bangladesh. Inside Dhaka and Dhaka Sub-Areas follow their configured zones, and all districts outside Dhaka use the Outside Dhaka delivery zone.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I share product screenshots or supplier links on WhatsApp?</summary>
+            <p class="faq-answer">
+              Yes. Once you open WhatsApp with BuyNex BD, you can attach product photos, screenshots, or spreadsheets directly in the chat.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script type="module" src="js/pages/contact.js"></script>
+</body>
+</html>

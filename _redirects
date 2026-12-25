@@ -1,0 +1,8 @@
+# BuyNex BD — Cloudflare Pages Redirect Rules
+# Keeps older privacy-policy link pointing cleanly to privacy.html
+/privacy-policy.html /privacy.html 301
+/privacy-policy /privacy.html 301
+
+# Future WordPress + WooCommerce Migration Reference (keep commented until migration):
+# /shop.html /shop/ 301
+# /cart.html /cart/ 301

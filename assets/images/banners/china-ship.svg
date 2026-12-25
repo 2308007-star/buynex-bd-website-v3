@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 185" fill="none">
+  <defs>
+    <linearGradient id="hullG" x1="20" y1="108" x2="315" y2="150" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#052E44"/>
+      <stop offset="100%" stop-color="#0D5578"/>
+    </linearGradient>
+    <linearGradient id="waterG" x1="0" y1="142" x2="360" y2="185" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1280A8"/>
+      <stop offset="100%" stop-color="#064261"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="78" cy="28" rx="36" ry="11" fill="#FFFFFF" opacity="0.82"/>
+  <ellipse cx="106" cy="24" rx="22" ry="9" fill="#FFFFFF" opacity="0.88"/>
+  <ellipse cx="268" cy="22" rx="28" ry="8" fill="#FFFFFF" opacity="0.72"/>
+  <path d="M248 34l30-6-11 12 4 8-8-4-10 4 4-8-9-6z" fill="#0B4F6C" opacity="0.88"/>
+  <path d="M192 50c20-5 40-10 55-14" stroke="#F07C19" stroke-width="2" stroke-dasharray="5 4" opacity="0.75"/>
+  <rect x="46" y="38" width="40" height="68" rx="4" fill="#FFFFFF" stroke="#B6D6E6" stroke-width="1.5"/>
+  <rect x="52" y="46" width="28" height="8" rx="2" fill="#07354C"/>
+  <rect x="52" y="60" width="28" height="6" rx="2" fill="#38BDF8" opacity="0.75"/>
+  <rect x="60" y="24" width="12" height="15" rx="2" fill="#F07C19"/>
+  <rect x="90" y="86" width="46" height="20" rx="2" fill="#F07C19"/>
+  <rect x="138" y="86" width="46" height="20" rx="2" fill="#0D7FA0"/>
+  <rect x="186" y="86" width="46" height="20" rx="2" fill="#E23E29"/>
+  <rect x="234" y="86" width="46" height="20" rx="2" fill="#07354C"/>
+  <rect x="98" y="65" width="44" height="20" rx="2" fill="#0EA5E9"/>
+  <rect x="144" y="65" width="44" height="20" rx="2" fill="#F59E0B"/>
+  <rect x="190" y="65" width="44" height="20" rx="2" fill="#0D9488"/>
+  <rect x="236" y="65" width="36" height="20" rx="2" fill="#F07C19"/>
+  <rect x="116" y="45" width="40" height="19" rx="2" fill="#0B4F6C"/>
+  <rect x="158" y="45" width="40" height="19" rx="2" fill="#E23E29"/>
+  <rect x="200" y="45" width="38" height="19" rx="2" fill="#0284C7"/>
+  <path d="M18 106h302l-26 42H38L18 106z" fill="url(#hullG)"/>
+  <path d="M27 134h278l-8 14H36l-9-14z" fill="#D94225"/>
+  <path d="M24 116h290" stroke="#38BDF8" stroke-width="2" opacity="0.5"/>
+  <path d="M0 144c34-8 66 8 100 0s66 8 100 0 66 8 100 0 40 6 60 0v41H0v-41z" fill="url(#waterG)"/>
+  <path d="M0 158c38-6 74 6 112 0s74 6 112 0 74 6 136 0v27H0v-27z" fill="#38BDF8" opacity="0.22"/>
+  <path d="M36 150c24-3 48 3 72 0M156 152c28-3 56 3 84 0M266 149c20-3 40 3 60 0" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.65"/>
+</svg>
