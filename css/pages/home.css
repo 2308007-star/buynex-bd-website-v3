@@ -922,3 +922,120 @@
     padding-inline: var(--space-6);
   }
 }
+
+/* ==========================================================================
+   Pure Custom Visual Hero Banner (Slide 1) + Connected Action & Trust Bar
+   ========================================================================== */
+.hero-pure-banner-link {
+  display: block;
+  width: 100%;
+  background: linear-gradient(90deg, #F6FBFE 0%, #E7F4FC 60%, #0C5678 100%);
+  line-height: 0;
+}
+
+.hero-pure-banner-img {
+  display: block;
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  height: auto;
+  aspect-ratio: 1023 / 438;
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* Remove readability scrim on the pure custom visual slide so colors stay 100% vivid */
+.hero-slide-visual::before {
+  display: none !important;
+}
+
+/* Connected Hero Action & Trust Bar directly below the Hero Banner */
+.hero-action-bar {
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 3px 10px rgba(4, 59, 98, 0.04);
+}
+
+.hero-action-bar-inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  align-items: center;
+  padding-block: 0.9rem;
+}
+
+.hero-bar-title {
+  margin: 0 0 0.2rem;
+  font-size: clamp(1.18rem, 4.4vw, 1.48rem);
+  line-height: 1.18;
+  font-weight: 800;
+  color: var(--color-dark-blue);
+}
+
+.hero-bar-title span {
+  color: var(--color-orange);
+}
+
+.hero-bar-sub {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  line-height: 1.4;
+}
+
+.hero-bar-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+}
+
+.hero-bar-buttons .btn {
+  padding: 0.58rem 0.9rem;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.hero-bar-trust {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.42rem;
+}
+
+@media (min-width: 640px) {
+  .hero-bar-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .hero-bar-trust {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-pure-banner-img {
+    max-height: 470px;
+  }
+
+  .hero-action-bar-inner {
+    grid-template-columns: 1.25fr auto auto;
+    gap: 1.25rem;
+    padding-block: 0.85rem;
+  }
+
+  .hero-bar-trust {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.85rem;
+  }
+
+  .hero-bar-trust .hero-trust-pill {
+    padding: 0.28rem 0.55rem;
+    background-color: var(--color-aqua-soft);
+    border: 1px solid #D3E7F4;
+    border-radius: var(--radius-full);
+    font-size: 0.72rem;
+  }
+}

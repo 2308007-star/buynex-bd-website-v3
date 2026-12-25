@@ -4,16 +4,16 @@
  * Never loads products.sample.json, never invents ratings or fake customer reviews.
  */
 
-import { initSiteLayout } from '../components/layout-init.js?v=6';
-import { bindProductCardActions, renderProductCard } from '../components/product-card.js?v=6';
-import { getCategories, getProducts, getReviews } from '../core/data-loader.js?v=6';
+import { initSiteLayout } from '../components/layout-init.js?v=7';
+import { bindProductCardActions, renderProductCard } from '../components/product-card.js?v=7';
+import { getCategories, getProducts, getReviews } from '../core/data-loader.js?v=7';
 import {
   escapeHtml,
   formatCurrency,
   getDiscountPercent,
   getEffectiveRetailPrice,
   getSafeImagePath
-} from '../core/formatters.js?v=6';
+} from '../core/formatters.js?v=7';
 
 function initHeroSlider() {
   const slider = document.getElementById('hero-slider');

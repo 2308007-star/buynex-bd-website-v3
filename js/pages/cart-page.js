@@ -7,8 +7,8 @@
  * - Provides transparent WhatsApp dispatch modal and Copy Order Message fallback
  */
 
-import { showToast } from '../components/cart-drawer.js?v=6';
-import { initSiteLayout } from '../components/layout-init.js?v=6';
+import { showToast } from '../components/cart-drawer.js?v=7';
+import { initSiteLayout } from '../components/layout-init.js?v=7';
 import {
   clearCart,
   getHydratedCart,
@@ -18,11 +18,11 @@ import {
   removeUnavailableItems,
   subscribeCart,
   updateCartQuantity
-} from '../core/cart.js?v=6';
-import { getDeliveryAreas, resolveDeliveryZone } from '../core/data-loader.js?v=6';
-import { clearFormErrors, setFieldError, validateForm } from '../core/form-validator.js?v=6';
-import { escapeHtml, formatCurrency, getSafeImagePath } from '../core/formatters.js?v=6';
-import { dispatchViaWhatsApp, formatCartOrderMessage } from '../core/whatsapp.js?v=6';
+} from '../core/cart.js?v=7';
+import { getDeliveryAreas, resolveDeliveryZone } from '../core/data-loader.js?v=7';
+import { clearFormErrors, setFieldError, validateForm } from '../core/form-validator.js?v=7';
+import { escapeHtml, formatCurrency, getSafeImagePath } from '../core/formatters.js?v=7';
+import { dispatchViaWhatsApp, formatCartOrderMessage } from '../core/whatsapp.js?v=7';
 
 const MANUAL_DISTRICT_VALUE = '__manual__';
 

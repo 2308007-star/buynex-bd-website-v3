@@ -5,8 +5,8 @@
  * a Copy Message fallback, and never claims an order is confirmed automatically.
  */
 
-import { getCachedSiteConfig, getSiteConfig } from './data-loader.js?v=6';
-import { escapeHtml, formatCurrency } from './formatters.js?v=6';
+import { getCachedSiteConfig, getSiteConfig } from './data-loader.js?v=7';
+import { escapeHtml, formatCurrency } from './formatters.js?v=7';
 
 export function sanitizeWhatsAppNumber(rawNumber) {
   if (!rawNumber || typeof rawNumber !== 'string') return '';

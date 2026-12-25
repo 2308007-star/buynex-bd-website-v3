@@ -7,11 +7,11 @@
  * - Never stores customer personal information in localStorage or sessionStorage
  */
 
-import { openCartDrawer, showToast } from '../components/cart-drawer.js?v=6';
-import { initSiteLayout } from '../components/layout-init.js?v=6';
-import { addToCart, MAX_CART_QUANTITY, parseValidQuantity } from '../core/cart.js?v=6';
-import { getCategories, getDeliveryAreas, getProducts, resolveDeliveryZone } from '../core/data-loader.js?v=6';
-import { attachLiveErrorClear, setFieldError, validateForm } from '../core/form-validator.js?v=6';
+import { openCartDrawer, showToast } from '../components/cart-drawer.js?v=7';
+import { initSiteLayout } from '../components/layout-init.js?v=7';
+import { addToCart, MAX_CART_QUANTITY, parseValidQuantity } from '../core/cart.js?v=7';
+import { getCategories, getDeliveryAreas, getProducts, resolveDeliveryZone } from '../core/data-loader.js?v=7';
+import { attachLiveErrorClear, setFieldError, validateForm } from '../core/form-validator.js?v=7';
 import {
   escapeHtml,
   formatCurrency,
@@ -19,8 +19,8 @@ import {
   getSafeImagePath,
   getStockBadgeInfo,
   resolveUnitPricing
-} from '../core/formatters.js?v=6';
-import { dispatchViaWhatsApp, formatInquiryMessage } from '../core/whatsapp.js?v=6';
+} from '../core/formatters.js?v=7';
+import { dispatchViaWhatsApp, formatInquiryMessage } from '../core/whatsapp.js?v=7';
 
 const MANUAL_DISTRICT_VALUE = '__manual__';
 

@@ -2,8 +2,8 @@
  * BuyNex BD — Accessible Live Header Product Search with Category Filter
  */
 
-import { getProducts, getSiteConfig } from '../core/data-loader.js?v=6';
-import { escapeHtml, formatCurrency, getEffectiveRetailPrice, getSafeImagePath } from '../core/formatters.js?v=6';
+import { getProducts, getSiteConfig } from '../core/data-loader.js?v=7';
+import { escapeHtml, formatCurrency, getEffectiveRetailPrice, getSafeImagePath } from '../core/formatters.js?v=7';
 
 export function initHeaderSearch() {
   const form = document.getElementById('header-search-form');

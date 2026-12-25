@@ -4,8 +4,8 @@
  * Never stores customer PII, addresses, or payment information.
  */
 
-import { getProducts } from './data-loader.js?v=6';
-import { getStockBadgeInfo, resolveUnitPricing } from './formatters.js?v=6';
+import { getProducts } from './data-loader.js?v=7';
+import { getStockBadgeInfo, resolveUnitPricing } from './formatters.js?v=7';
 
 const STORAGE_KEY = 'buynex_bd_cart_v1';
 export const MAX_CART_QUANTITY = 9999;
