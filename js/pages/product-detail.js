@@ -5,11 +5,11 @@
  * direct WhatsApp order request, accessible tabs, and related products.
  */
 
-import { openCartDrawer, showToast } from '../components/cart-drawer.js';
-import { initSiteLayout } from '../components/layout-init.js';
-import { bindProductCardActions, renderProductCard } from '../components/product-card.js';
-import { addToCart } from '../core/cart.js';
-import { getCategories, getDeliveryAreas, getProductBySlug, getProducts } from '../core/data-loader.js';
+import { openCartDrawer, showToast } from '../components/cart-drawer.js?v=6';
+import { initSiteLayout } from '../components/layout-init.js?v=6';
+import { bindProductCardActions, renderProductCard } from '../components/product-card.js?v=6';
+import { addToCart } from '../core/cart.js?v=6';
+import { getCategories, getDeliveryAreas, getProductBySlug, getProducts } from '../core/data-loader.js?v=6';
 import {
   escapeHtml,
   formatCurrency,
@@ -17,8 +17,8 @@ import {
   getEffectiveRetailPrice,
   getStockBadgeInfo,
   resolveUnitPricing
-} from '../core/formatters.js';
-import { dispatchViaWhatsApp, formatInquiryMessage } from '../core/whatsapp.js';
+} from '../core/formatters.js?v=6';
+import { dispatchViaWhatsApp, formatInquiryMessage } from '../core/whatsapp.js?v=6';
 
 function renderNotFoundState(slug, hasAnyProducts) {
   const root = document.getElementById('product-detail-root');

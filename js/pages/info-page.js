@@ -4,8 +4,8 @@
  * and binds optional WhatsApp inquiry buttons.
  */
 
-import { initSiteLayout } from '../components/layout-init.js';
-import { dispatchViaWhatsApp, formatInquiryMessage } from '../core/whatsapp.js';
+import { initSiteLayout } from '../components/layout-init.js?v=6';
+import { dispatchViaWhatsApp, formatInquiryMessage } from '../core/whatsapp.js?v=6';
 
 async function initInfoPage() {
   const config = await initSiteLayout();

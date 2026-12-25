@@ -6,14 +6,16 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
 
-# Always revalidate JSON data files so product, price, and config edits go live immediately
+# Always revalidate HTML, JSON, CSS, JS, and brand assets so updates appear immediately
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
 /data/*
   Cache-Control: public, max-age=0, must-revalidate
-
-# Cache static stylesheets, scripts, and brand/category/product media
 /css/*
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=0, must-revalidate
 /js/*
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=0, must-revalidate
+/assets/images/brand/*
+  Cache-Control: public, max-age=0, must-revalidate
 /assets/*
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=3600, must-revalidate

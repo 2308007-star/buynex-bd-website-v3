@@ -4,16 +4,16 @@
  * Never loads products.sample.json, never invents ratings or fake customer reviews.
  */
 
-import { initSiteLayout } from '../components/layout-init.js';
-import { bindProductCardActions, renderProductCard } from '../components/product-card.js';
-import { getCategories, getProducts, getReviews } from '../core/data-loader.js';
+import { initSiteLayout } from '../components/layout-init.js?v=6';
+import { bindProductCardActions, renderProductCard } from '../components/product-card.js?v=6';
+import { getCategories, getProducts, getReviews } from '../core/data-loader.js?v=6';
 import {
   escapeHtml,
   formatCurrency,
   getDiscountPercent,
   getEffectiveRetailPrice,
   getSafeImagePath
-} from '../core/formatters.js';
+} from '../core/formatters.js?v=6';
 
 function initHeroSlider() {
   const slider = document.getElementById('hero-slider');
@@ -38,6 +38,24 @@ function initHeroSlider() {
   dots.forEach((dot) => {
     dot.addEventListener('click', () => goTo(Number(dot.dataset.heroDot) || 0));
   });
+
+  // Natural mobile touch swipe support
+  let touchStartX = 0;
+  let touchStartY = 0;
+  slider.addEventListener('touchstart', (e) => {
+    if (!e.touches || !e.touches[0]) return;
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+
+  slider.addEventListener('touchend', (e) => {
+    if (!e.changedTouches || !e.changedTouches[0]) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+      goTo(dx < 0 ? current + 1 : current - 1);
+    }
+  }, { passive: true });
 }
 
 function renderHeroFeaturedProduct(products, config) {

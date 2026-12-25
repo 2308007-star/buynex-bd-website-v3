@@ -3,7 +3,7 @@
  * Strictly renders real BDT prices, configured discounts only, stock status, and NO fake ratings.
  */
 
-import { addToCart } from '../core/cart.js';
+import { addToCart } from '../core/cart.js?v=6';
 import {
   escapeHtml,
   formatCurrency,
@@ -11,8 +11,8 @@ import {
   getEffectiveRetailPrice,
   getSafeImagePath,
   getStockBadgeInfo
-} from '../core/formatters.js';
-import { openCartDrawer, showToast } from './cart-drawer.js';
+} from '../core/formatters.js?v=6';
+import { openCartDrawer, showToast } from './cart-drawer.js?v=6';
 
 export function renderProductCard(product, { currencySymbol = '৳', categoryName = '' } = {}) {
   const effectivePrice = getEffectiveRetailPrice(product);

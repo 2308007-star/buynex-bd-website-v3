@@ -6,11 +6,11 @@
  * WhatsApp Deal-Updates Bar (honest — zero fake newsletter backend), and Deep Navy Footer.
  */
 
-import { getCategories, getSiteConfig } from '../core/data-loader.js';
-import { escapeHtml } from '../core/formatters.js';
-import { dispatchViaWhatsApp, formatInquiryMessage } from '../core/whatsapp.js';
-import { closeCartDrawer, initCartDrawer } from './cart-drawer.js';
-import { initHeaderSearch } from './search.js';
+import { getCategories, getSiteConfig } from '../core/data-loader.js?v=6';
+import { escapeHtml } from '../core/formatters.js?v=6';
+import { dispatchViaWhatsApp, formatInquiryMessage } from '../core/whatsapp.js?v=6';
+import { closeCartDrawer, initCartDrawer } from './cart-drawer.js?v=6';
+import { initHeaderSearch } from './search.js?v=6';
 
 const MOBILE_NAV_ITEMS = [
   { href: 'index.html', label: 'Home' },
@@ -84,8 +84,8 @@ function buildHeaderHtml(config, categories, currentFile) {
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
             China to Bangladesh
           </span>
-          <span class="top-utility-divider" aria-hidden="true">|</span>
-          <span class="top-utility-item">Trusted Shopping Partner</span>
+          <span class="top-utility-divider top-utility-hide-sm" aria-hidden="true">|</span>
+          <span class="top-utility-item top-utility-hide-sm">Trusted Shopping Partner</span>
         </div>
 
         <div class="top-utility-right">
@@ -235,6 +235,17 @@ function buildHeaderHtml(config, categories, currentFile) {
             <li><a class="nav-link" href="about.html"${isCurrent('about.html')}>About Us</a></li>
             <li><a class="nav-link" href="contact.html"${isCurrent('contact.html')}>Contact</a></li>
           </ul>
+        </div>
+      </nav>
+      <!-- Mobile Quick-Nav Strip (visible < 768px only) -->
+      <nav class="mobile-quick-nav" aria-label="Quick mobile navigation">
+        <div class="mobile-quick-nav-scroll">
+          <a class="mobile-qnav-pill" href="index.html"${isCurrent('index.html')}>Home</a>
+          <a class="mobile-qnav-pill" href="shop.html"${isCurrent('shop.html')}>Shop</a>
+          <a class="mobile-qnav-pill mobile-qnav-flash" href="shop.html?sale=1"${isSalePage ? ' aria-current="page"' : ''}>&#9889; Flash Sale</a>
+          <a class="mobile-qnav-pill" href="custom-import.html"${isCurrent('custom-import.html')}>&#9992; China Import</a>
+          <a class="mobile-qnav-pill" href="wholesale.html"${isCurrent('wholesale.html')}>Wholesale</a>
+          <a class="mobile-qnav-pill" href="contact.html"${isCurrent('contact.html')}>Contact</a>
         </div>
       </nav>
     </header>

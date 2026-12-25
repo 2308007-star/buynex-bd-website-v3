@@ -1,13 +1,13 @@
 /* ==========================================================================
-   BuyNex BD — Homepage Styles (Matched to Reference E-Commerce Screenshot)
+   BuyNex BD — Storefront Homepage Styles (Mobile App-Grade + Desktop Reference)
    ========================================================================== */
 
-/* Full-Bleed Edge-to-Edge Commercial Photo Hero Banner */
+/* Full-Bleed Commercial Photo Hero Banner */
 .hero-banner-full {
   position: relative;
   width: 100%;
   overflow: hidden;
-  background-color: #E7F4FC;
+  background: linear-gradient(180deg, #F4FAFE 0%, #E6F4FC 100%);
   border-bottom: 1px solid #CFE3F0;
 }
 
@@ -26,55 +26,78 @@
   display: block;
 }
 
+/* On mobile (< 1024px), hide the faded background image and show the crisp top visual banner instead */
 .hero-slide-bg {
-  position: absolute;
-  inset: 0;
+  display: none;
+}
+
+.hero-mobile-visual {
+  position: relative;
+  width: 100%;
+  height: 175px;
+  overflow: hidden;
+  background-color: #DDEFF9;
+}
+
+.hero-mobile-visual img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center center;
-  z-index: 0;
-  pointer-events: none;
-  user-select: none;
+  object-position: 82% center;
+  display: block;
 }
 
-/* Soft readability scrim so left typography stays razor-sharp while letting studio products & ocean ship shine */
-.hero-slide::before {
+.hero-mobile-visual::after {
   content: "";
   position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(247, 251, 254, 0.94) 0%, rgba(239, 248, 253, 0.88) 60%, rgba(11, 86, 111, 0.22) 100%);
-  z-index: 1;
+  inset: auto 0 0 0;
+  height: 36px;
+  background: linear-gradient(180deg, rgba(244, 250, 254, 0) 0%, #F4FAFE 100%);
   pointer-events: none;
+}
+
+.hero-mobile-route-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-full);
+  background-color: rgba(4, 59, 87, 0.86);
+  backdrop-filter: blur(4px);
+  color: #FFFFFF;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  border: 1px solid rgba(255, 255, 255, 0.25);
 }
 
 .hero-inner {
   position: relative;
   z-index: 2;
-}
-
-.hero-inner {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-5);
+  gap: 1rem;
   align-items: center;
-  padding-block: 1.75rem 2.2rem;
+  padding-block: 0.85rem 2.15rem;
 }
 
+/* Hide duplicate logo inside hero on mobile — sticky header already shows the logo */
 .hero-brand-mark {
-  height: 58px;
+  display: none;
+  height: 54px;
   width: auto;
   object-fit: contain;
   mix-blend-mode: multiply;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.35rem;
 }
 
 .hero-headline {
-  font-size: clamp(1.75rem, 3.2vw, 2.55rem);
-  line-height: 1.13;
+  font-size: clamp(1.55rem, 6.2vw, 2.45rem);
+  line-height: 1.14;
   font-weight: 800;
   color: var(--color-dark-blue);
-  margin: 0 0 0.55rem;
+  margin: 0 0 0.45rem;
 }
 
 .hero-headline .accent-orange {
@@ -83,36 +106,49 @@
 }
 
 .hero-subcopy {
-  font-size: 0.94rem;
+  font-size: 0.84rem;
+  line-height: 1.48;
   color: #36566B;
-  max-width: 40ch;
-  margin: 0 0 1.15rem;
+  max-width: 42ch;
+  margin: 0 0 0.9rem;
   font-weight: 500;
 }
 
+/* Mobile CTA row: neat side-by-side equal-width buttons */
 .hero-cta-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.7rem;
-  margin-bottom: 1.15rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+  margin-bottom: 0.9rem;
 }
 
+.hero-cta-row .btn {
+  padding: 0.64rem 0.75rem;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+/* Symmetrical 2x2 Trust Badge Grid on Mobile */
 .hero-trust-strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem 1.25rem;
-  padding-top: 0.7rem;
-  border-top: 1px solid rgba(4, 59, 87, 0.12);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+  padding-top: 0;
+  border-top: 0;
 }
 
 .hero-trust-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  font-size: 0.75rem;
+  gap: 0.38rem;
+  padding: 0.4rem 0.55rem;
+  border-radius: var(--radius-md);
+  background-color: rgba(255, 255, 255, 0.84);
+  border: 1px solid #D4E6F2;
+  font-size: 0.72rem;
   font-weight: 700;
   color: var(--color-dark-blue);
+  white-space: nowrap;
 }
 
 .hero-trust-pill svg {
@@ -120,7 +156,7 @@
   flex-shrink: 0;
 }
 
-/* Center Spotlight (Live Product Card) */
+/* Featured Live Deal Card */
 .hero-spotlight-wrap {
   display: flex;
   justify-content: center;
@@ -128,23 +164,22 @@
 
 .hero-featured-card {
   display: grid;
-  grid-template-columns: 108px 1fr;
-  gap: 0.9rem;
+  grid-template-columns: 92px 1fr;
+  gap: 0.8rem;
   align-items: center;
   width: 100%;
-  max-width: 340px;
-  background: rgba(255, 255, 255, 0.96);
-  border: 1px solid rgba(255, 255, 255, 0.95);
+  background: #FFFFFF;
+  border: 1px solid #D3E5F1;
   border-radius: var(--radius-lg);
-  padding: 0.7rem;
-  box-shadow: 0 12px 28px rgba(4, 59, 87, 0.18);
+  padding: 0.65rem;
+  box-shadow: 0 8px 22px rgba(4, 59, 87, 0.11);
   color: var(--color-dark-blue);
   transition: transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .hero-featured-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 16px 34px rgba(4, 59, 87, 0.24);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(4, 59, 87, 0.17);
   color: var(--color-dark-blue);
 }
 
@@ -168,14 +203,14 @@
   left: 5px;
   background-color: var(--color-sale-red);
   color: #FFFFFF;
-  font-size: 0.66rem;
+  font-size: 0.64rem;
   font-weight: 800;
   padding: 2px 6px;
   border-radius: var(--radius-full);
 }
 
 .hero-featured-label {
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -184,7 +219,7 @@
 }
 
 .hero-featured-title {
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   font-weight: 800;
   color: var(--color-dark-blue);
   margin: 0 0 4px;
@@ -195,55 +230,53 @@
   display: flex;
   align-items: baseline;
   gap: 0.4rem;
-  margin-bottom: 5px;
+  margin-bottom: 4px;
 }
 
 .hero-featured-prices strong {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   color: var(--color-sale-red);
   font-weight: 800;
 }
 
 .hero-featured-prices s {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   color: #7D93A5;
 }
 
 .hero-featured-link {
-  font-size: 0.74rem;
+  font-size: 0.73rem;
   font-weight: 800;
   color: var(--color-nav-teal);
 }
 
-/* Far-Right China -> Bangladesh Typography Overlay */
+/* Desktop Far-Right Ocean Route Text (hidden on mobile because top badge shows it cleanly) */
 .hero-ocean-callout {
-  background: linear-gradient(135deg, rgba(10, 62, 92, 0.92), rgba(5, 43, 66, 0.94));
-  color: #FFFFFF;
-  border-left: 5px solid var(--color-orange);
-  border-radius: var(--radius-lg);
-  padding: 1rem 1.2rem;
+  display: none;
 }
 
 .hero-ocean-title {
-  font-size: 1.45rem;
+  font-size: 1.65rem;
   font-weight: 800;
   font-style: italic;
-  line-height: 1.14;
+  line-height: 1.12;
   color: #FFFFFF;
-  margin: 0 0 0.35rem;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+  margin: 0 0 0.25rem;
+  text-shadow: 0 2px 12px rgba(1, 31, 48, 0.55);
 }
 
 .hero-ocean-sub {
   font-size: 0.86rem;
   font-style: italic;
-  font-weight: 600;
-  color: #E0F4FC;
+  font-weight: 700;
+  color: #F0F9FF;
   margin: 0;
+  text-shadow: 0 2px 8px rgba(1, 31, 48, 0.55);
 }
 
-/* Slider Arrows & Dots */
+/* Slider Arrows: hidden on mobile (touch swipe + dots instead — zero text overlap!) */
 .hero-arrow {
+  display: none;
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
@@ -254,7 +287,6 @@
   border: 0;
   background-color: rgba(4, 59, 87, 0.72);
   color: #FFFFFF;
-  display: inline-flex;
   align-items: center;
   justify-content: center;
   transition: background-color var(--transition-fast);
@@ -280,7 +312,7 @@
   border-radius: var(--radius-full);
   border: 0;
   padding: 0;
-  background-color: rgba(4, 59, 87, 0.3);
+  background-color: rgba(4, 59, 87, 0.28);
   transition: width var(--transition-fast), background-color var(--transition-fast);
 }
 
@@ -290,12 +322,18 @@
 }
 
 /* ==========================================================================
-   Shop By Category — Crisp Horizontal White Square Cards
+   Shop By Category — Compact App-Style 3-Col Mobile Grid -> 6-Col Desktop
    ========================================================================== */
 .category-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.85rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+@media (max-width: 350px) {
+  .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .category-card {
@@ -306,7 +344,7 @@
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  padding: 0.55rem 0.55rem 0.8rem;
+  padding: 0.42rem 0.42rem 0.65rem;
   box-shadow: var(--shadow-sm);
   overflow: hidden;
   transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
@@ -325,7 +363,7 @@
   border-radius: var(--radius-md);
   background-color: #F7FAFC;
   overflow: hidden;
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.45rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -344,43 +382,43 @@
 
 .category-card-title {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: 0.72rem;
   font-weight: 700;
   color: var(--color-dark-blue);
-  line-height: 1.28;
+  line-height: 1.24;
 }
 
 /* ==========================================================================
-   Flash Sale Pill, Countdown & Companion Service Card (when catalog < 3)
+   Flash Sale Pill, Countdown & Companion Service Card
    ========================================================================== */
 .flash-badge-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  padding: 0.2rem 0.65rem;
+  padding: 0.2rem 0.6rem;
   border-radius: var(--radius-full);
   background: linear-gradient(180deg, var(--color-orange-light), var(--color-orange));
   color: #FFFFFF;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 800;
 }
 
 .flash-countdown {
   display: inline-flex;
   align-items: center;
-  gap: 0.28rem;
-  padding: 0.2rem 0.6rem;
+  gap: 0.26rem;
+  padding: 0.2rem 0.58rem;
   border-radius: var(--radius-full);
   background: linear-gradient(180deg, var(--color-orange-light), var(--color-orange));
   color: #FFFFFF;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 800;
 }
 
 .flash-countdown-unit {
   background-color: #FFFFFF;
   color: var(--color-dark-blue);
-  padding: 0.1rem 0.36rem;
+  padding: 0.08rem 0.34rem;
   border-radius: 4px;
   font-weight: 800;
 }
@@ -394,18 +432,18 @@
   background: linear-gradient(115deg, #F4FAFE 0%, #E4F3FC 100%);
   border: 1px dashed #9ACBE3;
   border-radius: var(--radius-lg);
-  padding: var(--space-5);
+  padding: 1.05rem;
 }
 
 .catalog-companion-banner h3 {
   margin: 0 0 0.25rem;
-  font-size: 1rem;
+  font-size: 0.96rem;
   color: var(--color-dark-blue);
 }
 
 .catalog-companion-banner p {
   margin: 0;
-  font-size: 0.84rem;
+  font-size: 0.81rem;
   color: #425E73;
   max-width: 56ch;
 }
@@ -413,20 +451,20 @@
 .catalog-companion-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
+  gap: 0.55rem;
 }
 
 /* ==========================================================================
    Want Something From China? Horizontal Banner
    ========================================================================== */
 .china-banner-card {
-  background: linear-gradient(95deg, #D8EFFB 0%, #EEF8FE 45%, #DDF2FC 100%);
+  background: linear-gradient(180deg, #E2F3FC 0%, #EEF8FE 55%, #DCF1FC 100%);
   border: 1px solid #C4E2F3;
   border-radius: var(--radius-xl);
   overflow: hidden;
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-4);
+  gap: 0.95rem;
   align-items: center;
   box-shadow: var(--shadow-sm);
 }
@@ -437,7 +475,7 @@
   align-items: stretch;
   justify-content: center;
   overflow: hidden;
-  min-height: 155px;
+  height: 155px;
 }
 
 .china-banner-ship {
@@ -449,26 +487,27 @@
 }
 
 .china-banner-copy {
-  padding: 0 var(--space-5);
+  padding: 0 1.1rem;
+  text-align: center;
 }
 
 .china-banner-copy h2 {
-  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+  font-size: clamp(1.18rem, 4.5vw, 1.65rem);
   color: var(--color-dark-blue);
   margin: 0 0 0.35rem;
 }
 
 .china-banner-copy p {
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   color: #3A586E;
-  margin: 0 0 0.9rem;
+  margin: 0 0 0.85rem;
 }
 
 .china-banner-features {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.7rem;
-  padding: 0 var(--space-4);
+  gap: 0.55rem;
+  padding: 0 0.9rem;
   text-align: center;
 }
 
@@ -476,12 +515,12 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.32rem;
+  gap: 0.3rem;
 }
 
 .china-feat-icon {
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   border-radius: var(--radius-full);
   background-color: #FFFFFF;
   color: var(--color-nav-teal);
@@ -492,10 +531,10 @@
 }
 
 .china-feat-item span {
-  font-size: 0.71rem;
+  font-size: 0.69rem;
   font-weight: 700;
   color: var(--color-dark-blue);
-  line-height: 1.25;
+  line-height: 1.24;
 }
 
 .china-flags-box {
@@ -503,43 +542,50 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 0.35rem;
-  padding: 0 var(--space-5) var(--space-5);
+  gap: 0.3rem;
+  padding: 0 1rem 1.15rem;
 }
 
 .china-flags-box img {
-  width: 160px;
+  width: 145px;
   height: auto;
 }
 
 .china-flags-box strong {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: var(--color-dark-blue);
 }
 
 /* ==========================================================================
-   Why Buy From BuyNex BD? (5-Column White Service Strip)
+   Why Buy From BuyNex BD? (2-Col Compact Mobile -> 5-Col Desktop)
    ========================================================================== */
 .why-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.8rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
 }
 
 .why-card {
   display: flex;
-  align-items: center;
-  gap: 0.75rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  padding: 0.9rem 0.95rem;
+  padding: 0.8rem 0.85rem;
   box-shadow: var(--shadow-sm);
 }
 
+.why-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+}
+
 .why-icon {
-  width: 42px;
-  height: 42px;
+  width: 38px;
+  height: 38px;
   border-radius: var(--radius-full);
   background-color: var(--color-aqua-soft);
   color: var(--color-nav-teal);
@@ -551,14 +597,14 @@
 
 .why-card h3 {
   margin: 0 0 2px;
-  font-size: 0.84rem;
+  font-size: 0.8rem;
   font-weight: 800;
   color: var(--color-dark-blue);
 }
 
 .why-card p {
   margin: 0;
-  font-size: 0.73rem;
+  font-size: 0.71rem;
   color: var(--color-text-muted);
   line-height: 1.28;
 }
@@ -573,19 +619,19 @@
   overflow: hidden;
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-4);
+  gap: 0.9rem;
   align-items: center;
-  padding: var(--space-4) var(--space-5);
+  padding: 1rem 1.1rem;
 }
 
 .brand-strip-identity {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
+  gap: 0.75rem;
 }
 
 .brand-strip-logo {
-  height: 54px;
+  height: 46px;
   width: auto;
   mix-blend-mode: multiply;
   flex-shrink: 0;
@@ -593,12 +639,12 @@
 
 .brand-strip-sub strong {
   display: block;
-  font-size: 0.94rem;
+  font-size: 0.92rem;
   color: var(--color-dark-blue);
 }
 
 .brand-strip-sub span {
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   color: var(--color-text-muted);
   font-weight: 600;
 }
@@ -610,19 +656,19 @@
 
 .brand-strip-mid strong {
   display: block;
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   color: var(--color-dark-blue);
 }
 
 .brand-strip-mid span {
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   color: #466478;
 }
 
 .brand-strip-icons {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.7rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
 }
 
 .brand-strip-badge {
@@ -630,12 +676,12 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 0.28rem;
+  gap: 0.25rem;
 }
 
 .brand-strip-badge-icon {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   border-radius: var(--radius-full);
   background-color: var(--color-nav-teal);
   color: #FFFFFF;
@@ -645,9 +691,10 @@
 }
 
 .brand-strip-badge span {
-  font-size: 0.71rem;
+  font-size: 0.67rem;
   font-weight: 700;
   color: var(--color-dark-blue);
+  line-height: 1.2;
 }
 
 .brand-strip-media {
@@ -667,7 +714,7 @@
   display: block;
 }
 
-/* Customer Reviews (Hidden automatically while reviews.json is empty) */
+/* Customer Reviews */
 .reviews-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -699,75 +746,101 @@
   flex-shrink: 0;
 }
 
-.review-author strong {
-  display: block;
-  font-size: 0.86rem;
-  color: var(--color-dark-blue);
-}
+.review-author strong { display: block; font-size: 0.86rem; color: var(--color-dark-blue); }
+.review-author span { display: block; font-size: 0.72rem; color: var(--color-text-muted); margin-bottom: 0.3rem; }
+.review-quote { font-size: 0.82rem; color: var(--color-text); margin: 0; line-height: 1.45; }
 
-.review-author span {
-  display: block;
-  font-size: 0.72rem;
-  color: var(--color-text-muted);
-  margin-bottom: 0.3rem;
-}
-
-.review-quote {
-  font-size: 0.82rem;
-  color: var(--color-text);
-  margin: 0;
-  line-height: 1.45;
+/* ==========================================================================
+   Tablet Breakpoint (>= 640px)
+   ========================================================================== */
+@media (min-width: 640px) {
+  .hero-mobile-visual { height: 225px; }
+  .hero-cta-row { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+  .hero-cta-row .btn { padding: 0.72rem 1.45rem; font-size: 0.9rem; }
+  .category-card { padding: 0.55rem 0.55rem 0.78rem; }
+  .category-card-title { font-size: 0.8rem; }
+  .why-card { flex-direction: row; align-items: center; }
+  .why-icon { width: 42px; height: 42px; }
 }
 
 /* ==========================================================================
-   Responsive Breakpoints
+   Desktop Breakpoint (>= 1024px) — Exact Reference Layout, Zero Overlaps
    ========================================================================== */
-@media (min-width: 640px) {
-  .category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .why-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .brand-strip-icons { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
-
 @media (min-width: 1024px) {
-  .hero-slide::before {
-    background: linear-gradient(90deg, rgba(247, 251, 254, 0.92) 0%, rgba(247, 251, 254, 0.62) 33%, rgba(247, 251, 254, 0.05) 48%, rgba(4, 38, 58, 0) 70%, rgba(4, 38, 58, 0.28) 100%);
-  }
+  .hero-mobile-visual { display: none; }
 
   .hero-slide-bg {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
     object-position: right center;
+    z-index: 0;
+    pointer-events: none;
+    user-select: none;
   }
 
+  .hero-slide::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(247, 251, 254, 0.93) 0%, rgba(247, 251, 254, 0.65) 33%, rgba(247, 251, 254, 0.04) 48%, rgba(4, 38, 58, 0) 68%, rgba(4, 38, 58, 0.25) 100%);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .hero-brand-mark { display: block; }
+  .hero-arrow { display: inline-flex; }
+
   .hero-inner {
-    grid-template-columns: 1.08fr 0.96fr 0.66fr;
+    grid-template-columns: 1.12fr 0.92fr 0.62fr;
     gap: var(--space-4);
-    min-height: 395px;
-    padding-block: 1.9rem 2.2rem;
+    min-height: 420px;
+    padding-block: 1.85rem 2.6rem;
+    padding-inline: 3.3rem;
+  }
+
+  .hero-subcopy { font-size: 0.92rem; margin-bottom: 1.1rem; }
+
+  .hero-trust-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.95rem;
+    padding-top: 0.7rem;
+    border-top: 1px solid rgba(4, 59, 87, 0.12);
+  }
+
+  .hero-trust-pill {
+    padding: 0;
+    background: transparent;
+    border: 0;
+    font-size: 0.74rem;
   }
 
   .hero-spotlight-wrap {
     align-self: end;
     justify-content: flex-start;
-    padding-bottom: 0.25rem;
+    padding-bottom: 0.45rem;
   }
 
   .hero-featured-card {
     max-width: 285px;
     grid-template-columns: 82px 1fr;
     gap: 0.7rem;
-    padding: 0.55rem;
-    background: rgba(255, 255, 255, 0.94);
+    padding: 0.58rem;
+    background: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(8px);
+    box-shadow: 0 12px 28px rgba(4, 59, 87, 0.18);
   }
 
+  /* Positioned cleanly in the upper-right sky above the airplane & cargo ship */
   .hero-ocean-callout {
-    background: transparent;
-    border-left: 0;
-    padding: 0 0 8.5rem 1rem;
+    display: block;
+    align-self: start;
+    padding: 0.15rem 0 0 0.5rem;
     text-align: right;
-  }
-
-  .hero-ocean-title {
-    font-size: 1.75rem;
   }
 
   .category-grid {
@@ -780,6 +853,7 @@
   }
 
   .china-banner-card {
+    background: linear-gradient(95deg, #D8EFFB 0%, #EEF8FE 45%, #DDF2FC 100%);
     grid-template-columns: 285px 1.15fr 1fr 175px;
     gap: var(--space-4);
   }
@@ -799,18 +873,19 @@
 
   .china-banner-copy {
     padding: var(--space-5) 0;
+    text-align: left;
   }
 
-  .china-banner-features {
-    padding: 0;
-  }
-
-  .china-flags-box {
-    padding: var(--space-4) var(--space-5) var(--space-4) 0;
-  }
+  .china-banner-features { padding: 0; }
+  .china-flags-box { padding: var(--space-4) var(--space-5) var(--space-4) 0; }
 
   .why-grid {
     grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.8rem;
+  }
+
+  .why-card:last-child:nth-child(odd) {
+    grid-column: auto;
   }
 
   .brand-strip-card {
@@ -818,6 +893,8 @@
     padding: 0 0 0 var(--space-6);
     gap: var(--space-5);
   }
+
+  .brand-strip-logo { height: 54px; }
 
   .brand-strip-mid {
     border-left: 1px solid #C2DDEC;
@@ -837,5 +914,11 @@
 @media (min-width: 1120px) {
   .catalog-companion-banner {
     grid-column: span 4;
+  }
+}
+
+@media (min-width: 1360px) {
+  .hero-inner {
+    padding-inline: var(--space-6);
   }
 }
