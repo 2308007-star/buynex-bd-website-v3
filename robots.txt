@@ -1,9 +1,7 @@
 # BuyNex BD — Robots.txt
-# IMPORTANT: Replace buynex-bd.pages.dev with your actual Cloudflare Pages URL
-# (e.g., https://buynex-bd.pages.dev) or your custom domain once deployed.
 
 User-agent: *
 Allow: /
 Disallow: /data/products.sample.json
 
-Sitemap: https://buynex-bd.pages.dev/sitemap.xml
+Sitemap: https://www.buynex.bd/sitemap.xml
