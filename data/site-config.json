@@ -45,7 +45,7 @@
   },
   "integrations": {
     "orderWebhookUrl": "https://script.google.com/macros/s/AKfycbxboLkBdkL2TPSSXrUaQCZ7o_IjGVmURUF8EraPqC0muiUxF0Oa_wnbtR6qOFvSEETN/exec",
-    "productsSheetCsvUrl": "",
+    "productsSheetCsvUrl": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQUtRBio7LsvOd3xTkHKx4oNvPU9YlwBs5y0jSK40aNBEFgh5xIYdQXgj2uTGZyO6j06Ftjj3IP0orJ/pub?gid=0&single=true&output=csv",
     "defaultRmbToBdt": 17.2,
     "defaultUsdToBdt": 122.0
   },
