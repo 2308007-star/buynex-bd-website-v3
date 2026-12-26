@@ -45,7 +45,7 @@
   },
   "integrations": {
     "orderWebhookUrl": "",
-    "productsSheetCsvUrl": "",
+    "productsSheetCsvUrl": "https://script.google.com/macros/s/AKfycbxboLkBdkL2TPSSXrUaQCZ7o_IjGVmURUF8EraPqC0muiUxF0Oa_wnbtR6qOFvSEETN/exec",
     "defaultRmbToBdt": 17.2,
     "defaultUsdToBdt": 122.0
   },
