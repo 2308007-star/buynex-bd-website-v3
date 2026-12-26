@@ -71,7 +71,7 @@ Search for `[EDIT:` in these three HTML files and replace the marked placeholder
    * **`sku`**: Inventory SKU (e.g., `"BNX-EL-001"`).
    * **`slug`**: URL-friendly lowercase text with hyphens only (e.g., `"monster-airstar-c01"`).
    * **`name`**: Real product title.
-   * **`category`**: Must match a `"slug"` in `data/categories.json` (`"electronics-gadgets"`, `"home-kitchen"`, `"fashion-bags"`, `"wholesale-bulk"`).
+   * **`category`**: Must match a `"slug"` in `data/categories.json` (`"electronics-gadgets"`, `"home-kitchen"`, `"laptops-phones"`, `"wholesale-bulk"`).
    * **`visible`**: `true` (shown) or `false` (hidden).
    * **`stock_status`**: `"in_stock"`, `"low_stock"`, `"pre_order"`, or `"out_of_stock"`.
 4. When listing multiple products, add a comma `,` after each `}` **except the last product**.
@@ -157,7 +157,7 @@ git push -u origin main
 3. Authorize your GitHub account and select your **`buynex-bd-website`** repository.
 4. On the **Set up builds and deployments** screen:
    * **Project name:** Choose a clean name such as `buynex-bd`. This sets your **free `.pages.dev` subdomain** to:
-     `https://buynex-bd.pages.dev`
+     `https://www.buynex.bd`
      *(If that name is taken, choose another available name such as `buynexbd` or `buynex-bd-store`.)*
    * **Production branch:** `main`
    * **Framework preset:** `None`
@@ -168,7 +168,7 @@ git push -u origin main
 
 ### Update Your Live URL in SEO Files (After First Deploy)
 Once you know your live `.pages.dev` URL (or custom domain, which you can attach anytime under **Cloudflare Pages → Custom domains**):
-1. Replace `https://buynex-bd.pages.dev` with your live URL in:
+1. Replace `https://www.buynex.bd` with your live URL in:
    * `robots.txt`
    * `sitemap.xml`
    * The `<link rel="canonical">` and `og:url` / `og:image` meta tags inside the 10 `.html` files.

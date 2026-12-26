@@ -7,8 +7,8 @@
  * - Provides transparent WhatsApp dispatch modal and Copy Order Message fallback
  */
 
-import { showToast } from '../components/cart-drawer.js?v=9';
-import { initSiteLayout } from '../components/layout-init.js?v=9';
+import { showToast } from '../components/cart-drawer.js?v=10';
+import { initSiteLayout } from '../components/layout-init.js?v=10';
 import {
   clearCart,
   getHydratedCart,
@@ -18,11 +18,14 @@ import {
   removeUnavailableItems,
   subscribeCart,
   updateCartQuantity
-} from '../core/cart.js?v=9';
-import { getDeliveryAreas, resolveDeliveryZone } from '../core/data-loader.js?v=9';
-import { clearFormErrors, setFieldError, validateForm } from '../core/form-validator.js?v=9';
-import { escapeHtml, formatCurrency, getSafeImagePath } from '../core/formatters.js?v=9';
-import { dispatchViaWhatsApp, formatCartOrderMessage } from '../core/whatsapp.js?v=9';
+} from '../core/cart.js?v=10';
+import { getDeliveryAreas, resolveDeliveryZone } from '../core/data-loader.js?v=10';
+import { clearFormErrors, setFieldError, validateForm } from '../core/form-validator.js?v=10';
+import { escapeHtml, formatCurrency, getSafeImagePath } from '../core/formatters.js?v=10';
+import { trackInitiateCheckout, trackPurchase } from '../core/analytics.js?v=10';
+import { clearCouponCode, getActiveCouponCode, setActiveCouponCode, validateCouponCode } from '../core/cart.js?v=10';
+import { generateOrderId, saveLocalOrderReceipt, submitToOrderWebhook } from '../core/orders.js?v=10';
+import { buildWhatsAppUrl, dispatchViaWhatsApp, formatCartOrderMessage, sanitizeWhatsAppNumber } from '../core/whatsapp.js?v=10';
 
 const MANUAL_DISTRICT_VALUE = '__manual__';
 
@@ -372,6 +375,28 @@ function renderOrderSummary(hydratedCart, districtInfo) {
   if (qtyEl) qtyEl.textContent = String(hydratedCart.totalQuantity);
   if (subtotalEl) subtotalEl.textContent = formatCurrency(hydratedCart.subtotal, currencySymbol);
 
+  const discountRow = document.getElementById('summary-discount-row');
+  const discountCodeEl = document.getElementById('summary-discount-code');
+  const discountValEl = document.getElementById('summary-discount-value');
+  const couponInput = document.getElementById('promo-code-input');
+  const couponRemoveBtn = document.getElementById('promo-remove-btn');
+  const couponStatus = document.getElementById('promo-status-msg');
+
+  if (hydratedCart.appliedCoupon && hydratedCart.couponDiscount > 0) {
+    discountRow?.classList.remove('is-hidden');
+    if (discountCodeEl) discountCodeEl.textContent = hydratedCart.appliedCoupon.code;
+    if (discountValEl) discountValEl.textContent = `-${formatCurrency(hydratedCart.couponDiscount, currencySymbol)}`;
+    if (couponInput && !couponInput.value) couponInput.value = hydratedCart.appliedCoupon.code;
+    couponRemoveBtn?.classList.remove('is-hidden');
+    if (couponStatus) {
+      couponStatus.textContent = `Applied: ${hydratedCart.appliedCoupon.label || hydratedCart.appliedCoupon.code}`;
+      couponStatus.className = 'form-hint promo-ok';
+    }
+  } else {
+    discountRow?.classList.add('is-hidden');
+    couponRemoveBtn?.classList.add('is-hidden');
+  }
+
   const zone = districtInfo.resolvedZone;
   if (zone) {
     if (deliveryLabelEl) deliveryLabelEl.textContent = `Delivery (${zone.label})`;
@@ -505,12 +530,27 @@ function validateCheckoutFormAndBuildMessage(form) {
     deliveryNote
   };
 
-  return formatCartOrderMessage({
+  const paymentRadio = form.querySelector('input[name="paymentMethod"]:checked');
+  const paymentMethod = paymentRadio ? paymentRadio.value : 'Cash on Delivery (Inspect in front of rider)';
+  const orderId = generateOrderId('BNX');
+
+  const message = formatCartOrderMessage({
     hydratedCart: latestHydratedCart,
     customer,
     deliveryArea,
+    orderId,
+    paymentMethod,
     currencySymbol
   });
+
+  return {
+    orderId,
+    paymentMethod,
+    customer,
+    deliveryArea,
+    hydratedCart: latestHydratedCart,
+    message
+  };
 }
 
 async function copyOrderText(message) {
@@ -586,28 +626,182 @@ function bindStaticControls() {
     }
   });
 
+  // Promo Code Apply / Remove
+  document.getElementById('promo-apply-btn')?.addEventListener('click', async () => {
+    const input = document.getElementById('promo-code-input');
+    const statusEl = document.getElementById('promo-status-msg');
+    if (!input || !latestHydratedCart) return;
+    const result = await validateCouponCode(input.value, latestHydratedCart.subtotal);
+    if (result.valid) {
+      setActiveCouponCode(result.coupon.code);
+      if (statusEl) {
+        statusEl.textContent = result.message;
+        statusEl.className = 'form-hint promo-ok';
+      }
+      showToast(`Promo code ${result.coupon.code} applied!`);
+    } else {
+      if (statusEl) {
+        statusEl.textContent = result.message;
+        statusEl.className = 'form-hint promo-err';
+      }
+    }
+  });
+
+  document.getElementById('promo-remove-btn')?.addEventListener('click', () => {
+    clearCouponCode();
+    const input = document.getElementById('promo-code-input');
+    const statusEl = document.getElementById('promo-status-msg');
+    if (input) input.value = '';
+    if (statusEl) { statusEl.textContent = 'Promo code removed.'; statusEl.className = 'form-hint'; }
+    showToast('Promo code removed');
+  });
+
+  // Payment method note highlight
+  checkoutForm?.querySelectorAll('input[name="paymentMethod"]').forEach((radio) => {
+    radio.addEventListener('change', () => {
+      const noteEl = document.getElementById('payment-method-note');
+      if (noteEl) noteEl.textContent = radio.dataset.note || '';
+    });
+  });
+
+  // Primary 1-Page Express Checkout Submit (Order ID + Google Sheet Logging + Confirmation Card + WhatsApp option)
   checkoutForm?.addEventListener('submit', async (event) => {
     event.preventDefault();
-    const message = validateCheckoutFormAndBuildMessage(checkoutForm);
-    if (!message) return;
+    const bundle = validateCheckoutFormAndBuildMessage(checkoutForm);
+    if (!bundle) return;
 
+    const submitBtn = document.getElementById('place-express-order-btn');
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Processing Order...'; }
+
+    trackInitiateCheckout({
+      total: bundle.hydratedCart.total,
+      totalQty: bundle.hydratedCart.totalQuantity,
+      items: bundle.hydratedCart.items
+    });
+
+    const itemsSummary = bundle.hydratedCart.items
+      .map((i) => `${i.product.name} (${i.variant}) x${i.quantity}`)
+      .join(' | ');
+
+    const webhookResult = await submitToOrderWebhook({
+      type: 'order',
+      orderId: bundle.orderId,
+      customerName: bundle.customer.name,
+      phone: bundle.customer.phone,
+      district: bundle.deliveryArea.district,
+      zoneLabel: bundle.deliveryArea.zoneLabel,
+      address: bundle.customer.address,
+      paymentMethod: bundle.paymentMethod,
+      itemsSummary,
+      totalQty: bundle.hydratedCart.totalQuantity,
+      subtotal: bundle.hydratedCart.subtotal,
+      couponCode: bundle.hydratedCart.appliedCoupon?.code || '',
+      discount: bundle.hydratedCart.couponDiscount || 0,
+      deliveryCharge: bundle.hydratedCart.deliveryCharge,
+      total: bundle.hydratedCart.total,
+      notes: bundle.customer.notes
+    });
+
+    saveLocalOrderReceipt({
+      orderId: bundle.orderId,
+      customerName: bundle.customer.name,
+      phone: bundle.customer.phone,
+      district: bundle.deliveryArea.district,
+      paymentMethod: bundle.paymentMethod,
+      itemsSummary,
+      total: bundle.hydratedCart.total,
+      status: 'Order Confirmed',
+      courierNote: webhookResult.ok
+        ? 'Order logged in BuyNex BD system — our team will confirm dispatch shortly.'
+        : 'Order prepared — tap Confirm on WhatsApp below for immediate confirmation.',
+      syncedToSheet: Boolean(webhookResult.ok)
+    });
+
+    trackPurchase({
+      orderId: bundle.orderId,
+      total: bundle.hydratedCart.total,
+      items: bundle.hydratedCart.items
+    });
+
+    if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Place Express Order (Get Order ID)'; }
+
+    const receiptPanel = document.getElementById('express-order-receipt');
+    if (receiptPanel) {
+      const waPhone = sanitizeWhatsAppNumber(window.__buynexSiteConfig?.contact?.whatsappNumber || '8801603896597');
+      const waHref = buildWhatsAppUrl(waPhone, bundle.message);
+      receiptPanel.innerHTML = `
+        <div class="order-receipt-card">
+          <div class="order-receipt-top">
+            <span class="badge badge-teal">Order ID: ${escapeHtml(bundle.orderId)}</span>
+            <span class="badge ${webhookResult.ok ? 'badge-aqua' : 'badge-orange'}">${webhookResult.ok ? 'Logged Automatically' : 'WhatsApp Confirmation Ready'}</span>
+          </div>
+          <h3>Thank you, ${escapeHtml(bundle.customer.name)}! Your Order Request is Ready.</h3>
+          <p>
+            <strong>Order Reference:</strong> <code>${escapeHtml(bundle.orderId)}</code> &middot;
+            <strong>Estimated Total:</strong> ${formatCurrency(bundle.hydratedCart.total, currencySymbol)} &middot;
+            <strong>Payment:</strong> ${escapeHtml(bundle.paymentMethod)}
+          </p>
+          <p class="form-hint" style="margin-bottom: var(--space-4);">
+            ${webhookResult.ok
+              ? 'Your order has been automatically logged with BuyNex BD. You can also send it on WhatsApp for fastest dispatch confirmation, or track it anytime using your Order ID.'
+              : 'Tap the WhatsApp button below to send this Order ID directly to BuyNex BD for immediate stock & delivery confirmation.'}
+          </p>
+          <div class="order-receipt-actions">
+            <a href="${escapeHtml(waHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg">Confirm Order on WhatsApp &rarr;</a>
+            <a href="track.html?orderId=${encodeURIComponent(bundle.orderId)}" class="btn btn-primary">Track Order Status</a>
+            <button type="button" id="receipt-copy-btn" class="btn btn-outline">Copy Order Summary</button>
+          </div>
+        </div>
+      `;
+      receiptPanel.classList.remove('is-hidden');
+      receiptPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      receiptPanel.querySelector('#receipt-copy-btn')?.addEventListener('click', () => copyOrderText(bundle.message));
+      if (webhookResult.ok) {
+        clearCart();
+      }
+    } else {
+      await dispatchViaWhatsApp({
+        title: `Confirm Order ${bundle.orderId} via WhatsApp`,
+        message: bundle.message,
+        triggerEl: submitBtn
+      });
+    }
+  });
+
+  // Direct Quick WhatsApp button
+  document.getElementById('send-whatsapp-order-btn')?.addEventListener('click', async () => {
+    if (!checkoutForm) return;
+    const bundle = validateCheckoutFormAndBuildMessage(checkoutForm);
+    if (!bundle) return;
+    saveLocalOrderReceipt({
+      orderId: bundle.orderId,
+      customerName: bundle.customer.name,
+      phone: bundle.customer.phone,
+      district: bundle.deliveryArea.district,
+      paymentMethod: bundle.paymentMethod,
+      itemsSummary: bundle.hydratedCart.items.map((i) => `${i.product.name} (${i.variant}) x${i.quantity}`).join(' | '),
+      total: bundle.hydratedCart.total,
+      status: 'Order Confirmed',
+      courierNote: 'Sent via WhatsApp — awaiting confirmation'
+    });
     await dispatchViaWhatsApp({
-      title: 'Send Order Request via WhatsApp',
-      message,
+      title: `Send Order ${bundle.orderId} via WhatsApp`,
+      message: bundle.message,
       triggerEl: document.getElementById('send-whatsapp-order-btn')
     });
   });
 
   copyBtn?.addEventListener('click', async () => {
     if (!checkoutForm) return;
-    const message = validateCheckoutFormAndBuildMessage(checkoutForm);
-    if (!message) return;
-    await copyOrderText(message);
+    const bundle = validateCheckoutFormAndBuildMessage(checkoutForm);
+    if (!bundle) return;
+    await copyOrderText(bundle.message);
   });
 }
 
 async function initCartPage() {
   const config = await initSiteLayout();
+  window.__buynexSiteConfig = config;
   currencySymbol = config?.brand?.currencySymbol || '৳';
 
   try {

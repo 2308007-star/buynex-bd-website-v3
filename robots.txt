@@ -3,5 +3,7 @@
 User-agent: *
 Allow: /
 Disallow: /data/products.sample.json
+Disallow: /tools/
+Disallow: /scripts/
 
 Sitemap: https://www.buynex.bd/sitemap.xml

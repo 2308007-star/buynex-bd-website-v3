@@ -7,11 +7,11 @@
  * - Never stores customer personal information in localStorage or sessionStorage
  */
 
-import { openCartDrawer, showToast } from '../components/cart-drawer.js?v=9';
-import { initSiteLayout } from '../components/layout-init.js?v=9';
-import { addToCart, MAX_CART_QUANTITY, parseValidQuantity } from '../core/cart.js?v=9';
-import { getCategories, getDeliveryAreas, getProducts, resolveDeliveryZone } from '../core/data-loader.js?v=9';
-import { attachLiveErrorClear, setFieldError, validateForm } from '../core/form-validator.js?v=9';
+import { openCartDrawer, showToast } from '../components/cart-drawer.js?v=10';
+import { initSiteLayout } from '../components/layout-init.js?v=10';
+import { addToCart, MAX_CART_QUANTITY, parseValidQuantity } from '../core/cart.js?v=10';
+import { getCategories, getDeliveryAreas, getProducts, resolveDeliveryZone } from '../core/data-loader.js?v=10';
+import { attachLiveErrorClear, setFieldError, validateForm } from '../core/form-validator.js?v=10';
 import {
   escapeHtml,
   formatCurrency,
@@ -19,8 +19,9 @@ import {
   getSafeImagePath,
   getStockBadgeInfo,
   resolveUnitPricing
-} from '../core/formatters.js?v=9';
-import { dispatchViaWhatsApp, formatInquiryMessage } from '../core/whatsapp.js?v=9';
+} from '../core/formatters.js?v=10';
+import { generateOrderId, submitToOrderWebhook } from '../core/orders.js?v=10';
+import { dispatchViaWhatsApp, formatInquiryMessage } from '../core/whatsapp.js?v=10';
 
 const MANUAL_DISTRICT_VALUE = '__manual__';
 
@@ -239,9 +240,17 @@ function renderWholesaleCatalog() {
             <button
               type="button"
               class="btn btn-primary btn-sm"
+              data-add-quote-id="${escapeHtml(product.id)}"
+              data-add-quote-moq="${moq}"
+            >
+              + Add to Quote List
+            </button>
+            <button
+              type="button"
+              class="btn btn-outline btn-sm"
               data-load-calc="${escapeHtml(product.id)}"
             >
-              Calculate Bulk Cost
+              Bulk Calculator
             </button>
             <button
               type="button"
@@ -805,6 +814,149 @@ function bindPageEvents() {
   document.getElementById('bottom-whatsapp-ws-btn')?.addEventListener('click', openGeneralWholesaleChat);
 }
 
+
+// --- v4 Wholesale Multi-Item Bulk Quote List Builder ---
+const quoteList = new Map(); // productId -> { product, qty }
+
+function renderQuoteBuilder() {
+  const root = document.getElementById('ws-quote-builder-body');
+  const badge = document.getElementById('ws-quote-count-badge');
+  const sendBtn = document.getElementById('ws-quote-send-wa');
+  const fillBtn = document.getElementById('ws-quote-fill-form');
+  const clearBtn = document.getElementById('ws-quote-clear');
+  if (!root) return;
+
+  const entries = Array.from(quoteList.values());
+  if (badge) badge.textContent = `${entries.length} item${entries.length === 1 ? '' : 's'}`;
+  if (sendBtn) sendBtn.disabled = entries.length === 0;
+  if (fillBtn) fillBtn.disabled = entries.length === 0;
+  if (clearBtn) clearBtn.disabled = entries.length === 0;
+
+  if (entries.length === 0) {
+    root.innerHTML = `<p class="form-hint" style="margin:0;">Click <strong>"+ Add to Quote List"</strong> on any wholesale product above to build a multi-item bulk quotation request in one click.</p>`;
+    return;
+  }
+
+  let totalUnits = 0;
+  let estTotal = 0;
+  let hasCustomTier = false;
+
+  const rows = entries.map(({ product, qty }) => {
+    totalUnits += qty;
+    const tiers = getSortedTiers(product);
+    let priceLabel = 'Custom MOQ Quote';
+    if (tiers.length > 0) {
+      const pr = resolveUnitPricing(product, qty);
+      estTotal += pr.unitPrice * qty;
+      priceLabel = `${formatCurrency(pr.unitPrice * qty, currencySymbol)} (${formatCurrency(pr.unitPrice, currencySymbol)}/u)`;
+    } else {
+      hasCustomTier = true;
+    }
+
+    return `
+      <div class="ws-quote-row">
+        <div>
+          <strong>${escapeHtml(product.name)}</strong>
+          <div class="ws-quote-sub">SKU: ${escapeHtml(product.sku || 'N/A')} &middot; MOQ: ${getEffectiveMoq(product)} &middot; ${escapeHtml(priceLabel)}</div>
+        </div>
+        <div class="ws-quote-controls">
+          <input type="number" min="1" step="1" value="${qty}" class="form-control ws-quote-qty-input" data-quote-qty="${escapeHtml(product.id)}" aria-label="Quantity for ${escapeHtml(product.name)}" />
+          <button type="button" class="cart-remove-btn" data-quote-remove="${escapeHtml(product.id)}">Remove</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  root.innerHTML = `
+    <div class="ws-quote-list-rows">${rows}</div>
+    <div class="ws-quote-footer-summary">
+      <span>Total Units: <strong>${totalUnits}</strong></span>
+      <span>${hasCustomTier ? 'Custom bulk pricing confirmed on WhatsApp' : `Estimated Total: <strong>${formatCurrency(estTotal, currencySymbol)}</strong>`}</span>
+    </div>
+  `;
+
+  root.querySelectorAll('[data-quote-qty]').forEach((inp) => {
+    inp.addEventListener('change', () => {
+      const item = quoteList.get(inp.dataset.quoteQty);
+      if (!item) return;
+      const val = parseValidQuantity(inp.value);
+      if (val) { item.qty = val; renderQuoteBuilder(); }
+    });
+  });
+
+  root.querySelectorAll('[data-quote-remove]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      quoteList.delete(btn.dataset.quoteRemove);
+      renderQuoteBuilder();
+    });
+  });
+}
+
+function buildQuoteListSummaryText() {
+  return Array.from(quoteList.values())
+    .map(({ product, qty }, idx) => `${idx + 1}. ${product.name} (SKU: ${product.sku || 'N/A'}) — Qty: ${qty} pcs`)
+    .join('\n');
+}
+
+function bindQuoteBuilderControls() {
+  document.getElementById('ws-catalog-container')?.addEventListener('click', (e) => {
+    const addBtn = e.target.closest('[data-add-quote-id]');
+    if (!addBtn) return;
+    const pid = addBtn.dataset.addQuoteId;
+    const moq = Number(addBtn.dataset.addQuoteMoq) || 10;
+    const prod = wholesaleProducts.find((p) => p.id === pid);
+    if (!prod) return;
+    if (quoteList.has(pid)) {
+      quoteList.get(pid).qty += moq;
+    } else {
+      quoteList.set(pid, { product: prod, qty: moq });
+    }
+    renderQuoteBuilder();
+    showToast(`Added "${prod.name}" (${moq} pcs) to Bulk Quote List`);
+  });
+
+  document.getElementById('ws-quote-clear')?.addEventListener('click', () => {
+    quoteList.clear();
+    renderQuoteBuilder();
+    showToast('Wholesale Quote List cleared');
+  });
+
+  document.getElementById('ws-quote-fill-form')?.addEventListener('click', () => {
+    const form = document.getElementById('wholesale-inquiry-form');
+    if (!form || quoteList.size === 0) return;
+    const totalQty = Array.from(quoteList.values()).reduce((s, e) => s + e.qty, 0);
+    const prodField = form.elements.namedItem('interestedProducts');
+    const qtyField = form.elements.namedItem('estimatedQty');
+    if (prodField) prodField.value = buildQuoteListSummaryText();
+    if (qtyField) qtyField.value = String(totalQty);
+    document.getElementById('wholesale-forms-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    showToast('Bulk Quote List loaded into Wholesale Inquiry Form!');
+  });
+
+  document.getElementById('ws-quote-send-wa')?.addEventListener('click', (e) => {
+    if (quoteList.size === 0) return;
+    const totalQty = Array.from(quoteList.values()).reduce((s, x) => s + x.qty, 0);
+    const listText = buildQuoteListSummaryText();
+    const msg = formatInquiryMessage('Wholesale Multi-Item Bulk Quote Request', [
+      { label: 'Selected Products', value: '\n' + listText },
+      { label: 'Total Combined Units', value: `${totalQty} pcs` },
+      { label: 'Note', value: 'Please share our best wholesale unit prices and delivery timeline.' }
+    ]);
+    submitToOrderWebhook({
+      type: 'wholesale',
+      quoteId: generateOrderId('WS'),
+      customerName: 'Wholesale Quote List Visitor',
+      phone: '',
+      district: '',
+      summary: listText,
+      notes: `Total Units: ${totalQty}`
+    }).catch(() => {});
+    dispatchViaWhatsApp({ title: 'Send Bulk Quote List via WhatsApp', message: msg, triggerEl: e.currentTarget });
+  });
+
+  renderQuoteBuilder();
+}
+
 async function initWholesalePage() {
   const config = await initSiteLayout();
   currencySymbol = config?.brand?.currencySymbol || '৳';
@@ -845,4 +997,4 @@ async function initWholesalePage() {
   bindPageEvents();
 }
 
-initWholesalePage();
+initWholesalePage().then(() => bindQuoteBuilderControls());

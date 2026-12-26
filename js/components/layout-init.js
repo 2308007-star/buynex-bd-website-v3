@@ -6,11 +6,14 @@
  * WhatsApp Deal-Updates Bar (honest — zero fake newsletter backend), and Deep Navy Footer.
  */
 
-import { getCategories, getSiteConfig } from '../core/data-loader.js?v=9';
-import { escapeHtml } from '../core/formatters.js?v=9';
-import { dispatchViaWhatsApp, formatInquiryMessage } from '../core/whatsapp.js?v=9';
-import { closeCartDrawer, initCartDrawer } from './cart-drawer.js?v=9';
-import { initHeaderSearch } from './search.js?v=9';
+import { getCategories, getSiteConfig } from '../core/data-loader.js?v=10';
+import { escapeHtml } from '../core/formatters.js?v=10';
+import { dispatchViaWhatsApp, formatInquiryMessage } from '../core/whatsapp.js?v=10';
+import { closeCartDrawer, initCartDrawer } from './cart-drawer.js?v=10';
+import { initAnalytics } from '../core/analytics.js?v=10';
+import { applyTranslations, toggleLang } from '../core/i18n.js?v=10';
+import { initCompareBar } from './compare.js?v=10';
+import { initHeaderSearch } from './search.js?v=10';
 
 const MOBILE_NAV_ITEMS = [
   { href: 'index.html', label: 'Home' },
@@ -18,6 +21,7 @@ const MOBILE_NAV_ITEMS = [
   { href: 'shop.html?sale=1', label: 'Flash Sale' },
   { href: 'custom-import.html', label: 'China Import' },
   { href: 'wholesale.html', label: 'Wholesale & MOQ' },
+  { href: 'track.html', label: 'Track Order' },
   { href: 'about.html', label: 'About Us' },
   { href: 'contact.html', label: 'Contact' }
 ];
@@ -77,18 +81,19 @@ function buildHeaderHtml(config, categories, currentFile) {
         <div class="top-utility-left">
           <span class="top-utility-item">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-            Whole Bangladesh Delivery
+            <span data-i18n="top.delivery">Whole Bangladesh Delivery</span>
           </span>
           <span class="top-utility-divider" aria-hidden="true">|</span>
           <span class="top-utility-item">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-            China to Bangladesh
+            <span data-i18n="top.route">China to Bangladesh</span>
           </span>
           <span class="top-utility-divider top-utility-hide-sm" aria-hidden="true">|</span>
-          <span class="top-utility-item top-utility-hide-sm">Trusted Shopping Partner</span>
+          <span class="top-utility-item top-utility-hide-sm" data-i18n="top.partner">Trusted Shopping Partner</span>
         </div>
 
         <div class="top-utility-right">
+          <button type="button" class="lang-toggle-btn" data-lang-toggle aria-label="Switch language between English and Bangla" aria-pressed="false">বাংলা | <span class="lang-active">EN</span></button>
           <span class="top-utility-item">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             <a href="tel:${escapeHtml(primaryPhone.replace(/\s+/g, ''))}">${escapeHtml(primaryPhone)}</a>
@@ -231,7 +236,8 @@ function buildHeaderHtml(config, categories, currentFile) {
                 China Import
               </a>
             </li>
-            <li><a class="nav-link" href="wholesale.html"${isCurrent('wholesale.html')}>Wholesale</a></li>
+            <li><a class="nav-link" href="wholesale.html"${isCurrent('wholesale.html')} data-i18n="nav.wholesale">Wholesale</a></li>
+            <li><a class="nav-link" href="track.html"${isCurrent('track.html')} data-i18n="nav.track">Track Order</a></li>
             <li><a class="nav-link" href="about.html"${isCurrent('about.html')}>About Us</a></li>
             <li><a class="nav-link" href="contact.html"${isCurrent('contact.html')}>Contact</a></li>
           </ul>
@@ -244,7 +250,8 @@ function buildHeaderHtml(config, categories, currentFile) {
           <a class="mobile-qnav-pill" href="shop.html"${isCurrent('shop.html')}>Shop</a>
           <a class="mobile-qnav-pill mobile-qnav-flash" href="shop.html?sale=1"${isSalePage ? ' aria-current="page"' : ''}>&#9889; Flash Sale</a>
           <a class="mobile-qnav-pill" href="custom-import.html"${isCurrent('custom-import.html')}>&#9992; China Import</a>
-          <a class="mobile-qnav-pill" href="wholesale.html"${isCurrent('wholesale.html')}>Wholesale</a>
+          <a class="mobile-qnav-pill" href="wholesale.html"${isCurrent('wholesale.html')} data-i18n="nav.wholesale">Wholesale</a>
+          <a class="mobile-qnav-pill" href="track.html"${isCurrent('track.html')} data-i18n="nav.track">Track Order</a>
           <a class="mobile-qnav-pill" href="contact.html"${isCurrent('contact.html')}>Contact</a>
         </div>
       </nav>
@@ -362,7 +369,8 @@ function buildFooterHtml(config) {
               <li><a href="index.html">Home</a></li>
               <li><a href="shop.html">Shop</a></li>
               <li><a href="wholesale.html">Wholesale &amp; MOQ</a></li>
-              <li><a href="custom-import.html">China Import</a></li>
+              <li><a href="custom-import.html" data-i18n="nav.china_import">China Import</a></li>
+              <li><a href="track.html" data-i18n="nav.track">Track Order</a></li>
               <li><a href="about.html">About Us</a></li>
               <li><a href="contact.html">Contact</a></li>
             </ul>
@@ -539,6 +547,17 @@ export async function initSiteLayout() {
   initMobileNav();
   initCartDrawer();
   initHeaderSearch();
+  initAnalytics(config);
+  initCompareBar();
+  applyTranslations(document);
+
+  document.querySelectorAll('[data-lang-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => toggleLang());
+  });
+
+  if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
 
   return config;
 }

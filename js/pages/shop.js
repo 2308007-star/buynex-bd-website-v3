@@ -1,13 +1,16 @@
 /**
- * BuyNex BD — Shop Catalog Controller
- * Supports URL query params (?q=, ?category=, ?sale=1, ?wholesale=1),
- * keyword search, category filter, ৳ price range, stock/wholesale filters, and sorting.
+ * BuyNex BD — Shop Catalog Controller (v10)
+ * Supports URL params (?q=, ?category=, ?sale=1, ?wholesale=1), keyword search,
+ * category filter, ৳ price range, stock/sale/wholesale filters,
+ * dedicated New & Used Laptops/Phones spec filters (Condition, RAM, Storage, Processor),
+ * and smart Laptops & Phones direct sourcing card.
  */
 
-import { initSiteLayout } from '../components/layout-init.js?v=9';
-import { bindProductCardActions, renderProductCard } from '../components/product-card.js?v=9';
-import { getCategories, getProducts } from '../core/data-loader.js?v=9';
-import { escapeHtml, getDiscountPercent, getEffectiveRetailPrice } from '../core/formatters.js?v=9';
+import { initSiteLayout } from '../components/layout-init.js?v=10';
+import { bindProductCardActions, renderProductCard } from '../components/product-card.js?v=10';
+import { getCategories, getProducts } from '../core/data-loader.js?v=10';
+import { escapeHtml, getDiscountPercent, getEffectiveRetailPrice } from '../core/formatters.js?v=10';
+import { dispatchViaWhatsApp, formatInquiryMessage } from '../core/whatsapp.js?v=10';
 
 const state = {
   query: '',
@@ -17,6 +20,10 @@ const state = {
   inStockOnly: false,
   onSaleOnly: false,
   wholesaleOnly: false,
+  condition: '',
+  ram: '',
+  storage: '',
+  processor: '',
   sort: 'featured'
 };
 
@@ -31,24 +38,62 @@ function readUrlParams() {
   state.category = (params.get('category') || 'all').trim();
   state.onSaleOnly = params.get('sale') === '1';
   state.wholesaleOnly = params.get('wholesale') === '1';
+  state.condition = (params.get('condition') || '').trim();
+}
+
+function getSpecValue(product, key) {
+  if (product[key]) return String(product[key]).trim();
+  const specs = Array.isArray(product.specs) ? product.specs : [];
+  const hit = specs.find((s) => String(s?.label || '').toLowerCase().includes(key));
+  return hit ? String(hit.value || '').trim() : '';
+}
+
+function populateTechSpecSelects() {
+  const fill = (id, values, defaultLabel) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const uniq = Array.from(new Set(values.filter(Boolean))).sort();
+    el.innerHTML = `<option value="">${escapeHtml(defaultLabel)}</option>` +
+      uniq.map((v) => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
+  };
+
+  const baseConditions = ['Brand New', 'Grade A+', 'Mint', 'Boxed', 'Used'];
+  const prodConditions = allProducts.map((p) => p.condition).filter(Boolean);
+  fill('filter-condition', [...baseConditions, ...prodConditions], 'All Conditions');
+
+  const baseRams = ['4GB', '8GB', '12GB', '16GB', '32GB'];
+  fill('filter-ram', [...baseRams, ...allProducts.map((p) => getSpecValue(p, 'ram'))], 'Any RAM');
+
+  const baseStorages = ['128GB', '256GB', '512GB', '1TB'];
+  fill('filter-storage', [...baseStorages, ...allProducts.map((p) => getSpecValue(p, 'storage'))], 'Any Storage');
+
+  const baseCpus = ['Intel Core i5', 'Intel Core i7', 'AMD Ryzen 5', 'Apple M1', 'Apple M2', 'Snapdragon'];
+  fill('filter-processor', [...baseCpus, ...allProducts.map((p) => getSpecValue(p, 'processor'))], 'Any Processor');
+}
+
+function syncTechFilterVisibility() {
+  const box = document.getElementById('tech-spec-filters-group');
+  if (!box) return;
+  const hasTechProducts = allProducts.some((p) => p.category === 'laptops-phones' || p.condition || p.ram);
+  const show = state.category === 'laptops-phones' || hasTechProducts || Boolean(state.condition || state.ram || state.storage || state.processor);
+  box.classList.toggle('is-hidden', !show);
 }
 
 function syncInputsFromState() {
-  const searchInput = document.getElementById('shop-search-input');
-  const minInput = document.getElementById('price-min-input');
-  const maxInput = document.getElementById('price-max-input');
-  const inStockCheck = document.getElementById('filter-in-stock');
-  const onSaleCheck = document.getElementById('filter-on-sale');
-  const wholesaleCheck = document.getElementById('filter-wholesale');
-  const sortSelect = document.getElementById('shop-sort-select');
+  const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+  const setChk = (id, v) => { const el = document.getElementById(id); if (el) el.checked = v; };
 
-  if (searchInput) searchInput.value = state.query;
-  if (minInput) minInput.value = state.minPrice;
-  if (maxInput) maxInput.value = state.maxPrice;
-  if (inStockCheck) inStockCheck.checked = state.inStockOnly;
-  if (onSaleCheck) onSaleCheck.checked = state.onSaleOnly;
-  if (wholesaleCheck) wholesaleCheck.checked = state.wholesaleOnly;
-  if (sortSelect) sortSelect.value = state.sort;
+  setVal('shop-search-input', state.query);
+  setVal('price-min-input', state.minPrice);
+  setVal('price-max-input', state.maxPrice);
+  setChk('filter-in-stock', state.inStockOnly);
+  setChk('filter-on-sale', state.onSaleOnly);
+  setChk('filter-wholesale', state.wholesaleOnly);
+  setVal('filter-condition', state.condition);
+  setVal('filter-ram', state.ram);
+  setVal('filter-storage', state.storage);
+  setVal('filter-processor', state.processor);
+  setVal('shop-sort-select', state.sort);
 
   const radio = document.querySelector(`input[name="category-filter"][value="${CSS.escape(state.category)}"]`);
   if (radio) {
@@ -58,17 +103,14 @@ function syncInputsFromState() {
     if (allRadio) allRadio.checked = true;
     state.category = 'all';
   }
+  syncTechFilterVisibility();
 }
 
 function renderCategoryFilters() {
   const listEl = document.getElementById('filter-categories-list');
   if (!listEl) return;
 
-  const options = [
-    { slug: 'all', name: 'All Categories' },
-    ...allCategories
-  ];
-
+  const options = [{ slug: 'all', name: 'All Categories' }, ...allCategories];
   listEl.innerHTML = options.map((cat) => `
     <label class="filter-check-label">
       <input
@@ -84,6 +126,7 @@ function renderCategoryFilters() {
   listEl.querySelectorAll('input[name="category-filter"]').forEach((radio) => {
     radio.addEventListener('change', () => {
       state.category = radio.value;
+      syncTechFilterVisibility();
       applyFiltersAndRender();
     });
   });
@@ -97,15 +140,10 @@ function filterAndSortProducts() {
   let filtered = allProducts.filter((product) => {
     if (q) {
       const haystack = [
-        product.name,
-        product.sku,
-        product.category,
-        product.short_description,
-        product.description
-      ]
-        .filter(Boolean)
-        .join(' ')
-        .toLowerCase();
+        product.name, product.sku, product.category,
+        product.condition, product.ram, product.storage, product.processor,
+        product.short_description, product.description
+      ].filter(Boolean).join(' ').toLowerCase();
       if (!haystack.includes(q)) return false;
     }
 
@@ -121,17 +159,14 @@ function filterAndSortProducts() {
     if (min !== null && Number.isFinite(min) && effectivePrice < min) return false;
     if (max !== null && Number.isFinite(max) && effectivePrice > max) return false;
 
-    if (state.inStockOnly && product.stock_status !== 'in_stock' && product.stock_status !== 'low_stock') {
-      return false;
-    }
+    if (state.inStockOnly && product.stock_status !== 'in_stock' && product.stock_status !== 'low_stock') return false;
+    if (state.onSaleOnly && !product.is_flash_sale && getDiscountPercent(product) <= 0) return false;
+    if (state.wholesaleOnly && !product.wholesale_available) return false;
 
-    if (state.onSaleOnly && !product.is_flash_sale && getDiscountPercent(product) <= 0) {
-      return false;
-    }
-
-    if (state.wholesaleOnly && !product.wholesale_available) {
-      return false;
-    }
+    if (state.condition && String(product.condition || '').toLowerCase() !== state.condition.toLowerCase()) return false;
+    if (state.ram && !getSpecValue(product, 'ram').toLowerCase().includes(state.ram.toLowerCase())) return false;
+    if (state.storage && !getSpecValue(product, 'storage').toLowerCase().includes(state.storage.toLowerCase())) return false;
+    if (state.processor && !getSpecValue(product, 'processor').toLowerCase().includes(state.processor.toLowerCase())) return false;
 
     return true;
   });
@@ -152,27 +187,17 @@ function renderActiveFilterChips() {
   if (!bar) return;
 
   const chips = [];
-  if (state.query) {
-    chips.push({ key: 'query', label: `Search: "${state.query}"` });
-  }
-  if (state.category !== 'all') {
-    chips.push({ key: 'category', label: `Category: ${categoryMap.get(state.category) || state.category}` });
-  }
-  if (state.minPrice !== '') {
-    chips.push({ key: 'minPrice', label: `Min: ${currencySymbol}${state.minPrice}` });
-  }
-  if (state.maxPrice !== '') {
-    chips.push({ key: 'maxPrice', label: `Max: ${currencySymbol}${state.maxPrice}` });
-  }
-  if (state.inStockOnly) {
-    chips.push({ key: 'inStockOnly', label: 'In Stock Only' });
-  }
-  if (state.onSaleOnly) {
-    chips.push({ key: 'onSaleOnly', label: 'On Sale / Flash Sale' });
-  }
-  if (state.wholesaleOnly) {
-    chips.push({ key: 'wholesaleOnly', label: 'Wholesale / MOQ' });
-  }
+  if (state.query) chips.push({ key: 'query', label: `Search: "${state.query}"` });
+  if (state.category !== 'all') chips.push({ key: 'category', label: `Category: ${categoryMap.get(state.category) || state.category}` });
+  if (state.minPrice !== '') chips.push({ key: 'minPrice', label: `Min: ${currencySymbol}${state.minPrice}` });
+  if (state.maxPrice !== '') chips.push({ key: 'maxPrice', label: `Max: ${currencySymbol}${state.maxPrice}` });
+  if (state.inStockOnly) chips.push({ key: 'inStockOnly', label: 'In Stock Only' });
+  if (state.onSaleOnly) chips.push({ key: 'onSaleOnly', label: 'On Sale / Flash Sale' });
+  if (state.wholesaleOnly) chips.push({ key: 'wholesaleOnly', label: 'Wholesale / MOQ' });
+  if (state.condition) chips.push({ key: 'condition', label: `Condition: ${state.condition}` });
+  if (state.ram) chips.push({ key: 'ram', label: `RAM: ${state.ram}` });
+  if (state.storage) chips.push({ key: 'storage', label: `Storage: ${state.storage}` });
+  if (state.processor) chips.push({ key: 'processor', label: `CPU: ${state.processor}` });
 
   if (chips.length === 0) {
     bar.innerHTML = '';
@@ -201,16 +226,45 @@ function renderActiveFilterChips() {
 }
 
 function resetAllFilters() {
-  state.query = '';
-  state.category = 'all';
-  state.minPrice = '';
-  state.maxPrice = '';
-  state.inStockOnly = false;
-  state.onSaleOnly = false;
-  state.wholesaleOnly = false;
-  state.sort = 'featured';
+  Object.assign(state, {
+    query: '', category: 'all', minPrice: '', maxPrice: '',
+    inStockOnly: false, onSaleOnly: false, wholesaleOnly: false,
+    condition: '', ram: '', storage: '', processor: '', sort: 'featured'
+  });
   syncInputsFromState();
   applyFiltersAndRender();
+}
+
+function renderLaptopsPhonesEmptyState(container) {
+  container.innerHTML = `
+    <div class="empty-state tech-sourcing-card">
+      <div class="tech-grade-pills">
+        <span class="badge badge-teal">Brand New</span>
+        <span class="badge badge-aqua">Grade A+ Pre-Owned</span>
+        <span class="badge badge-orange">Mint &amp; Boxed Units</span>
+        <span class="badge badge-teal">Battery &amp; Hardware Checked</span>
+      </div>
+      <h2 class="empty-state-title">New &amp; Used Laptops &amp; Phones — Direct Sourcing Available</h2>
+      <p class="empty-state-text">
+        Our online stock list for Laptops &amp; Phones is updated continuously. Tell us your preferred model, RAM/Storage, or budget (New or Grade A+ Used) on WhatsApp and we will share live stock photos, battery health, warranty terms, and today's BDT price.
+      </p>
+      <div style="display:flex; flex-wrap:wrap; justify-content:center; gap: var(--space-3);">
+        <button type="button" class="btn btn-whatsapp btn-lg" id="tech-whatsapp-btn">Ask for Live Laptop / Phone Stock on WhatsApp</button>
+        <a href="custom-import.html" class="btn btn-accent">Custom Import Specific Model</a>
+        <button type="button" class="btn btn-outline" id="empty-reset-btn">Browse All Products</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('empty-reset-btn')?.addEventListener('click', resetAllFilters);
+  document.getElementById('tech-whatsapp-btn')?.addEventListener('click', (e) => {
+    const msg = formatInquiryMessage('New / Used Laptop & Phone Stock Inquiry', [
+      { label: 'Category', value: 'Laptops & Phones (New & Used)' },
+      { label: 'Preferred Condition', value: state.condition || 'Any (New or Grade A+ Used)' },
+      { label: 'RAM / Storage / CPU', value: [state.ram, state.storage, state.processor].filter(Boolean).join(' / ') || 'Flexible' },
+      { label: 'Request', value: 'Please share available models, battery health, warranty details, and pricing in BDT.' }
+    ]);
+    dispatchViaWhatsApp({ title: 'Ask About Laptop & Phone Stock', message: msg, triggerEl: e.currentTarget });
+  });
 }
 
 function applyFiltersAndRender() {
@@ -221,35 +275,16 @@ function applyFiltersAndRender() {
 
   renderActiveFilterChips();
 
-  // Live products.json is empty — show professional empty-store state
-  if (allProducts.length === 0) {
-    const msg = '0 products published yet';
-    if (countEl) countEl.textContent = msg;
-    if (mobileCountEl) mobileCountEl.textContent = msg;
-
-    container.innerHTML = `
-      <div class="empty-state">
-        <span class="badge badge-teal" style="margin-bottom: var(--space-3);">Storefront Preparing Live Stock</span>
-        <h2 class="empty-state-title">No Live Retail Products Listed Yet</h2>
-        <p class="empty-state-text">
-          BuyNex BD is currently preparing its live online product catalog. Looking for a specific product or bulk supply? Request China-to-Bangladesh custom sourcing or send a wholesale inquiry today.
-        </p>
-        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap: var(--space-3);">
-          <a href="custom-import.html" class="btn btn-accent">Request Custom Import</a>
-          <a href="wholesale.html" class="btn btn-primary">Wholesale Inquiry</a>
-          <a href="contact.html" class="btn btn-outline">Contact Us</a>
-        </div>
-      </div>
-    `;
-    return;
-  }
-
   const results = filterAndSortProducts();
   const countText = `Showing ${results.length} of ${allProducts.length} product${allProducts.length === 1 ? '' : 's'}`;
   if (countEl) countEl.textContent = countText;
   if (mobileCountEl) mobileCountEl.textContent = `${results.length} result${results.length === 1 ? '' : 's'}`;
 
   if (results.length === 0) {
+    if (state.category === 'laptops-phones') {
+      renderLaptopsPhonesEmptyState(container);
+      return;
+    }
     container.innerHTML = `
       <div class="empty-state">
         <h2 class="empty-state-title">No Matching Products Found</h2>
@@ -268,14 +303,12 @@ function applyFiltersAndRender() {
 
   const grid = document.createElement('div');
   grid.className = 'product-grid shop-results-grid';
-  grid.innerHTML = results
-    .map((product) =>
-      renderProductCard(product, {
-        currencySymbol,
-        categoryName: categoryMap.get(product.category) || ''
-      })
-    )
-    .join('');
+  grid.innerHTML = results.map((product) =>
+    renderProductCard(product, {
+      currencySymbol,
+      categoryName: categoryMap.get(product.category) || ''
+    })
+  ).join('');
 
   container.innerHTML = '';
   container.appendChild(grid);
@@ -283,58 +316,26 @@ function applyFiltersAndRender() {
 }
 
 function bindFilterControls() {
-  const searchInput = document.getElementById('shop-search-input');
-  const minInput = document.getElementById('price-min-input');
-  const maxInput = document.getElementById('price-max-input');
-  const inStockCheck = document.getElementById('filter-in-stock');
-  const onSaleCheck = document.getElementById('filter-on-sale');
-  const wholesaleCheck = document.getElementById('filter-wholesale');
-  const sortSelect = document.getElementById('shop-sort-select');
-  const resetBtn = document.getElementById('reset-filters-btn');
+  const on = (id, ev, fn) => document.getElementById(id)?.addEventListener(ev, fn);
+  let debounce = null;
+  on('shop-search-input', 'input', (e) => {
+    window.clearTimeout(debounce);
+    debounce = window.setTimeout(() => { state.query = e.target.value.trim(); applyFiltersAndRender(); }, 150);
+  });
+  on('price-min-input', 'input', (e) => { state.minPrice = e.target.value.trim(); applyFiltersAndRender(); });
+  on('price-max-input', 'input', (e) => { state.maxPrice = e.target.value.trim(); applyFiltersAndRender(); });
+  on('filter-in-stock', 'change', (e) => { state.inStockOnly = e.target.checked; applyFiltersAndRender(); });
+  on('filter-on-sale', 'change', (e) => { state.onSaleOnly = e.target.checked; applyFiltersAndRender(); });
+  on('filter-wholesale', 'change', (e) => { state.wholesaleOnly = e.target.checked; applyFiltersAndRender(); });
+  on('filter-condition', 'change', (e) => { state.condition = e.target.value; applyFiltersAndRender(); });
+  on('filter-ram', 'change', (e) => { state.ram = e.target.value; applyFiltersAndRender(); });
+  on('filter-storage', 'change', (e) => { state.storage = e.target.value; applyFiltersAndRender(); });
+  on('filter-processor', 'change', (e) => { state.processor = e.target.value; applyFiltersAndRender(); });
+  on('shop-sort-select', 'change', (e) => { state.sort = e.target.value; applyFiltersAndRender(); });
+  on('reset-filters-btn', 'click', resetAllFilters);
+
   const toggleBtn = document.getElementById('toggle-filters-btn');
   const panel = document.getElementById('shop-filters-panel');
-
-  let debounce = null;
-  searchInput?.addEventListener('input', () => {
-    window.clearTimeout(debounce);
-    debounce = window.setTimeout(() => {
-      state.query = searchInput.value.trim();
-      applyFiltersAndRender();
-    }, 150);
-  });
-
-  minInput?.addEventListener('input', () => {
-    state.minPrice = minInput.value.trim();
-    applyFiltersAndRender();
-  });
-
-  maxInput?.addEventListener('input', () => {
-    state.maxPrice = maxInput.value.trim();
-    applyFiltersAndRender();
-  });
-
-  inStockCheck?.addEventListener('change', () => {
-    state.inStockOnly = inStockCheck.checked;
-    applyFiltersAndRender();
-  });
-
-  onSaleCheck?.addEventListener('change', () => {
-    state.onSaleOnly = onSaleCheck.checked;
-    applyFiltersAndRender();
-  });
-
-  wholesaleCheck?.addEventListener('change', () => {
-    state.wholesaleOnly = wholesaleCheck.checked;
-    applyFiltersAndRender();
-  });
-
-  sortSelect?.addEventListener('change', () => {
-    state.sort = sortSelect.value;
-    applyFiltersAndRender();
-  });
-
-  resetBtn?.addEventListener('click', resetAllFilters);
-
   toggleBtn?.addEventListener('click', () => {
     if (!panel) return;
     const isCollapsed = panel.classList.toggle('is-collapsed-mobile');
@@ -346,7 +347,6 @@ function bindFilterControls() {
 async function initShopPage() {
   const config = await initSiteLayout();
   currencySymbol = config?.brand?.currencySymbol || '৳';
-
   readUrlParams();
 
   try {
@@ -356,6 +356,7 @@ async function initShopPage() {
     categoryMap = new Map(categories.map((c) => [c.slug, c.name]));
 
     renderCategoryFilters();
+    populateTechSpecSelects();
     syncInputsFromState();
     bindFilterControls();
     applyFiltersAndRender();
@@ -363,11 +364,7 @@ async function initShopPage() {
     console.error('Shop page load error:', err);
     const container = document.getElementById('shop-products-container');
     if (container) {
-      container.innerHTML = `
-        <div class="notice-box notice-danger">
-          Unable to load the product catalog. Ensure you are running the site from a local server or Cloudflare Pages.
-        </div>
-      `;
+      container.innerHTML = `<div class="notice-box notice-danger">Unable to load the product catalog. Please refresh the page.</div>`;
     }
   }
 }

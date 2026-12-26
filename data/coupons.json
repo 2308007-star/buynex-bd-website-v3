@@ -1,0 +1,20 @@
+[
+  {
+    "code": "BUYNEX5",
+    "type": "percent",
+    "value": 5,
+    "maxDiscount": 500,
+    "minSubtotal": 1000,
+    "active": true,
+    "label": "5% Off (up to ৳500) on orders ৳1,000+"
+  },
+  {
+    "code": "FIRSTORDER",
+    "type": "fixed",
+    "value": 100,
+    "maxDiscount": 100,
+    "minSubtotal": 1500,
+    "active": true,
+    "label": "৳100 Off your first order of ৳1,500+"
+  }
+]

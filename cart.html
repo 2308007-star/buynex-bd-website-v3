@@ -9,10 +9,11 @@
     content="Review your BuyNex BD shopping cart, check wholesale MOQ pricing in ৳, select your Bangladesh district, and send your order request via WhatsApp."
   />
   <meta name="theme-color" content="#04465C" />
-  <link rel="icon" type="image/png" sizes="192x192" href="assets/images/brand/favicon.png?v=9" />
-  <link rel="icon" type="image/svg+xml" href="assets/images/brand/favicon.svg?v=9" />
-  <link rel="shortcut icon" href="assets/images/brand/favicon.png?v=9" />
-  <link rel="apple-touch-icon" href="assets/images/brand/favicon.png?v=9" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/images/brand/favicon.png?v=10" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/brand/favicon.svg?v=10" />
+  <link rel="shortcut icon" href="assets/images/brand/favicon.png?v=10" />
+  <link rel="apple-touch-icon" href="assets/images/brand/favicon.png?v=10" />
   <link rel="canonical" href="https://www.buynex.bd/cart.html" />
   <meta property="og:site_name" content="BuyNex BD" />
   <meta property="og:type" content="website" />
@@ -27,11 +28,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&display=swap" />
-  <link rel="stylesheet" href="css/tokens.css?v=9" />
-  <link rel="stylesheet" href="css/base.css?v=9" />
-  <link rel="stylesheet" href="css/layout.css?v=9" />
-  <link rel="stylesheet" href="css/components.css?v=9" />
-  <link rel="stylesheet" href="css/pages/cart.css?v=9" />
+  <link rel="stylesheet" href="css/tokens.css?v=10" />
+  <link rel="stylesheet" href="css/base.css?v=10" />
+  <link rel="stylesheet" href="css/layout.css?v=10" />
+  <link rel="stylesheet" href="css/components.css?v=10" />
+  <link rel="stylesheet" href="css/v4-upgrades.css?v=10" />
+  <link rel="stylesheet" href="css/pages/cart.css?v=10" />
 </head>
 <body>
   <div id="site-header-mount"></div>
@@ -54,6 +56,8 @@
     <section class="cart-section">
       <div class="container">
         <!-- Unavailable / Out-of-Stock Items Warning -->
+        <div id="express-order-receipt" class="is-hidden" aria-live="polite"></div>
+
         <div id="cart-unavailable-panel" class="unavailable-panel is-hidden" role="alert">
           <div class="unavailable-panel-header">
             <div>
@@ -120,6 +124,10 @@
                   <span>Items (<span id="summary-total-qty">0</span>)</span>
                   <span id="summary-subtotal">৳0</span>
                 </div>
+                <div id="summary-discount-row" class="summary-row is-hidden" style="color: var(--color-success); font-weight: 700;">
+                  <span>Promo (<span id="summary-discount-code"></span>)</span>
+                  <span id="summary-discount-value">-&#2547;0</span>
+                </div>
                 <div class="summary-row summary-row-muted">
                   <span id="summary-delivery-label">Delivery Charge</span>
                   <span id="summary-delivery-value">To be confirmed on WhatsApp</span>
@@ -132,11 +140,26 @@
               <div id="summary-zone-pill" class="summary-zone-pill">
                 Select your delivery district below to check Bangladesh delivery coverage.
               </div>
+              <div class="promo-code-box">
+                <label for="promo-code-input" class="form-label" style="font-size: var(--text-xs); margin-bottom:0;" data-i18n="cart.promo_label">Promo Code / Coupon</label>
+                <div class="promo-input-row">
+                  <input id="promo-code-input" type="text" class="form-control" placeholder="e.g. BUYNEX5 or FIRSTORDER" autocomplete="off" />
+                  <button type="button" id="promo-apply-btn" class="btn btn-primary btn-sm" data-i18n="cart.promo_apply">Apply</button>
+                  <button type="button" id="promo-remove-btn" class="btn btn-outline btn-sm is-hidden">Remove</button>
+                </div>
+                <p id="promo-status-msg" class="form-hint" style="margin: 0.35rem 0 0;" aria-live="polite"></p>
+              </div>
+              <div class="inspection-badge-box" data-i18n="cart.inspection_note">
+                <strong>Delivery Inspection:</strong> Please check your product in front of the delivery rider when receiving your parcel.
+              </div>
+              <p class="delivery-policy-note" style="margin-bottom:0;">
+                <strong>Weight Policy:</strong> Inside Dhaka &#2547;80, Dhaka Sub-Areas (Savar, Gazipur, Narayanganj, Keraniganj, Dhamrai, Dohar, Nawabganj) &#2547;90, Outside Dhaka &#2547;120 (up to 1kg, +&#2547;30/extra kg). Parcels over 1kg or bulk wholesale confirmed on WhatsApp before dispatch.
+              </p>
             </section>
 
             <!-- Customer & Delivery Details Form (Never stored in localStorage) -->
             <section class="cart-card" aria-labelledby="whatsapp-order-heading">
-              <h2 id="whatsapp-order-heading" class="cart-card-title">Delivery Details &amp; WhatsApp Order</h2>
+              <h2 id="whatsapp-order-heading" class="cart-card-title" data-i18n="cart.checkout_heading">1-Page Express Checkout &amp; Delivery Details</h2>
 
               <form id="cart-checkout-form" novalidate>
                 <div class="form-group">
@@ -249,9 +272,31 @@
                   <strong>Please Note:</strong> Sending an order request through WhatsApp does <strong>not</strong> automatically confirm your order. BuyNex BD will verify stock availability, confirm the delivery charge to your district, and confirm your order directly on WhatsApp.
                 </div>
 
+                <div class="form-group">
+                  <span class="form-label">Payment Method</span>
+                  <div class="payment-method-group" role="radiogroup" aria-label="Payment method">
+                    <label class="payment-option-card">
+                      <input type="radio" name="paymentMethod" value="Cash on Delivery (Inspect in front of rider)" data-note="Pay in cash after inspecting your product in front of the delivery rider." checked />
+                      <span>Cash on Delivery (Inspect before paying)</span>
+                    </label>
+                    <label class="payment-option-card">
+                      <input type="radio" name="paymentMethod" value="bKash" data-note="BuyNex BD will confirm our bKash number directly on WhatsApp." />
+                      <span>bKash</span>
+                    </label>
+                    <label class="payment-option-card">
+                      <input type="radio" name="paymentMethod" value="Nagad" data-note="BuyNex BD will confirm our Nagad number directly on WhatsApp." />
+                      <span>Nagad</span>
+                    </label>
+                  </div>
+                  <p id="payment-method-note" class="form-hint" style="margin-top: 0.35rem; margin-bottom: 0;">Pay in cash after inspecting your product in front of the delivery rider.</p>
+                </div>
+
                 <div class="checkout-actions">
-                  <button type="submit" id="send-whatsapp-order-btn" class="btn btn-whatsapp btn-lg btn-block">
-                    Send Order Request via WhatsApp
+                  <button type="submit" id="place-express-order-btn" class="btn btn-accent btn-lg btn-block" data-i18n="cart.place_order">
+                    Place Express Order (Get Order ID)
+                  </button>
+                  <button type="button" id="send-whatsapp-order-btn" class="btn btn-whatsapp btn-block" data-i18n="cart.whatsapp_order">
+                    Quick Order via WhatsApp
                   </button>
                   <button type="button" id="copy-order-message-btn" class="btn btn-outline btn-block">
                     Copy Order Message (Fallback)
@@ -273,6 +318,6 @@
 
   <div id="site-footer-mount"></div>
 
-  <script type="module" src="js/pages/cart-page.js?v=9"></script>
+  <script type="module" src="js/pages/cart-page.js?v=10"></script>
 </body>
 </html>

@@ -2,7 +2,7 @@
   {
     "slug": "electronics-gadgets",
     "name": "Electronics & Gadgets",
-    "description": "Consumer tech, accessories, and smart devices.",
+    "description": "Consumer tech, audio, smart devices, and everyday accessories.",
     "image": "assets/images/categories/electronics.jpg",
     "visible": true,
     "fallback_image": "assets/images/categories/electronics.svg"
@@ -16,12 +16,12 @@
     "fallback_image": "assets/images/categories/home-kitchen.svg"
   },
   {
-    "slug": "fashion-bags",
-    "name": "Fashion, Bags & Shoes",
-    "description": "Apparel, footwear, and travel or daily bags.",
-    "image": "assets/images/categories/fashion-bags.jpg",
+    "slug": "laptops-phones",
+    "name": "Laptops & Phones (New & Used)",
+    "description": "Verified new & pre-owned laptops, smartphones, and graded tech with warranty.",
+    "image": "assets/images/categories/laptops-phones.jpg",
     "visible": true,
-    "fallback_image": "assets/images/categories/fashion-bags.svg"
+    "fallback_image": "assets/images/categories/laptops-phones.svg"
   },
   {
     "slug": "wholesale-bulk",

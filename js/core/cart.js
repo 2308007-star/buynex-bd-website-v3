@@ -1,13 +1,14 @@
 /**
- * BuyNex BD — Shopping Cart Engine (localStorage)
- * Stores ONLY productId, variant, and quantity.
+ * BuyNex BD — Shopping Cart & Coupon Engine (localStorage) (v10)
+ * Stores ONLY productId, variant, quantity, and active promo code.
  * Never stores customer PII, addresses, or payment information.
  */
 
-import { getProducts } from './data-loader.js?v=9';
-import { getStockBadgeInfo, resolveUnitPricing } from './formatters.js?v=9';
+import { getCoupons, getProducts } from './data-loader.js?v=10';
+import { getStockBadgeInfo, resolveUnitPricing } from './formatters.js?v=10';
 
 const STORAGE_KEY = 'buynex_bd_cart_v1';
+const COUPON_KEY = 'buynex_bd_coupon_v1';
 export const MAX_CART_QUANTITY = 9999;
 const listeners = new Set();
 
@@ -42,7 +43,7 @@ function writeRawCart(items) {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
   } catch {
-    // Ignore storage quota / private-mode restrictions gracefully
+    // Ignore storage quota restrictions
   }
   notifyListeners();
 }
@@ -71,6 +72,66 @@ export function getTotalItemCount() {
   return readRawCart().reduce((sum, item) => sum + item.quantity, 0);
 }
 
+export function getActiveCouponCode() {
+  try {
+    return String(window.localStorage.getItem(COUPON_KEY) || '').trim().toUpperCase();
+  } catch {
+    return '';
+  }
+}
+
+export function setActiveCouponCode(code) {
+  const clean = String(code || '').trim().toUpperCase();
+  try {
+    if (clean) window.localStorage.setItem(COUPON_KEY, clean);
+    else window.localStorage.removeItem(COUPON_KEY);
+  } catch {
+    // Ignore
+  }
+  notifyListeners();
+}
+
+export function clearCouponCode() {
+  setActiveCouponCode('');
+}
+
+export async function validateCouponCode(rawCode, subtotal) {
+  const code = String(rawCode || '').trim().toUpperCase();
+  if (!code) return { valid: false, message: 'Enter a promo code first.' };
+
+  const coupons = await getCoupons();
+  const match = coupons.find((c) => String(c.code || '').trim().toUpperCase() === code && c.active !== false);
+  if (!match) {
+    return { valid: false, message: `Promo code "${code}" is invalid or expired.` };
+  }
+
+  const minSub = Number(match.minSubtotal) || 0;
+  if (subtotal < minSub) {
+    return {
+      valid: false,
+      message: `Code "${code}" requires a minimum subtotal of ৳${minSub.toLocaleString('en-BD')}.`
+    };
+  }
+
+  let discount = 0;
+  if (match.type === 'percent') {
+    discount = Math.round((subtotal * (Number(match.value) || 0)) / 100);
+    if (Number(match.maxDiscount) > 0) {
+      discount = Math.min(discount, Number(match.maxDiscount));
+    }
+  } else {
+    discount = Math.round(Number(match.value) || 0);
+  }
+  discount = Math.max(0, Math.min(discount, subtotal));
+
+  return {
+    valid: true,
+    coupon: match,
+    discount,
+    message: match.label || `Promo code ${match.code} applied!`
+  };
+}
+
 export function addToCart(productId, quantity = 1, variant = 'Default') {
   if (!productId || typeof productId !== 'string') return false;
   const qty = parseValidQuantity(quantity);
@@ -93,17 +154,13 @@ export function addToCart(productId, quantity = 1, variant = 'Default') {
 
 export function updateCartQuantity(productId, variant, nextQuantity) {
   const items = readRawCart();
-
-  // Explicit 0 removes the item (used by decrement stepper from qty 1)
   if (nextQuantity === 0 || String(nextQuantity).trim() === '0') {
     removeFromCart(productId, variant);
     return true;
   }
 
   const qty = parseValidQuantity(nextQuantity);
-  if (qty === null) {
-    return false;
-  }
+  if (qty === null) return false;
 
   const target = items.find(
     (item) => item.productId === productId && item.variant === variant
@@ -135,16 +192,10 @@ export function removeUnavailableItems(unavailableItems = []) {
 }
 
 export function clearCart() {
+  try { window.localStorage.removeItem(COUPON_KEY); } catch {}
   writeRawCart([]);
 }
 
-/**
- * Hydrates raw cart entries against live products.json and calculates
- * exact unit prices (including MOQ/wholesale tiers), line totals, subtotal,
- * delivery fee (when configured), and grand total.
- * Separates removed/hidden/out-of-stock entries into `unavailableItems`
- * so unavailable products are never included in order totals.
- */
 export async function getHydratedCart(selectedZone = null) {
   const [rawItems, products] = await Promise.all([
     Promise.resolve(readRawCart()),
@@ -200,6 +251,18 @@ export async function getHydratedCart(selectedZone = null) {
     });
   }
 
+  let appliedCoupon = null;
+  let couponDiscount = 0;
+  const activeCode = getActiveCouponCode();
+  if (activeCode && subtotal > 0) {
+    const check = await validateCouponCode(activeCode, subtotal);
+    if (check.valid) {
+      appliedCoupon = check.coupon;
+      couponDiscount = check.discount;
+    }
+  }
+
+  const discountedSubtotal = Math.max(0, subtotal - couponDiscount);
   const hasNumericDelivery =
     selectedZone &&
     selectedZone.charge !== null &&
@@ -207,13 +270,16 @@ export async function getHydratedCart(selectedZone = null) {
     Number.isFinite(Number(selectedZone.charge));
 
   const deliveryCharge = hasNumericDelivery ? Number(selectedZone.charge) : null;
-  const total = deliveryCharge !== null ? subtotal + deliveryCharge : subtotal;
+  const total = deliveryCharge !== null ? discountedSubtotal + deliveryCharge : discountedSubtotal;
 
   return {
     items,
     unavailableItems,
     totalQuantity,
     subtotal,
+    appliedCoupon,
+    couponDiscount,
+    discountedSubtotal,
     deliveryCharge,
     deliveryConfirmedOnWhatsApp: deliveryCharge === null,
     total

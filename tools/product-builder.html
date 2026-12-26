@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>BuyNex BD — Visual Product Builder &amp; WebP Compressor (Private Admin Tool)</title>
+  <style>
+    :root { --navy:#043B57; --teal:#0D7FA0; --orange:#F07C19; --bg:#F4F7FA; --border:#D5E2EC; --text:#102B3D; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); }
+    header { background:linear-gradient(108deg, #043B57, #0B566F); color:#fff; padding:1rem 1.5rem; border-bottom:3px solid var(--orange); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.75rem; }
+    header h1 { margin:0; font-size:1.2rem; }
+    header p { margin:.15rem 0 0; font-size:.82rem; opacity:.85; }
+    .toolbar { display:flex; flex-wrap:wrap; gap:.5rem; }
+    .btn { border:0; border-radius:8px; padding:.55rem .95rem; font-weight:700; font-size:.84rem; cursor:pointer; background:var(--teal); color:#fff; }
+    .btn-orange { background:var(--orange); }
+    .btn-outline { background:#fff; color:var(--navy); border:1px solid var(--border); }
+    .btn-danger { background:#C81E1E; }
+    .btn-sm { padding:.35rem .65rem; font-size:.76rem; }
+    .wrap { max-width:1280px; margin:1.25rem auto; padding:0 1rem; display:grid; grid-template-columns:1fr; gap:1.25rem; }
+    @media(min-width:960px){ .wrap { grid-template-columns: 360px 1fr; align-items:start; } }
+    .card { background:#fff; border:1px solid var(--border); border-radius:12px; padding:1.1rem; box-shadow:0 4px 14px rgba(4,59,87,.05); }
+    .card h2 { margin:0 0 .8rem; font-size:1rem; color:var(--navy); }
+    .prod-list { display:grid; gap:.55rem; max-height:70vh; overflow:auto; }
+    .prod-item { border:1px solid var(--border); border-radius:8px; padding:.65rem; display:flex; justify-content:space-between; align-items:center; gap:.5rem; cursor:pointer; }
+    .prod-item.active { border-color:var(--teal); background:#E9F6FC; }
+    .prod-item strong { display:block; font-size:.86rem; }
+    .prod-item small { color:#567084; font-size:.75rem; }
+    .grid2 { display:grid; grid-template-columns:1fr; gap:.75rem; }
+    @media(min-width:640px){ .grid2 { grid-template-columns:1fr 1fr; } }
+    .grid3 { display:grid; grid-template-columns:1fr; gap:.75rem; }
+    @media(min-width:640px){ .grid3 { grid-template-columns:1fr 1fr 1fr; } }
+    label { display:block; font-size:.78rem; font-weight:700; margin-bottom:.25rem; color:var(--navy); }
+    input, select, textarea { width:100%; padding:.52rem .65rem; border:1px solid #C2D4E1; border-radius:8px; font:inherit; font-size:.86rem; }
+    textarea { min-height:80px; resize:vertical; }
+    .fg { margin-bottom:.75rem; }
+    .checks { display:flex; flex-wrap:wrap; gap:1rem; margin:.5rem 0 1rem; }
+    .checks label { display:flex; align-items:center; gap:.35rem; margin:0; cursor:pointer; }
+    .checks input { width:auto; }
+    .compressor-box { border:2px dashed var(--teal); background:#F1F9FD; border-radius:10px; padding:.9rem; margin-bottom:1rem; }
+    .status { font-size:.8rem; color:#15803D; font-weight:600; margin-top:.35rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>BuyNex BD — Visual Product Builder &amp; WebP Photo Compressor</h1>
+      <p>No coding required. Edit products visually, compress photos to WebP (&lt;150 KB), and download ready-to-upload <code>products.json</code> or Google Sheet CSV.</p>
+    </div>
+    <div class="toolbar">
+      <label class="btn btn-outline" style="margin:0;">Import JSON <input type="file" id="import-json-file" accept=".json" style="display:none;" /></label>
+      <button type="button" class="btn btn-orange" id="download-json-btn">Download products.json</button>
+      <button type="button" class="btn" id="download-csv-btn">Export Google Sheet CSV</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:.75rem;">
+        <h2 style="margin:0;">Products (<span id="prod-count">0</span>)</h2>
+        <button type="button" class="btn btn-sm" id="add-new-btn">+ New Product</button>
+      </div>
+      <div id="prod-list" class="prod-list"></div>
+    </section>
+
+    <section class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:.85rem;">
+        <h2 id="editor-heading" style="margin:0;">Edit Product</h2>
+        <div style="display:flex; gap:.45rem;">
+          <button type="button" class="btn btn-outline btn-sm" id="dup-btn">Duplicate</button>
+          <button type="button" class="btn btn-danger btn-sm" id="del-btn">Delete</button>
+        </div>
+      </div>
+
+      <div class="compressor-box">
+        <label style="margin-bottom:.35rem;">Built-In Photo Compressor (Auto-Convert to Fast WebP &lt; 150 KB)</label>
+        <input type="file" id="img-compress-input" accept="image/*" />
+        <div id="compress-status" class="status">Drop or pick any JPG/PNG photo to download an optimized <code>.webp</code> for <code>assets/images/products/</code>.</div>
+      </div>
+
+      <form id="product-form">
+        <div class="grid3">
+          <div class="fg"><label>Product ID*</label><input id="f-id" required placeholder="e.g. bnx-lp-001" /></div>
+          <div class="fg"><label>SKU*</label><input id="f-sku" required placeholder="e.g. BNX-HP-840" /></div>
+          <div class="fg"><label>URL Slug (auto if blank)</label><input id="f-slug" placeholder="hp-elitebook-840-g6" /></div>
+        </div>
+
+        <div class="grid2">
+          <div class="fg"><label>Product Name*</label><input id="f-name" required placeholder="e.g. HP EliteBook 840 G6 Core i5" /></div>
+          <div class="fg">
+            <label>Category*</label>
+            <select id="f-category">
+              <option value="electronics-gadgets">Electronics &amp; Gadgets</option>
+              <option value="home-kitchen">Home &amp; Kitchen</option>
+              <option value="laptops-phones">Laptops &amp; Phones (New &amp; Used)</option>
+              <option value="wholesale-bulk">Wholesale &amp; Bulk</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid3">
+          <div class="fg"><label>Regular Price (&#2547;)*</label><input id="f-retail" type="number" min="0" required /></div>
+          <div class="fg"><label>Sale Price (&#2547;, optional)</label><input id="f-sale" type="number" min="0" /></div>
+          <div class="fg">
+            <label>Stock Status</label>
+            <select id="f-stock">
+              <option value="in_stock">In Stock</option>
+              <option value="low_stock">Low Stock</option>
+              <option value="out_of_stock">Out of Stock</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="checks">
+          <label><input type="checkbox" id="f-visible" checked /> Visible on Website</label>
+          <label><input type="checkbox" id="f-flash" /> Flash Sale</label>
+          <label><input type="checkbox" id="f-best" /> Best Seller</label>
+          <label><input type="checkbox" id="f-ws" /> Wholesale Available</label>
+        </div>
+
+        <div class="grid3">
+          <div class="fg">
+            <label>Condition (For Laptops/Phones)</label>
+            <select id="f-condition">
+              <option value="">None / Standard New</option>
+              <option value="Brand New">Brand New</option>
+              <option value="Grade A+">Grade A+ (Used)</option>
+              <option value="Mint">Mint (Like New)</option>
+              <option value="Boxed">Boxed</option>
+              <option value="Used">Used</option>
+            </select>
+          </div>
+          <div class="fg"><label>Battery Health (optional)</label><input id="f-battery" placeholder="e.g. 92% Health / 4h Backup" /></div>
+          <div class="fg"><label>Warranty Badge (optional)</label><input id="f-warranty" placeholder="e.g. 7-Day Replacement / 6M" /></div>
+        </div>
+
+        <div class="grid3">
+          <div class="fg"><label>RAM (optional)</label><input id="f-ram" placeholder="e.g. 8GB / 16GB" /></div>
+          <div class="fg"><label>Storage (optional)</label><input id="f-storage" placeholder="e.g. 256GB SSD / 512GB" /></div>
+          <div class="fg"><label>Processor (optional)</label><input id="f-processor" placeholder="e.g. Intel Core i5 8th Gen" /></div>
+        </div>
+
+        <div class="grid2">
+          <div class="fg"><label>Image Paths (one per line)</label><textarea id="f-images" placeholder="assets/images/products/my-product.webp"></textarea></div>
+          <div class="fg"><label>Variants (comma separated)</label><input id="f-variants" placeholder="Silver, Black or 8GB/256GB, 16GB/512GB" /></div>
+        </div>
+
+        <div class="grid2">
+          <div class="fg"><label>Wholesale MOQ (pcs)</label><input id="f-moq" type="number" min="1" value="10" /></div>
+          <div class="fg"><label>Wholesale Tiers (e.g. 5-9:2200; 10-:2000)</label><input id="f-tiers" placeholder="Optional — leave blank for WhatsApp quote" /></div>
+        </div>
+
+        <div class="fg"><label>Short Description</label><textarea id="f-short"></textarea></div>
+        <div class="fg"><label>Full Description</label><textarea id="f-desc" style="min-height:110px;"></textarea></div>
+        <div class="fg"><label>Specs (one per line as Label: Value)</label><textarea id="f-specs" placeholder="Brand: HP&#10;Display: 14 inch FHD IPS"></textarea></div>
+
+        <button type="submit" class="btn btn-orange" style="padding:.7rem 1.3rem;">Save Changes to List</button>
+        <span id="save-msg" class="status" style="margin-left:.75rem;"></span>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    let products = [];
+    let activeIdx = -1;
+    const $ = (id) => document.getElementById(id);
+    function slugify(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+
+    function renderList() {
+      $('prod-count').textContent = products.length;
+      const box = $('prod-list');
+      box.innerHTML = products.map((p, i) => `
+        <div class="prod-item ${i === activeIdx ? 'active' : ''}" data-idx="${i}">
+          <div>
+            <strong>${p.name || 'Untitled'}</strong>
+            <small>${p.sku || p.id} · ৳${p.sale_price || p.retail_price || 0} · ${p.category}</small>
+          </div>
+          <small>${p.visible === false ? 'Hidden' : p.stock_status}</small>
+        </div>
+      `).join('');
+      box.querySelectorAll('[data-idx]').forEach((el) => {
+        el.addEventListener('click', () => selectProduct(Number(el.dataset.idx)));
+      });
+    }
+
+    function selectProduct(idx) {
+      activeIdx = idx;
+      const p = products[idx];
+      if (!p) return;
+      $('editor-heading').textContent = `Editing: ${p.name || p.id}`;
+      $('f-id').value = p.id || '';
+      $('f-sku').value = p.sku || '';
+      $('f-slug').value = p.slug || '';
+      $('f-name').value = p.name || '';
+      $('f-category').value = p.category || 'electronics-gadgets';
+      $('f-retail').value = p.retail_price || '';
+      $('f-sale').value = p.sale_price || '';
+      $('f-stock').value = p.stock_status || 'in_stock';
+      $('f-visible').checked = p.visible !== false;
+      $('f-flash').checked = Boolean(p.is_flash_sale);
+      $('f-best').checked = Boolean(p.is_best_seller);
+      $('f-ws').checked = Boolean(p.wholesale_available);
+      $('f-condition').value = p.condition || '';
+      $('f-battery').value = p.battery_health || '';
+      $('f-warranty').value = p.warranty || '';
+      $('f-ram').value = p.ram || '';
+      $('f-storage').value = p.storage || '';
+      $('f-processor').value = p.processor || '';
+      $('f-images').value = (p.images || []).join('\n');
+      $('f-variants').value = (p.variants || []).join(', ');
+      $('f-moq').value = p.moq || 10;
+      $('f-tiers').value = (p.wholesale_tiers || []).map((t) => `${t.min_qty}-${t.max_qty || ''}:${t.unit_price}`).join('; ');
+      $('f-short').value = p.short_description || '';
+      $('f-desc').value = p.description || '';
+      $('f-specs').value = (p.specs || []).map((s) => `${s.label}: ${s.value}`).join('\n');
+      renderList();
+    }
+
+    function parseTiers(raw) {
+      return String(raw || '').split(';').map((chunk) => {
+        const [rng, pr] = chunk.split(':').map((s) => (s || '').trim());
+        if (!rng || !pr) return null;
+        const [mn, mx] = rng.split('-').map((s) => (s || '').trim());
+        return { min_qty: Number(mn), max_qty: mx ? Number(mx) : null, unit_price: Number(pr) };
+      }).filter((x) => x && x.min_qty > 0 && x.unit_price > 0);
+    }
+
+    $('product-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = $('f-name').value.trim();
+      const entry = {
+        id: $('f-id').value.trim() || `bnx-${Date.now()}`,
+        sku: $('f-sku').value.trim() || 'BNX-NEW',
+        slug: $('f-slug').value.trim() || slugify(name),
+        name,
+        category: $('f-category').value,
+        visible: $('f-visible').checked,
+        retail_price: Number($('f-retail').value) || 0,
+        sale_price: $('f-sale').value ? Number($('f-sale').value) : null,
+        stock_status: $('f-stock').value,
+        is_flash_sale: $('f-flash').checked,
+        is_best_seller: $('f-best').checked,
+        images: $('f-images').value.split('\n').map((s) => s.trim()).filter(Boolean),
+        variants: $('f-variants').value.split(',').map((s) => s.trim()).filter(Boolean),
+        condition: $('f-condition').value.trim(),
+        battery_health: $('f-battery').value.trim(),
+        warranty: $('f-warranty').value.trim(),
+        ram: $('f-ram').value.trim(),
+        storage: $('f-storage').value.trim(),
+        processor: $('f-processor').value.trim(),
+        short_description: $('f-short').value.trim(),
+        description: $('f-desc').value.trim(),
+        specs: $('f-specs').value.split('\n').map((line) => {
+          const i = line.indexOf(':');
+          return i > 0 ? { label: line.slice(0, i).trim(), value: line.slice(i + 1).trim() } : null;
+        }).filter(Boolean),
+        wholesale_available: $('f-ws').checked,
+        moq: Number($('f-moq').value) || 1,
+        wholesale_tiers: parseTiers($('f-tiers').value)
+      };
+      if (!entry.images.length) entry.images = ['assets/images/products/no-image.svg'];
+      if (!entry.variants.length) entry.variants = ['Default'];
+      if (activeIdx >= 0) products[activeIdx] = entry;
+      else { products.push(entry); activeIdx = products.length - 1; }
+      renderList();
+      $('save-msg').textContent = 'Saved! Click "Download products.json" when ready.';
+      setTimeout(() => { $('save-msg').textContent = ''; }, 3000);
+    });
+
+    $('add-new-btn').addEventListener('click', () => {
+      products.push({
+        id: `bnx-new-${products.length + 1}`,
+        sku: `BNX-${String(products.length + 1).padStart(3, '0')}`,
+        slug: '', name: 'New Product', category: 'laptops-phones', visible: true,
+        retail_price: 0, sale_price: null, stock_status: 'in_stock',
+        is_flash_sale: false, is_best_seller: false,
+        images: ['assets/images/products/'], variants: ['Default'],
+        wholesale_available: true, moq: 5, wholesale_tiers: [], specs: []
+      });
+      selectProduct(products.length - 1);
+    });
+
+    $('dup-btn').addEventListener('click', () => {
+      if (activeIdx < 0) return;
+      const copy = JSON.parse(JSON.stringify(products[activeIdx]));
+      copy.id += '-copy'; copy.slug += '-copy'; copy.name += ' (Copy)';
+      products.push(copy);
+      selectProduct(products.length - 1);
+    });
+
+    $('del-btn').addEventListener('click', () => {
+      if (activeIdx < 0 || !confirm('Delete this product from the list?')) return;
+      products.splice(activeIdx, 1);
+      activeIdx = products.length ? 0 : -1;
+      renderList();
+      if (activeIdx >= 0) selectProduct(activeIdx);
+    });
+
+    $('import-json-file').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (Array.isArray(parsed)) { products = parsed; selectProduct(0); }
+        } catch { alert('Invalid JSON file.'); }
+      };
+      reader.readAsText(file);
+    });
+
+    function triggerDownload(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }
+
+    $('download-json-btn').addEventListener('click', () => {
+      triggerDownload('products.json', JSON.stringify(products, null, 2) + '\n', 'application/json');
+    });
+
+    $('download-csv-btn').addEventListener('click', () => {
+      const cols = ['id','sku','slug','name','category','visible','retail_price','sale_price','stock_status','is_flash_sale','is_best_seller','images','variants','condition','battery_health','warranty','ram','storage','processor','wholesale_available','moq','wholesale_tiers','short_description','description','specs'];
+      const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const lines = [cols.join(',')];
+      products.forEach((p) => {
+        const row = {
+          ...p,
+          visible: p.visible === false ? 'FALSE' : 'TRUE',
+          is_flash_sale: p.is_flash_sale ? 'TRUE' : 'FALSE',
+          is_best_seller: p.is_best_seller ? 'TRUE' : 'FALSE',
+          wholesale_available: p.wholesale_available ? 'TRUE' : 'FALSE',
+          images: (p.images || []).join(' | '),
+          variants: (p.variants || []).join(' | '),
+          wholesale_tiers: (p.wholesale_tiers || []).map((t) => `${t.min_qty}-${t.max_qty || ''}:${t.unit_price}`).join('; '),
+          specs: (p.specs || []).map((s) => `${s.label}: ${s.value}`).join(' | ')
+        };
+        lines.push(cols.map((c) => esc(row[c])).join(','));
+      });
+      triggerDownload('buynex-products-sheet.csv', '\uFEFF' + lines.join('\n'), 'text/csv;charset=utf-8');
+    });
+
+    $('img-compress-input').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const img = new Image();
+      img.onload = () => {
+        const maxDim = 900;
+        let w = img.width, h = img.height;
+        if (w > maxDim || h > maxDim) {
+          if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
+          else { w = Math.round(w * maxDim / h); h = maxDim; }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        canvas.toBlob((blob) => {
+          if (!blob) return;
+          const baseName = slugify(file.name.replace(/\.[^.]+$/, '')) + '.webp';
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = baseName;
+          a.click();
+          const relPath = `assets/images/products/${baseName}`;
+          const cur = $('f-images').value.trim();
+          $('f-images').value = cur && !cur.endsWith('products/') && !cur.endsWith('no-image.svg') ? `${cur}\n${relPath}` : relPath;
+          $('compress-status').textContent = `Compressed & downloaded ${baseName} (${Math.round(blob.size/1024)} KB) and added path to Image Paths!`;
+        }, 'image/webp', 0.82);
+      };
+      img.src = URL.createObjectURL(file);
+    });
+
+    fetch('../data/products.json', { cache: 'no-cache' })
+      .then((r) => r.ok ? r.json() : [])
+      .then((data) => { if (Array.isArray(data) && data.length) { products = data; selectProduct(0); } else { renderList(); } })
+      .catch(() => renderList());
+  </script>
+</body>
+</html>

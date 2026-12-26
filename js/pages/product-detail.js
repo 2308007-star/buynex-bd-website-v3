@@ -5,11 +5,11 @@
  * direct WhatsApp order request, accessible tabs, and related products.
  */
 
-import { openCartDrawer, showToast } from '../components/cart-drawer.js?v=9';
-import { initSiteLayout } from '../components/layout-init.js?v=9';
-import { bindProductCardActions, renderProductCard } from '../components/product-card.js?v=9';
-import { addToCart } from '../core/cart.js?v=9';
-import { getCategories, getDeliveryAreas, getProductBySlug, getProducts } from '../core/data-loader.js?v=9';
+import { openCartDrawer, showToast } from '../components/cart-drawer.js?v=10';
+import { initSiteLayout } from '../components/layout-init.js?v=10';
+import { bindProductCardActions, renderProductCard } from '../components/product-card.js?v=10';
+import { addToCart } from '../core/cart.js?v=10';
+import { getCategories, getDeliveryAreas, getProductBySlug, getProducts } from '../core/data-loader.js?v=10';
 import {
   escapeHtml,
   formatCurrency,
@@ -17,8 +17,63 @@ import {
   getEffectiveRetailPrice,
   getStockBadgeInfo,
   resolveUnitPricing
-} from '../core/formatters.js?v=9';
-import { dispatchViaWhatsApp, formatInquiryMessage } from '../core/whatsapp.js?v=9';
+} from '../core/formatters.js?v=10';
+import { trackAddToCart, trackViewContent } from '../core/analytics.js?v=10';
+import { getCompareIds, toggleCompareProduct } from '../components/compare.js?v=10';
+import { dispatchViaWhatsApp, formatInquiryMessage } from '../core/whatsapp.js?v=10';
+
+function injectProductJsonLd(product, effectivePrice, categoryName) {
+  const existing = document.getElementById('buynex-product-schema');
+  if (existing) existing.remove();
+  const base = 'https://www.buynex.bd';
+  const imgs = (Array.isArray(product.images) && product.images.length ? product.images : ['assets/images/products/no-image.svg'])
+    .map((src) => (/^https?:\/\//i.test(src) ? src : `${base}/${String(src).replace(/^\/+/, '')}`));
+  const stock = getStockBadgeInfo(product.stock_status);
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.name,
+    sku: product.sku || product.id,
+    image: imgs,
+    description: product.short_description || product.description || product.name,
+    category: categoryName || product.category || 'Electronics',
+    brand: { '@type': 'Brand', name: 'BuyNex BD' },
+    offers: {
+      '@type': 'Offer',
+      url: `${base}/product.html?slug=${encodeURIComponent(product.slug)}`,
+      priceCurrency: 'BDT',
+      price: String(effectivePrice),
+      availability: stock.canOrder ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+      itemCondition: product.condition && !/new/i.test(product.condition)
+        ? 'https://schema.org/UsedCondition'
+        : 'https://schema.org/NewCondition',
+      seller: { '@type': 'Organization', name: 'BuyNex BD' }
+    }
+  };
+  const el = document.createElement('script');
+  el.type = 'application/ld+json';
+  el.id = 'buynex-product-schema';
+  el.textContent = JSON.stringify(schema);
+  document.head.appendChild(el);
+}
+
+function openImageLightbox(src, alt) {
+  let lb = document.getElementById('pdp-lightbox');
+  if (lb) lb.remove();
+  lb = document.createElement('div');
+  lb.id = 'pdp-lightbox';
+  lb.className = 'modal-backdrop is-open';
+  lb.innerHTML = `
+    <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-label="Zoomed product image">
+      <button type="button" class="drawer-close lightbox-close" aria-label="Close image zoom">&times;</button>
+      <img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" class="lightbox-img" />
+    </div>
+  `;
+  document.body.appendChild(lb);
+  const close = () => lb.remove();
+  lb.querySelector('.lightbox-close')?.addEventListener('click', close);
+  lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+}
 
 function renderNotFoundState(slug, hasAnyProducts) {
   const root = document.getElementById('product-detail-root');
@@ -267,6 +322,9 @@ function renderProductDetail(product, { categoryMap, deliveryData, symbol }) {
           <span class="badge badge-aqua">${escapeHtml(categoryName)}</span>
           <span class="badge ${stock.className}">${escapeHtml(stock.label)}</span>
           ${discountPercent > 0 ? `<span class="badge badge-orange">Save ${discountPercent}%</span>` : ''}
+          ${product.condition ? `<span class="badge badge-condition">${escapeHtml(product.condition)}</span>` : ''}
+          ${product.battery_health ? `<span class="badge badge-teal">Battery: ${escapeHtml(product.battery_health)}</span>` : ''}
+          ${product.warranty ? `<span class="badge badge-aqua">Warranty: ${escapeHtml(product.warranty)}</span>` : ''}
           <span class="product-sku">SKU: ${escapeHtml(product.sku || 'N/A')}</span>
         </div>
 
@@ -311,6 +369,9 @@ function renderProductDetail(product, { categoryMap, deliveryData, symbol }) {
           <button type="button" id="pdp-whatsapp-order" class="btn btn-whatsapp btn-lg" ${stock.canOrder ? '' : 'disabled'}>
             Order via WhatsApp
           </button>
+          <button type="button" id="pdp-compare-btn" class="btn btn-outline btn-sm" data-compare-toggle="${escapeHtml(product.id)}" style="grid-column: 1 / -1;">
+            ${getCompareIds().includes(product.id) ? '✓ Comparing This Product' : '+ Compare With Other Products'}
+          </button>
         </div>
 
         <p class="form-hint" style="margin-bottom: 0;">
@@ -324,6 +385,8 @@ function renderProductDetail(product, { categoryMap, deliveryData, symbol }) {
           <ul class="delivery-zone-list">
             ${renderDeliveryZonesList(deliveryData, symbol)}
           </ul>
+          <p class="delivery-policy-note"><strong>Parcel Weight &amp; Bulk Orders:</strong> For parcels exceeding 1kg or bulk wholesale shipments, final delivery charge is confirmed on WhatsApp before dispatch.</p>
+          <div class="inspection-badge-box"><strong>Delivery Inspection:</strong> Please check your product in front of the delivery rider when receiving your parcel.</div>
         </div>
       </div>
     </div>
@@ -487,6 +550,64 @@ function renderProductDetail(product, { categoryMap, deliveryData, symbol }) {
   });
 
   syncPricingUi();
+
+  // Inject JSON-LD Rich Product Schema & fire ViewContent analytics
+  injectProductJsonLd(product, retailEffective, categoryName);
+  trackViewContent(product, retailEffective);
+
+  // Lightbox Zoom on main product image
+  if (mainImg) {
+    mainImg.style.cursor = 'zoom-in';
+    mainImg.addEventListener('click', () => openImageLightbox(mainImg.src, product.name));
+  }
+
+  // Compare button
+  document.getElementById('pdp-compare-btn')?.addEventListener('click', () => {
+    toggleCompareProduct(product.id, product.name);
+  });
+
+  // Track Add to Cart on main button
+  document.getElementById('pdp-add-to-cart')?.addEventListener('click', () => {
+    const pricing = resolveUnitPricing(product, quantity);
+    trackAddToCart({ id: product.id, sku: product.sku, name: product.name, price: pricing.unitPrice, quantity });
+  });
+
+  // Sticky Mobile Bottom Action Bar (< 1024px)
+  let stickyBar = document.getElementById('pdp-sticky-mobile-bar');
+  if (stickyBar) stickyBar.remove();
+  stickyBar = document.createElement('div');
+  stickyBar.id = 'pdp-sticky-mobile-bar';
+  stickyBar.className = 'pdp-sticky-bar';
+  stickyBar.innerHTML = `
+    <div class="pdp-sticky-price">
+      <small>Price</small>
+      <strong id="sticky-bar-price">${formatCurrency(retailEffective, symbol)}</strong>
+    </div>
+    <div class="pdp-sticky-actions">
+      <button type="button" class="btn btn-accent btn-sm" id="sticky-add-btn" ${stock.canOrder ? '' : 'disabled'}>${stock.canOrder ? 'Add to Cart' : 'Unavailable'}</button>
+      <button type="button" class="btn btn-whatsapp btn-sm" id="sticky-wa-btn" ${stock.canOrder ? '' : 'disabled'}>WhatsApp</button>
+    </div>
+  `;
+  document.body.appendChild(stickyBar);
+
+  stickyBar.querySelector('#sticky-add-btn')?.addEventListener('click', () => {
+    document.getElementById('pdp-add-to-cart')?.click();
+  });
+  stickyBar.querySelector('#sticky-wa-btn')?.addEventListener('click', () => {
+    document.getElementById('pdp-whatsapp-order')?.click();
+  });
+
+  const ctaStack = root.querySelector('.product-cta-stack');
+  if (ctaStack && 'IntersectionObserver' in window) {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        stickyBar.classList.toggle('is-visible', !entry.isIntersecting);
+      });
+    }, { threshold: 0.1 });
+    obs.observe(ctaStack);
+  } else {
+    stickyBar.classList.add('is-visible');
+  }
 }
 
 async function initProductDetailPage() {

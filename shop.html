@@ -9,10 +9,11 @@
     content="Browse BuyNex BD retail and wholesale-eligible products in Bangladeshi Taka (৳) with search, category, and price filters."
   />
   <meta name="theme-color" content="#04465C" />
-  <link rel="icon" type="image/png" sizes="192x192" href="assets/images/brand/favicon.png?v=9" />
-  <link rel="icon" type="image/svg+xml" href="assets/images/brand/favicon.svg?v=9" />
-  <link rel="shortcut icon" href="assets/images/brand/favicon.png?v=9" />
-  <link rel="apple-touch-icon" href="assets/images/brand/favicon.png?v=9" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/images/brand/favicon.png?v=10" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/brand/favicon.svg?v=10" />
+  <link rel="shortcut icon" href="assets/images/brand/favicon.png?v=10" />
+  <link rel="apple-touch-icon" href="assets/images/brand/favicon.png?v=10" />
   <link rel="canonical" href="https://www.buynex.bd/shop.html" />
   <meta property="og:site_name" content="BuyNex BD" />
   <meta property="og:type" content="website" />
@@ -27,11 +28,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&display=swap" />
-  <link rel="stylesheet" href="css/tokens.css?v=9" />
-  <link rel="stylesheet" href="css/base.css?v=9" />
-  <link rel="stylesheet" href="css/layout.css?v=9" />
-  <link rel="stylesheet" href="css/components.css?v=9" />
-  <link rel="stylesheet" href="css/pages/shop.css?v=9" />
+  <link rel="stylesheet" href="css/tokens.css?v=10" />
+  <link rel="stylesheet" href="css/base.css?v=10" />
+  <link rel="stylesheet" href="css/layout.css?v=10" />
+  <link rel="stylesheet" href="css/components.css?v=10" />
+  <link rel="stylesheet" href="css/v4-upgrades.css?v=10" />
+  <link rel="stylesheet" href="css/pages/shop.css?v=10" />
 </head>
 <body>
   <div id="site-header-mount"></div>
@@ -119,6 +121,25 @@
               </label>
             </div>
           </div>
+                  <div id="tech-spec-filters-group" class="filter-group tech-filters-box is-hidden">
+            <h3 class="filter-group-title" data-i18n="shop.tech_filters">Laptops &amp; Phones Specs</h3>
+            <div class="form-group">
+              <label for="filter-condition" class="form-label" style="font-size: var(--text-xs);">Condition Grade</label>
+              <select id="filter-condition" class="form-control"><option value="">All Conditions</option></select>
+            </div>
+            <div class="form-group">
+              <label for="filter-ram" class="form-label" style="font-size: var(--text-xs);">RAM</label>
+              <select id="filter-ram" class="form-control"><option value="">Any RAM</option></select>
+            </div>
+            <div class="form-group">
+              <label for="filter-storage" class="form-label" style="font-size: var(--text-xs);">Storage</label>
+              <select id="filter-storage" class="form-control"><option value="">Any Storage</option></select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="filter-processor" class="form-label" style="font-size: var(--text-xs);">Processor</label>
+              <select id="filter-processor" class="form-control"><option value="">Any Processor</option></select>
+            </div>
+          </div>
         </aside>
 
         <!-- Catalog Content -->
@@ -146,6 +167,6 @@
 
   <div id="site-footer-mount"></div>
 
-  <script type="module" src="js/pages/shop.js?v=9"></script>
+  <script type="module" src="js/pages/shop.js?v=10"></script>
 </body>
 </html>

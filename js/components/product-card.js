@@ -1,9 +1,10 @@
 /**
- * BuyNex BD — Commercial Product Card Component (Dual CTA: Add to Cart + Buy Now)
- * Strictly renders real BDT prices, configured discounts only, stock status, and NO fake ratings.
+ * BuyNex BD — Commercial Product Card Component (v10)
+ * Supports New/Used Tech Condition, Battery Health & Warranty badges, Compare toggle, and Analytics.
  */
 
-import { addToCart } from '../core/cart.js?v=9';
+import { trackAddToCart } from '../core/analytics.js?v=10';
+import { addToCart } from '../core/cart.js?v=10';
 import {
   escapeHtml,
   formatCurrency,
@@ -11,8 +12,9 @@ import {
   getEffectiveRetailPrice,
   getSafeImagePath,
   getStockBadgeInfo
-} from '../core/formatters.js?v=9';
-import { openCartDrawer, showToast } from './cart-drawer.js?v=9';
+} from '../core/formatters.js?v=10';
+import { openCartDrawer, showToast } from './cart-drawer.js?v=10';
+import { getCompareIds, toggleCompareProduct } from './compare.js?v=10';
 
 export function renderProductCard(product, { currencySymbol = '৳', categoryName = '' } = {}) {
   const effectivePrice = getEffectiveRetailPrice(product);
@@ -28,9 +30,18 @@ export function renderProductCard(product, { currencySymbol = '৳', categoryNam
   if (discountPercent > 0) {
     badges.push(`<span class="badge badge-sale">-${discountPercent}%</span>`);
   }
+  if (product.condition) {
+    badges.push(`<span class="badge badge-condition">${escapeHtml(product.condition)}</span>`);
+  }
   if (!stock.canOrder) {
     badges.push(`<span class="badge ${stock.className}">${escapeHtml(stock.label)}</span>`);
   }
+
+  const techMetaPills = [
+    product.battery_health ? `<span class="tech-mini-pill">🔋 ${escapeHtml(product.battery_health)}</span>` : '',
+    product.warranty ? `<span class="tech-mini-pill">🛡 ${escapeHtml(product.warranty)}</span>` : '',
+    product.ram || product.storage ? `<span class="tech-mini-pill">${escapeHtml([product.ram, product.storage].filter(Boolean).join(' / '))}</span>` : ''
+  ].filter(Boolean).join('');
 
   let wholesaleTag = '';
   if (product.wholesale_available && Number(product.moq) > 1) {
@@ -40,6 +51,8 @@ export function renderProductCard(product, { currencySymbol = '৳', categoryNam
   const originalPriceHtml = discountPercent > 0
     ? `<span class="price-original">${formatCurrency(product.retail_price, currencySymbol)}</span>`
     : '';
+
+  const isComparing = getCompareIds().includes(product.id);
 
   return `
     <article class="product-card" data-product-card="${escapeHtml(product.id)}">
@@ -56,10 +69,20 @@ export function renderProductCard(product, { currencySymbol = '৳', categoryNam
         ${badges.length ? `<div class="product-card-badges">${badges.join('')}</div>` : ''}
       </a>
       <div class="product-card-body">
-        ${categoryName ? `<div class="product-card-category">${escapeHtml(categoryName)}</div>` : ''}
+        <div class="product-card-top-row">
+          ${categoryName ? `<div class="product-card-category">${escapeHtml(categoryName)}</div>` : '<span></span>'}
+          <button
+            type="button"
+            class="compare-chip-btn ${isComparing ? 'is-active' : ''}"
+            data-compare-toggle="${escapeHtml(product.id)}"
+            data-compare-name="${escapeHtml(product.name)}"
+            aria-pressed="${String(isComparing)}"
+          >${isComparing ? '✓ Comparing' : '+ Compare'}</button>
+        </div>
         <h3 class="product-card-title">
           <a href="${detailUrl}">${escapeHtml(product.name)}</a>
         </h3>
+        ${techMetaPills ? `<div class="tech-mini-row">${techMetaPills}</div>` : ''}
         <div class="product-card-pricing">
           ${originalPriceHtml}
           <span class="price-current">${formatCurrency(effectivePrice, currencySymbol)}</span>
@@ -75,6 +98,8 @@ export function renderProductCard(product, { currencySymbol = '৳', categoryNam
             data-add-to-cart="${escapeHtml(product.id)}"
             data-variant="${escapeHtml(defaultVariant)}"
             data-product-name="${escapeHtml(product.name)}"
+            data-product-sku="${escapeHtml(product.sku || '')}"
+            data-product-price="${effectivePrice}"
             ${stock.canOrder ? '' : 'disabled'}
           >
             ${stock.canOrder ? 'Add to Cart' : 'Unavailable'}
@@ -84,6 +109,9 @@ export function renderProductCard(product, { currencySymbol = '৳', categoryNam
             class="btn btn-outline btn-sm"
             data-buy-now="${escapeHtml(product.id)}"
             data-variant="${escapeHtml(defaultVariant)}"
+            data-product-name="${escapeHtml(product.name)}"
+            data-product-sku="${escapeHtml(product.sku || '')}"
+            data-product-price="${effectivePrice}"
             ${stock.canOrder ? '' : 'disabled'}
           >
             Buy Now
@@ -99,11 +127,25 @@ export function bindProductCardActions(container, { openDrawerOnAdd = false } = 
   container.dataset.cardActionsBound = 'true';
 
   container.addEventListener('click', (event) => {
+    const compareBtn = event.target.closest('[data-compare-toggle]');
+    if (compareBtn) {
+      event.preventDefault();
+      toggleCompareProduct(compareBtn.dataset.compareToggle, compareBtn.dataset.compareName || 'Product');
+      return;
+    }
+
     const buyNowBtn = event.target.closest('[data-buy-now]');
     if (buyNowBtn && !buyNowBtn.disabled) {
       const productId = buyNowBtn.dataset.buyNow;
       const variant = buyNowBtn.dataset.variant || 'Default';
       addToCart(productId, 1, variant);
+      trackAddToCart({
+        id: productId,
+        sku: buyNowBtn.dataset.productSku,
+        name: buyNowBtn.dataset.productName,
+        price: Number(buyNowBtn.dataset.productPrice) || 0,
+        quantity: 1
+      });
       window.location.href = 'cart.html';
       return;
     }
@@ -116,6 +158,13 @@ export function bindProductCardActions(container, { openDrawerOnAdd = false } = 
     const name = addBtn.dataset.productName || 'Item';
 
     addToCart(productId, 1, variant);
+    trackAddToCart({
+      id: productId,
+      sku: addBtn.dataset.productSku,
+      name,
+      price: Number(addBtn.dataset.productPrice) || 0,
+      quantity: 1
+    });
     showToast(`Added "${name}" to cart`);
     if (openDrawerOnAdd) {
       openCartDrawer(addBtn);

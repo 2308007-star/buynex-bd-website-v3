@@ -9,10 +9,11 @@
     content="Source products directly from 1688, Taobao, Alibaba, and Chinese suppliers to Bangladesh with BuyNex BD. Compare Air vs Sea shipping and request a custom WhatsApp quote."
   />
   <meta name="theme-color" content="#04465C" />
-  <link rel="icon" type="image/png" sizes="192x192" href="assets/images/brand/favicon.png?v=9" />
-  <link rel="icon" type="image/svg+xml" href="assets/images/brand/favicon.svg?v=9" />
-  <link rel="shortcut icon" href="assets/images/brand/favicon.png?v=9" />
-  <link rel="apple-touch-icon" href="assets/images/brand/favicon.png?v=9" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/images/brand/favicon.png?v=10" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/brand/favicon.svg?v=10" />
+  <link rel="shortcut icon" href="assets/images/brand/favicon.png?v=10" />
+  <link rel="apple-touch-icon" href="assets/images/brand/favicon.png?v=10" />
   <link rel="canonical" href="https://www.buynex.bd/custom-import.html" />
   <meta property="og:site_name" content="BuyNex BD" />
   <meta property="og:type" content="website" />
@@ -27,11 +28,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&display=swap" />
-  <link rel="stylesheet" href="css/tokens.css?v=9" />
-  <link rel="stylesheet" href="css/base.css?v=9" />
-  <link rel="stylesheet" href="css/layout.css?v=9" />
-  <link rel="stylesheet" href="css/components.css?v=9" />
-  <link rel="stylesheet" href="css/pages/import.css?v=9" />
+  <link rel="stylesheet" href="css/tokens.css?v=10" />
+  <link rel="stylesheet" href="css/base.css?v=10" />
+  <link rel="stylesheet" href="css/layout.css?v=10" />
+  <link rel="stylesheet" href="css/components.css?v=10" />
+  <link rel="stylesheet" href="css/v4-upgrades.css?v=10" />
+  <link rel="stylesheet" href="css/pages/import.css?v=10" />
 </head>
 <body>
   <div id="site-header-mount"></div>
@@ -89,7 +91,7 @@
           <article class="platform-card">
             <span class="badge badge-orange platform-tag">Wholesale &amp; Factory</span>
             <h3>1688.com</h3>
-            <p>China's domestic wholesale marketplace—well-suited for competitive factory pricing on electronics, home goods, bags, and reseller inventory.</p>
+            <p>China's domestic wholesale marketplace—well-suited for competitive factory pricing on electronics, laptops &amp; phones, home appliances, and reseller inventory.</p>
           </article>
 
           <article class="platform-card">
@@ -220,6 +222,97 @@
     </section>
 
     <!-- Custom Import Request Form -->
+        <!-- Interactive China-to-BD Import Cost Estimator (1-on-1 Air/Sea Per-KG Policy) -->
+    <section id="import-calculator-section" class="section" aria-labelledby="import-calc-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="import-calc-heading" class="section-title" data-i18n="import.calc_title">China-to-Bangladesh Import Cost Estimator</h2>
+            <p class="section-subtitle" data-i18n="import.calc_sub">Paste a 1688, Taobao, Alibaba, or AliExpress link to estimate product cost in BDT (&#2547;). Air &amp; Sea per-kg shipping rates are finalized 1-on-1 on WhatsApp.</p>
+          </div>
+        </div>
+
+        <div class="import-calc-card">
+          <div class="import-calc-grid">
+            <div>
+              <div class="form-group">
+                <label for="calc-link" class="form-label">China Product Link (Optional)</label>
+                <input id="calc-link" type="url" class="form-control" placeholder="https://detail.1688.com/... or https://item.taobao.com/..." />
+                <span id="calc-platform-badge" class="calc-platform-badge">Supports 1688 &middot; Taobao &middot; Alibaba &middot; AliExpress &middot; JD</span>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="calc-currency" class="form-label">Supplier Currency</label>
+                  <select id="calc-currency" class="form-control">
+                    <option value="RMB" selected>RMB / CNY (&#165;)</option>
+                    <option value="USD">USD ($)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="calc-fx-rate" class="form-label">Exchange Rate (BDT)</label>
+                  <input id="calc-fx-rate" type="number" step="0.1" min="1" value="17.2" class="form-control" />
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="calc-unit-price" class="form-label">Unit Price (RMB / USD)</label>
+                  <input id="calc-unit-price" type="number" step="0.01" min="0" placeholder="e.g., 120" class="form-control" />
+                </div>
+                <div class="form-group">
+                  <label for="calc-qty" class="form-label">Quantity (Units)</label>
+                  <input id="calc-qty" type="number" step="1" min="1" value="1" class="form-control" />
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="calc-weight" class="form-label">Estimated Total Weight (kg)</label>
+                  <input id="calc-weight" type="number" step="0.1" min="0" placeholder="e.g., 2.5" class="form-control" />
+                </div>
+                <div class="form-group">
+                  <label for="calc-shipping-mode" class="form-label">Shipping Mode</label>
+                  <select id="calc-shipping-mode" class="form-control">
+                    <option value="Air Shipping">Air Cargo (Faster — 1-on-1 rate)</option>
+                    <option value="Sea Shipping">Sea Freight (Bulk — 1-on-1 rate)</option>
+                    <option value="Not Sure — Need BuyNex BD Recommendation">Not Sure — Recommend Best Option</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="calc-custom-kg-rate" class="form-label">Optional: Quoted Per-KG Rate (&#2547;/kg) — Leave blank for 1-on-1 WhatsApp quote</label>
+                <input id="calc-custom-kg-rate" type="number" step="10" min="0" placeholder="Enter only if BuyNex BD already shared a per-kg rate with you" class="form-control" />
+              </div>
+            </div>
+
+            <div class="import-calc-summary">
+              <h3>Live Import Estimate</h3>
+              <div class="import-calc-line">
+                <span>Estimated Product Value</span>
+                <strong id="calc-out-product-bdt">&#2547;0</strong>
+              </div>
+              <div class="import-calc-line">
+                <span>Air / Sea Cargo &amp; Clearance</span>
+                <strong id="calc-out-shipping">1-on-1 Quote on WhatsApp</strong>
+              </div>
+              <div class="import-calc-line is-total">
+                <span>Estimated Summary</span>
+                <strong id="calc-out-total">Enter product price above</strong>
+              </div>
+              <p style="font-size: 0.76rem; color: rgba(255,255,255,0.82); margin: 0.85rem 0 1rem;">
+                Per-kg Air &amp; Sea shipping depends on product type (general vs. battery/electronics), weight, and volume—confirmed 1-on-1 on WhatsApp before you pay anything.
+              </p>
+              <button type="button" id="calc-fill-form-btn" class="btn btn-accent btn-block">
+                Copy Estimate Into Quote Form &darr;
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="import-request-section" class="section" aria-labelledby="import-form-heading">
       <div class="container">
         <div class="section-header">
@@ -435,6 +528,6 @@
 
   <div id="site-footer-mount"></div>
 
-  <script type="module" src="js/pages/custom-import.js?v=9"></script>
+  <script type="module" src="js/pages/custom-import.js?v=10"></script>
 </body>
 </html>

@@ -6,12 +6,13 @@
  * - Never invents shipping rates or delivery dates, and never stores customer PII in localStorage
  */
 
-import { showToast } from '../components/cart-drawer.js?v=9';
-import { initSiteLayout } from '../components/layout-init.js?v=9';
-import { getDeliveryAreas, resolveDeliveryZone } from '../core/data-loader.js?v=9';
-import { attachLiveErrorClear, setFieldError, validateForm } from '../core/form-validator.js?v=9';
-import { escapeHtml, formatCurrency } from '../core/formatters.js?v=9';
-import { dispatchViaWhatsApp, formatInquiryMessage } from '../core/whatsapp.js?v=9';
+import { showToast } from '../components/cart-drawer.js?v=10';
+import { initSiteLayout } from '../components/layout-init.js?v=10';
+import { getDeliveryAreas, resolveDeliveryZone } from '../core/data-loader.js?v=10';
+import { attachLiveErrorClear, setFieldError, validateForm } from '../core/form-validator.js?v=10';
+import { escapeHtml, formatCurrency } from '../core/formatters.js?v=10';
+import { generateOrderId, submitToOrderWebhook } from '../core/orders.js?v=10';
+import { dispatchViaWhatsApp, formatInquiryMessage } from '../core/whatsapp.js?v=10';
 
 const MANUAL_DISTRICT_VALUE = '__manual__';
 
@@ -124,6 +125,108 @@ async function copyMessageOrOpenModal(message, statusEl) {
   });
 }
 
+
+function detectChinaPlatform(urlStr) {
+  const u = String(urlStr || '').toLowerCase();
+  if (u.includes('1688.com')) return '1688.com (China Wholesale)';
+  if (u.includes('taobao.com') || u.includes('tmall.com')) return 'Taobao / Tmall';
+  if (u.includes('alibaba.com')) return 'Alibaba.com';
+  if (u.includes('aliexpress.com')) return 'AliExpress';
+  if (u.includes('jd.com')) return 'JD.com';
+  if (u.includes('pinduoduo') || u.includes('yangkeduo')) return 'Pinduoduo';
+  return u.startsWith('http') ? 'Custom Supplier Link' : '';
+}
+
+function initImportCalculator(config) {
+  const linkEl = document.getElementById('calc-link');
+  const badgeEl = document.getElementById('calc-platform-badge');
+  const currencyEl = document.getElementById('calc-currency');
+  const unitPriceEl = document.getElementById('calc-unit-price');
+  const rateEl = document.getElementById('calc-fx-rate');
+  const qtyEl = document.getElementById('calc-qty');
+  const weightEl = document.getElementById('calc-weight');
+  const modeEl = document.getElementById('calc-shipping-mode');
+  const customKgRateEl = document.getElementById('calc-custom-kg-rate');
+  const outProductEl = document.getElementById('calc-out-product-bdt');
+  const outShippingEl = document.getElementById('calc-out-shipping');
+  const outTotalEl = document.getElementById('calc-out-total');
+  const fillBtn = document.getElementById('calc-fill-form-btn');
+  if (!unitPriceEl || !currencyEl) return;
+
+  const defaultRmb = Number(config?.integrations?.defaultRmbToBdt) || 17.2;
+  const defaultUsd = Number(config?.integrations?.defaultUsdToBdt) || 122.0;
+  if (rateEl && !rateEl.value) rateEl.value = String(defaultRmb);
+
+  currencyEl.addEventListener('change', () => {
+    if (!rateEl) return;
+    rateEl.value = currencyEl.value === 'USD' ? String(defaultUsd) : String(defaultRmb);
+    recalc();
+  });
+
+  const recalc = () => {
+    if (badgeEl && linkEl) {
+      const detected = detectChinaPlatform(linkEl.value);
+      badgeEl.textContent = detected ? `Detected: ${detected}` : 'Supports 1688 · Taobao · Alibaba · AliExpress · JD';
+      badgeEl.classList.toggle('is-detected', Boolean(detected));
+    }
+
+    const unitPrice = Math.max(0, Number(unitPriceEl.value) || 0);
+    const fx = Math.max(0, Number(rateEl?.value) || 0);
+    const qty = Math.max(1, parseInt(qtyEl?.value, 10) || 1);
+    const weight = Math.max(0, Number(weightEl?.value) || 0);
+    const customKgRate = Math.max(0, Number(customKgRateEl?.value) || 0);
+
+    const productBdt = Math.round(unitPrice * fx * qty);
+    if (outProductEl) outProductEl.textContent = formatCurrency(productBdt, currencySymbol);
+
+    if (customKgRate > 0 && weight > 0) {
+      const shipBdt = Math.round(weight * customKgRate);
+      if (outShippingEl) outShippingEl.textContent = `${formatCurrency(shipBdt, currencySymbol)} (${weight}kg × ৳${customKgRate}/kg)`;
+      if (outTotalEl) outTotalEl.textContent = formatCurrency(productBdt + shipBdt, currencySymbol);
+    } else {
+      if (outShippingEl) outShippingEl.textContent = '1-on-1 Quote on WhatsApp (Air/Sea per kg)';
+      if (outTotalEl) outTotalEl.textContent = productBdt > 0
+        ? `${formatCurrency(productBdt, currencySymbol)} + Shipping (1-on-1)`
+        : 'Enter product price above';
+    }
+  };
+
+  [linkEl, unitPriceEl, rateEl, qtyEl, weightEl, modeEl, customKgRateEl].forEach((el) => {
+    el?.addEventListener('input', recalc);
+    el?.addEventListener('change', recalc);
+  });
+
+  fillBtn?.addEventListener('click', () => {
+    const form = document.getElementById('custom-import-form');
+    if (!form) return;
+    if (linkEl?.value.trim()) form.elements.namedItem('productLink').value = linkEl.value.trim();
+    if (qtyEl?.value) form.elements.namedItem('estimatedQuantity').value = qtyEl.value;
+    if (modeEl?.value) form.elements.namedItem('shippingMethod').value = modeEl.value;
+
+    const unitPrice = Number(unitPriceEl.value) || 0;
+    const fx = Number(rateEl?.value) || 0;
+    const qty = Math.max(1, parseInt(qtyEl?.value, 10) || 1);
+    const prodBdt = Math.round(unitPrice * fx * qty);
+    if (prodBdt > 0) form.elements.namedItem('estimatedBudget').value = String(prodBdt);
+
+    const reqField = form.elements.namedItem('additionalRequirements');
+    const summaryBits = [
+      unitPrice > 0 ? `Unit Price: ${currencyEl.value} ${unitPrice} (Rate: ${fx})` : '',
+      weightEl?.value ? `Estimated Weight: ${weightEl.value} kg` : '',
+      'Air/Sea per-kg shipping rate to be finalized 1-on-1 on WhatsApp.'
+    ].filter(Boolean).join(' | ');
+    if (reqField && summaryBits) {
+      reqField.value = reqField.value ? `${reqField.value}
+${summaryBits}` : summaryBits;
+    }
+
+    document.getElementById('import-request-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    showToast('Estimate details transferred into your Custom Import Request form!');
+  });
+
+  recalc();
+}
+
 function bindEvents() {
   const form = document.getElementById('custom-import-form');
   const districtSelect = document.getElementById('imp-district-select');
@@ -143,6 +246,16 @@ function bindEvents() {
     event.preventDefault();
     const message = validateAndBuildImportMessage(form);
     if (!message) return;
+
+    submitToOrderWebhook({
+      type: 'import',
+      quoteId: generateOrderId('IMP'),
+      customerName: form.elements.namedItem('customerName')?.value || '',
+      phone: form.elements.namedItem('phone')?.value || '',
+      district: form.elements.namedItem('districtSelect')?.value || '',
+      summary: message,
+      notes: form.elements.namedItem('additionalRequirements')?.value || ''
+    }).catch(() => {});
 
     await dispatchViaWhatsApp({
       title: 'Send Custom Import Request via WhatsApp',
@@ -185,6 +298,7 @@ async function initCustomImportPage() {
     console.error('Unable to load delivery-areas.json:', err);
   }
 
+  initImportCalculator(config);
   bindEvents();
 }
 

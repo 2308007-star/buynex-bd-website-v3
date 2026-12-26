@@ -2,10 +2,11 @@
   "brand": {
     "name": "BuyNex BD",
     "tagline": "Retail, Wholesale & China-to-Bangladesh Custom Import",
-    "logoPath": "assets/images/brand/logo.png?v=9",
+    "domain": "https://www.buynex.bd",
+    "logoPath": "assets/images/brand/logo.png?v=10",
     "logoAlt": "BuyNex BD Logo",
     "currencySymbol": "৳",
-    "deliveryCoverage": "Delivery available across all of Bangladesh"
+    "deliveryCoverage": "Delivery available across Dhaka and all 64 districts of Bangladesh"
   },
   "contact": {
     "whatsappNumber": "8801603896597",
@@ -16,15 +17,47 @@
   },
   "announcementBar": {
     "enabled": true,
-    "text": "Bangladesh-wide delivery | Retail Shopping, Wholesale Bulk Orders & China Custom Import"
+    "text": "Bangladesh-wide delivery | Retail, Wholesale, New & Used Laptops/Phones & China Custom Import"
   },
   "flashSale": {
     "enabled": true,
     "title": "Flash Sale",
     "endDateISO": null
   },
+  "payments": {
+    "methods": [
+      {
+        "id": "cod",
+        "label": "Cash on Delivery (Inspect in front of rider)",
+        "note": "Check your product in front of the delivery rider when receiving your parcel."
+      },
+      {
+        "id": "bkash",
+        "label": "bKash (Personal / Payment)",
+        "note": "bKash payment number and any advance confirmation will be shared directly on WhatsApp."
+      },
+      {
+        "id": "nagad",
+        "label": "Nagad (Personal / Payment)",
+        "note": "Nagad payment number and confirmation details will be shared directly on WhatsApp."
+      }
+    ]
+  },
+  "integrations": {
+    "orderWebhookUrl": "",
+    "productsSheetCsvUrl": "",
+    "defaultRmbToBdt": 17.2,
+    "defaultUsdToBdt": 122.0
+  },
+  "analytics": {
+    "metaPixelId": "",
+    "ga4MeasurementId": ""
+  },
   "features": {
     "showReviews": false,
+    "enableCoupons": true,
+    "enableCompare": true,
+    "enableLanguageToggle": true,
     "wholesaleAccountStatus": "planned_future_feature"
   },
   "socialLinks": {

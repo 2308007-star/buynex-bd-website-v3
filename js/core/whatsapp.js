@@ -1,12 +1,9 @@
 /**
- * BuyNex BD — Reliable WhatsApp Dispatch & Copy Fallback
- * Avoids calling window.open() after async operations so browsers never block the action.
- * Opens an accessible review modal with a direct user-clicked "Open WhatsApp" link and
- * a Copy Message fallback, and never claims an order is confirmed automatically.
+ * BuyNex BD — Reliable WhatsApp Dispatch & Copy Fallback (v10)
  */
 
-import { getCachedSiteConfig, getSiteConfig } from './data-loader.js?v=9';
-import { escapeHtml, formatCurrency } from './formatters.js?v=9';
+import { getCachedSiteConfig, getSiteConfig } from './data-loader.js?v=10';
+import { escapeHtml, formatCurrency } from './formatters.js?v=10';
 
 export function sanitizeWhatsAppNumber(rawNumber) {
   if (!rawNumber || typeof rawNumber !== 'string') return '';
@@ -18,20 +15,19 @@ export function buildWhatsAppUrl(phoneDigits, message) {
   return `https://wa.me/${phoneDigits}?text=${encodeURIComponent(message)}`;
 }
 
-/**
- * Formats a retail/wholesale cart order request into a clean WhatsApp message.
- */
-export function formatCartOrderMessage({ hydratedCart, customer, deliveryArea, currencySymbol = '৳' }) {
+export function formatCartOrderMessage({ hydratedCart, customer, deliveryArea, orderId = '', paymentMethod = '', currencySymbol = '৳' }) {
   const lines = [
     '*BuyNex BD — New Order Request*',
+    orderId ? `Order ID: *${orderId}*` : '',
     '--------------------------------',
     '*Items:*'
-  ];
+  ].filter(Boolean);
 
   hydratedCart.items.forEach((item, index) => {
     const tierNote = item.isWholesaleApplied ? ' [Wholesale Tier]' : '';
+    const condNote = item.product.condition ? ` (${item.product.condition})` : '';
     lines.push(
-      `${index + 1}. ${item.product.name} (SKU: ${item.product.sku})`,
+      `${index + 1}. ${item.product.name}${condNote} (SKU: ${item.product.sku})`,
       `   Variant: ${item.variant} | Qty: ${item.quantity} x ${formatCurrency(item.unitPrice, currencySymbol)}${tierNote} = ${formatCurrency(item.lineTotal, currencySymbol)}`
     );
   });
@@ -40,13 +36,17 @@ export function formatCartOrderMessage({ hydratedCart, customer, deliveryArea, c
   lines.push(`Total Items: ${hydratedCart.totalQuantity}`);
   lines.push(`Subtotal: ${formatCurrency(hydratedCart.subtotal, currencySymbol)}`);
 
+  if (hydratedCart.appliedCoupon && hydratedCart.couponDiscount > 0) {
+    lines.push(`Promo Code (${hydratedCart.appliedCoupon.code}): -${formatCurrency(hydratedCart.couponDiscount, currencySymbol)}`);
+  }
+
   if (hydratedCart.deliveryCharge !== null) {
     const noteSuffix = deliveryArea.deliveryNote ? ` — ${deliveryArea.deliveryNote}` : '';
     lines.push(`Delivery Charge (${deliveryArea.zoneLabel}): ${formatCurrency(hydratedCart.deliveryCharge, currencySymbol)}${noteSuffix}`);
     lines.push(`Estimated Total: ${formatCurrency(hydratedCart.total, currencySymbol)}`);
   } else {
     lines.push(`Delivery Charge (${deliveryArea.zoneLabel}): To be confirmed on WhatsApp`);
-    lines.push(`Items Subtotal: ${formatCurrency(hydratedCart.subtotal, currencySymbol)} (+ delivery charge)`);
+    lines.push(`Items Subtotal: ${formatCurrency(hydratedCart.discountedSubtotal ?? hydratedCart.subtotal, currencySymbol)} (+ delivery charge)`);
   }
 
   lines.push('--------------------------------');
@@ -55,18 +55,18 @@ export function formatCartOrderMessage({ hydratedCart, customer, deliveryArea, c
   lines.push(`Phone: ${customer.phone}`);
   lines.push(`District / Area: ${deliveryArea.district}`);
   lines.push(`Full Address: ${customer.address}`);
+  if (paymentMethod) {
+    lines.push(`Payment Method: ${paymentMethod}`);
+  }
   if (customer.notes) {
     lines.push(`Notes: ${customer.notes}`);
   }
   lines.push('--------------------------------');
-  lines.push('Please confirm stock availability, final delivery charge, and order confirmation.');
+  lines.push('Note: Standard retail delivery is up to 1kg (+৳30 per additional kg). Parcels over 1kg or bulk orders confirmed before dispatch. Check product in front of the delivery rider.');
 
   return lines.join('\n');
 }
 
-/**
- * Formats any inquiry form (Wholesale, Reseller, Custom Import, Contact) into a WhatsApp message.
- */
 export function formatInquiryMessage(title, fields) {
   const lines = [`*BuyNex BD — ${title}*`, '--------------------------------'];
   fields.forEach(({ label, value }) => {
@@ -75,15 +75,10 @@ export function formatInquiryMessage(title, fields) {
     }
   });
   lines.push('--------------------------------');
-  lines.push('Sent from BuyNex BD website. Please review and reply on WhatsApp.');
+  lines.push('Sent from www.buynex.bd. Please review and reply on WhatsApp.');
   return lines.join('\n');
 }
 
-/**
- * Prepares the WhatsApp message and opens the accessible dispatch modal.
- * Uses a direct user-clicked <a target="_blank"> link inside the modal so popup blockers
- * cannot intercept WhatsApp launch on desktop or mobile browsers.
- */
 export async function dispatchViaWhatsApp({
   title = 'Send Request via WhatsApp',
   message,

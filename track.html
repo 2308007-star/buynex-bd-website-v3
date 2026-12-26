@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track Your Order | BuyNex BD</title>
+  <meta name="description" content="Track your BuyNex BD retail, wholesale, or China import order in real time across all 64 districts of Bangladesh." />
+  <meta name="theme-color" content="#04465C" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/images/brand/favicon.png?v=10" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/brand/favicon.svg?v=10" />
+  <link rel="apple-touch-icon" href="assets/images/brand/favicon.png?v=10" />
+  <link rel="canonical" href="https://www.buynex.bd/track.html" />
+  <meta property="og:site_name" content="BuyNex BD" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Track Your Order | BuyNex BD" />
+  <meta property="og:description" content="Check live status of your BuyNex BD order using your Order ID or phone number." />
+  <meta property="og:url" content="https://www.buynex.bd/track.html" />
+  <meta property="og:image" content="https://www.buynex.bd/assets/images/brand/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&display=swap" />
+  <link rel="stylesheet" href="css/tokens.css?v=10" />
+  <link rel="stylesheet" href="css/base.css?v=10" />
+  <link rel="stylesheet" href="css/layout.css?v=10" />
+  <link rel="stylesheet" href="css/components.css?v=10" />
+  <link rel="stylesheet" href="css/v4-upgrades.css?v=10" />
+  <link rel="stylesheet" href="css/pages/cart.css?v=10" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main id="main-content">
+    <section class="cart-banner">
+      <div class="container">
+        <nav class="cart-breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Track Order</span>
+        </nav>
+        <h1 data-i18n="track.title">Live Order Tracking</h1>
+        <p data-i18n="track.subtitle">Enter your BuyNex BD Order ID (e.g., BNX-2612-4821) or mobile number to check order progress.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="track-search-card">
+          <form id="track-order-form" novalidate>
+            <label for="track-query-input" class="form-label">Order ID or Mobile Number</label>
+            <div class="track-form-row">
+              <input id="track-query-input" type="text" class="form-control" placeholder="e.g., BNX-2612-4821 or 017XXXXXXXX" autocomplete="off" />
+              <button type="submit" class="btn btn-accent btn-lg" data-i18n="track.search_btn">Track Order</button>
+            </div>
+            <p class="form-hint" style="margin: 0.5rem 0 0;">
+              Statuses update as your parcel moves from <strong>Order Confirmed &rarr; Sourcing/Packing &rarr; Handed to Courier &rarr; Delivered</strong>.
+            </p>
+          </form>
+        </div>
+
+        <div id="recent-orders-wrap" class="recent-orders-bar is-hidden">
+          <div style="font-size: var(--text-xs); font-weight: 700; color: var(--color-text-muted); text-transform: uppercase;">Your Recent Orders on This Device</div>
+          <div id="recent-orders-list" class="recent-orders-list"></div>
+        </div>
+
+        <div id="track-results-root" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script type="module" src="js/pages/track.js?v=10"></script>
+</body>
+</html>

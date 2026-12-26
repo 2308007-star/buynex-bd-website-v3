@@ -1,5 +1,5 @@
 {
-  "notes": "All 64 districts of Bangladesh are included below. Base delivery charges apply up to 1kg, with +30 BDT added for each additional kg (confirmed on WhatsApp for parcels over 1kg).",
+  "notes": "BuyNex BD delivers across Dhaka and all 64 districts of Bangladesh. Inside Dhaka: ৳80 up to 1kg (+৳30/extra kg). Dhaka Sub-Areas (Savar, Gazipur, Narayanganj, Keraniganj, Dhamrai, Dohar, Nawabganj): ৳90 up to 1kg (+৳30/extra kg). Outside Dhaka: ৳120 up to 1kg (+৳30/extra kg). For parcels exceeding 1kg or bulk wholesale shipments, final delivery charge is confirmed on WhatsApp before dispatch. Please check your product in front of the delivery rider when receiving your parcel.",
   "allowManualDistrictInput": true,
   "defaultZoneId": "outside-dhaka",
   "dhakaSubAreaZoneId": "dhaka-sub",
@@ -357,5 +357,7 @@
       "division": "Mymensingh",
       "zoneId": "outside-dhaka"
     }
-  ]
+  ],
+  "inspectionNotice": "Please check your product in front of the delivery rider when receiving your parcel.",
+  "bulkWeightNotice": "For parcels exceeding 1kg or bulk wholesale shipments, the final delivery charge is confirmed directly with you on WhatsApp before dispatch."
 }
