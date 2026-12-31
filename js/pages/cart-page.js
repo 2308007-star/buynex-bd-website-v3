@@ -723,7 +723,7 @@ function bindStaticControls() {
       items: bundle.hydratedCart.items
     });
 
-    if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Place Express Order (Get Order ID)'; }
+    if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Place Order'; }
 
     const receiptPanel = document.getElementById('express-order-receipt');
     if (receiptPanel) {
